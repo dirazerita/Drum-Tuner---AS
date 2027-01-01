@@ -83,6 +83,59 @@ Engine, run locally with Gradle on 2027-01-01 (36 tests, 0 failures):
 
 "False" means an accepted reading more than 1% and more than 1.5 Hz away from the truth.
 
+## Test sheet for real drums
+
+Nobody has measured a real drum with the app yet. Please use three drums, for example a 14" snare, a 12" tom and a 16" floor tom. Lay the drum on a soft stool so that only one head rings, snares off. Hit the middle eight times and write down the app and the reference tuner for the same hit.
+
+| Drum and size | Hit | App, Hz | Reference, Hz | Difference, Hz | App said "unsure" or rejected it? |
+| --- | --- | --- | --- | --- | --- |
+| 1: | 1 | | | | |
+| 1: | 2 | | | | |
+| 1: | 3 | | | | |
+| 1: | 4 | | | | |
+| 1: | 5 | | | | |
+| 1: | 6 | | | | |
+| 1: | 7 | | | | |
+| 1: | 8 | | | | |
+| 2: | 1 | | | | |
+| 2: | 2 | | | | |
+| 2: | 3 | | | | |
+| 2: | 4 | | | | |
+| 2: | 5 | | | | |
+| 2: | 6 | | | | |
+| 2: | 7 | | | | |
+| 2: | 8 | | | | |
+| 3: | 1 | | | | |
+| 3: | 2 | | | | |
+| 3: | 3 | | | | |
+| 3: | 4 | | | | |
+| 3: | 5 | | | | |
+| 3: | 6 | | | | |
+| 3: | 7 | | | | |
+| 3: | 8 | | | | |
+
+Phone model: ______ Reference tuner: ______ Distance from the head: ______
+
+Good result: the median difference per drum is below 1 Hz, and no hit is wrong by more than 2 Hz without a warning.
+
 ## Needs owner check
 
-- Open the folder in Android Studio, wait for sync, press Run. Nobody has done this yet.
+**To confirm by hand**
+
+- [ ] **Android Studio:** open the folder in Android Studio, wait for the sync, press Run. Nobody has done this yet. The same build works from the command line, in a fresh clone on Linux and on Windows.
+- [ ] The test sheet above, with real drums and a real phone.
+- [ ] Voice prompts on a real phone in each language. The emulator test does not cover speech.
+- [ ] Consent message, real ads, the rewarded slots and the app open ad. They need your AdMob account.
+
+**Only you can supply**
+
+- Six AdMob values, the upload keystore and its three values, `google-services.json`, and a public address for the privacy policy. `OPEN_IN_ANDROID_STUDIO.md` says where each one goes.
+- A published consent message in AdMob under Privacy and messaging.
+- A native speaker's look at de, fr, es, pt-BR, it and ja.
+
+**Could not be settled from the official sources**
+
+- Google's data page for the Next-Gen ads SDK says it covers "version 25.6.0", a number of the older SDK. `release/DATA_SAFETY.md` follows that page.
+- Google's data page for UMP describes the ads SDK and not UMP.
+- The highest ad rating is set to G, because Play expects ads to fit the content rating of the app. A rating of PG or T would allow more ads; that is your decision.
+- From 15 February 2027 Play checks memory use and, for apps with more than 10 MB of DEX code, R8 optimisation (https://support.google.com/googleplay/android-developer/answer/18852573). This app is far below the size and uses R8.

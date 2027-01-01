@@ -59,6 +59,7 @@ If a limit is broken: halt the rollout, fix, raise `versionCode`, and start at 1
 | --- | --- | --- |
 | User-perceived crash rate | Android vitals | Play's bad behaviour limit is 1.09%. Aim below 0.3% |
 | User-perceived ANR rate | Android vitals | Play's limit is 0.47%. Aim below 0.1% |
+| Memory, 90th percentile | Android vitals | Play checks this from 15 February 2027. The limit starts at 2 GB in the foreground on phones with 4 GB |
 | Cold start | Android vitals | Most starts below 1.5 s |
 | `first_core_action` / new users | Analytics | Shows whether people get a first reading. Look at this first if ratings are poor |
 | `session_core_count` | Analytics | Drums tuned per session |
