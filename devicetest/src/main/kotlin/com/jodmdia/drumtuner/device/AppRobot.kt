@@ -10,7 +10,9 @@ import androidx.test.uiautomator.By
 import androidx.test.uiautomator.UiDevice
 import androidx.test.uiautomator.UiObject2
 import androidx.test.uiautomator.Until
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertTrue
 import java.io.File
 import java.util.regex.Pattern
 
@@ -80,13 +82,19 @@ class AppRobot {
         see(text)
     }
 
-    /** The lit lug, for example "Lug 5". */
-    fun currentLug(): String {
+    /** Waits until this lug is the lit one. */
+    fun seeCurrentLug(number: Int) {
+        val lit = By.pkg(APP).checked(true).descStartsWith("Lug $number,")
+        val found = device.wait(Until.hasObject(lit), WAIT)
+        if (!found) screenshot("missing_lug")
+        assertTrue("Lug $number is not lit", found)
+    }
+
+    fun type(text: String) {
+        val field = device.wait(Until.findObject(By.clazz("android.widget.EditText")), WAIT)
+        assertNotNull("There is no text field", field)
+        field.text = text
         device.waitForIdle(2_000)
-        val lug = device.wait(Until.findObject(By.pkg(APP).checked(true).descStartsWith("Lug ")), WAIT)
-        if (lug == null) screenshot("missing_lug")
-        assertNotNull("No lug is lit", lug)
-        return lug.contentDescription.substringBefore(",")
     }
 
     /** Answers the system question about the microphone. */
@@ -105,13 +113,14 @@ class AppRobot {
     /** Recordings running on the whole device, as the system reports them. */
     fun recordings(): Int = audio.activeRecordingConfigurations.size
 
-    fun waitForRecordings(count: Int, wait: Long = 10_000): Boolean {
-        val end = SystemClock.uptimeMillis() + wait
+    fun expectRecordings(count: Int, reason: String) {
+        val end = SystemClock.uptimeMillis() + 10_000
         while (SystemClock.uptimeMillis() < end) {
-            if (recordings() == count) return true
+            if (recordings() == count) return
             SystemClock.sleep(100)
         }
-        return false
+        screenshot("recordings")
+        assertEquals(reason, count, recordings())
     }
 
     fun waitForNoNetwork(): Boolean {

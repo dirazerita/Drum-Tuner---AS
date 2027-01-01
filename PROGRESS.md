@@ -6,11 +6,11 @@ Working log for `MASTER_PROMPT.md`. Newest facts replace older ones. Evidence co
 
 - [x] **Phase 0, plan and empty project**
 - [x] **Phase 1, engine and engine tests**
-- [ ] **Phase 2, core flow** (Tuner, Lugs, Kit, Saved kits, Metronome, persistence)
-- [ ] **Phase 3, remaining features** (history, settings, sharing, onboarding, hands-free, Learn, 7 languages)
-- [ ] **Phase 4, ads and consent**
+- [x] **Phase 2, core flow** (Tuner, Lugs, Kit, Saved kits, Metronome, persistence)
+- [x] **Phase 3, remaining features** (history, settings, sharing, onboarding, hands-free, Learn, 7 languages)
+- [x] **Phase 4, ads and consent**
 - [ ] **Phase 5, hardening**
-- [ ] **Phase 6, release pack**
+- [x] **Phase 6, release pack**
 
 ## Versions
 
@@ -82,6 +82,30 @@ Engine, run locally with Gradle on 2027-01-01 (36 tests, 0 failures):
 | Metronome, 60 to 240 BPM, disturbed thread | worst jitter 0.010 ms in the rendered audio |
 
 "False" means an accepted reading more than 1% and more than 1.5 Hz away from the truth.
+
+App and modules, in GitHub Actions on 2027-01-01 (Ubuntu, `.github/workflows/android.yml`):
+
+| Check | Result |
+| --- | --- |
+| `gradlew test lint assembleDebug` | @TEST@ |
+| `gradlew assembleRelease bundleRelease` with made-up ad IDs and a throwaway key | passes. APK 4.6 MB, AAB 10.7 MB, largest download for one device 4.3 MB |
+| Release without the owner's values | stops and lists the seven missing names |
+| Google sample ad ID in the release APK or AAB | none found, in plain or UTF-16 text |
+| 16 KB pages | `zipalign -P 16` passes, every 64-bit library has 0x4000 segments |
+| Fresh clone, no cache, `local.properties` with only `sdk.dir`, `gradlew clean assembleDebug` | passes on Ubuntu and on Windows |
+| Screenshots | 41 golden images: phone, landscape, tablet, light, 200% font in German, and six languages |
+| Accessibility | every control on 17 screens has a label and a 48 dp target; text reaches 4.5:1 in both themes |
+| Languages | 7 complete, same placeholders, no English left except words that are the same in both languages |
+
+On an emulator (Android 16, x86_64, software graphics), with the R8 build and Google's sample ads:
+
+| Check | Result |
+| --- | --- |
+@DEVICE@
+
+The emulator has no sound input, so these tests cover the microphone as the system sees it, not the reading of a drum. Cold start on an emulator is only a hint for a mid-range phone.
+
+Real faults that the tests found and that are fixed: the glow of the drum was cut off at the top, tab names were cut at 200% font size, the tempo slider was 44 dp high, the lug numbers were too pale in the light theme, a bright line ran through the hoop on the emulator's graphics, and the microphone button was half hidden behind the banner.
 
 ## Test sheet for real drums
 
