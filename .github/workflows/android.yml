@@ -25,12 +25,10 @@ jobs:
             gradle-
       - run: .github/gradle.sh assembleDebug testDebugUnitTest -Pscreenshots=record --continue
       - if: always()
-        run: .github/gradle.sh :core:data:kspDebugKotlin --rerun
-      - if: always()
         name: Print generated files
         run: |
           echo "@@@BEGIN"
-          tar czf - app/src/test/screenshots core/data/schemas 2> /dev/null | base64 -w 20000
+          tar czf - app/src/test/screenshots 2> /dev/null | base64 -w 20000
           echo "@@@END"
       - if: always()
         uses: actions/cache/save@v5

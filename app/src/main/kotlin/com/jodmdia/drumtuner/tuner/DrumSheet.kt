@@ -88,7 +88,7 @@ private fun DrumSheetContent(
             onValueChange = { if (it.endInclusive - it.start >= MIN_WIDTH) values = it },
             onValueChangeFinished = { onRange(SearchRange(values.start.toDouble(), values.endInclusive.toDouble())) },
             valueRange = SLIDER_LOW..SLIDER_HIGH,
-            modifier = Modifier.heightIn(min = 48.dp).semantics { contentDescription = sliderLabel },
+            modifier = Modifier.semantics { contentDescription = sliderLabel }.heightIn(min = 48.dp),
         )
         if (customRange) SecondaryButton(stringResource(R.string.automatic_range), { onRange(null) })
         PrimaryButton(stringResource(R.string.done), onDone, Modifier.fillMaxWidth())
