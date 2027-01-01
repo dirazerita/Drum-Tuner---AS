@@ -189,7 +189,7 @@ fun LugsScreen(state: LugsUiState, expanded: Boolean = false, actions: LugsActio
                     ) { LugDetails(state, actions) }
                 }
             } else {
-                val drumHeight = (maxHeight - 230.dp).coerceIn(250.dp, 540.dp)
+                val drumHeight = (maxHeight - if (state.granted) 246.dp else 340.dp).coerceIn(230.dp, 540.dp)
                 Column(
                     Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp).padding(top = 16.dp, bottom = 12.dp),
                     Arrangement.spacedBy(12.dp),

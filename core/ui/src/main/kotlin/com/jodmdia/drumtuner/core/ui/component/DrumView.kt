@@ -208,16 +208,15 @@ private fun DrawScope.drawHoop(radius: Float, colors: StageColors) {
         )
     }
     // Brushed metal: the light comes from above, so the top and bottom edges catch it.
-    val metal = Brush.sweepGradient(
-        0.00f to colors.hoopDark,
-        0.20f to lerp(colors.hoopDark, colors.hoopBright, 0.35f),
-        0.25f to lerp(colors.hoopDark, colors.hoopBright, 0.5f),
-        0.50f to colors.hoopDark,
-        0.70f to colors.hoopBright,
-        0.75f to lerp(colors.hoopBright, colors.lightSoft, if (colors.isDark) 0.45f else 0f),
-        0.80f to colors.hoopBright,
-        1.00f to colors.hoopDark,
-        center = center,
+    // A vertical gradient, because a sweep gradient leaves a bright seam on some graphics chips.
+    val metal = Brush.verticalGradient(
+        0.000f to lerp(colors.hoopBright, colors.lightSoft, if (colors.isDark) 0.45f else 0f),
+        0.025f to colors.hoopBright,
+        0.500f to colors.hoopDark,
+        0.975f to lerp(colors.hoopDark, colors.hoopBright, 0.35f),
+        1.000f to lerp(colors.hoopDark, colors.hoopBright, 0.5f),
+        startY = center.y - radius,
+        endY = center.y + radius,
     )
     val width = radius * 0.13f
     drawCircle(metal, radius = radius - width / 2 - radius * 0.01f, style = Stroke(width))

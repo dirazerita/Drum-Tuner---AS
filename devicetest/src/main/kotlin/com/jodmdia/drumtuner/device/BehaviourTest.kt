@@ -84,6 +84,8 @@ class BehaviourTest {
     @Test
     fun worksInFlightMode() {
         app.shell("cmd connectivity airplane-mode enable")
+        assertEquals("1", app.shell("settings get global airplane_mode_on").trim())
+        assertTrue("no network is left", app.waitForNoNetwork())
         app.grantMicrophone()
         app.launch()
         app.skipIntro()

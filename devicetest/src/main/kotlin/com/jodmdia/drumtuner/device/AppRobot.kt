@@ -3,6 +3,7 @@ package com.jodmdia.drumtuner.device
 import android.content.Context
 import android.content.Intent
 import android.media.AudioManager
+import android.net.ConnectivityManager
 import android.os.SystemClock
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.uiautomator.By
@@ -109,6 +110,15 @@ class AppRobot {
         while (SystemClock.uptimeMillis() < end) {
             if (recordings() == count) return true
             SystemClock.sleep(100)
+        }
+        return false
+    }
+
+    fun waitForNoNetwork(): Boolean {
+        val connectivity = context.getSystemService(ConnectivityManager::class.java)
+        repeat(50) {
+            if (connectivity.activeNetwork == null) return true
+            SystemClock.sleep(200)
         }
         return false
     }

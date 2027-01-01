@@ -8,3 +8,4 @@
 *.otf binary
 *.keystore binary
 *.jks binary
+app/src/main/baseline-prof.txt linguist-generated=true -diff
