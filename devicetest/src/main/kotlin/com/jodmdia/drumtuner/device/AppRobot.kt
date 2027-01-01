@@ -117,7 +117,8 @@ class AppRobot {
         if (landscape) device.setOrientationLandscape() else device.setOrientationNatural()
         val end = SystemClock.uptimeMillis() + WAIT
         while (SystemClock.uptimeMillis() < end) {
-            val bounds = device.findObject(By.pkg(APP).depth(0))?.visibleBounds
+            // The window is replaced while the device turns, so it can vanish between two calls.
+            val bounds = runCatching { device.findObject(By.pkg(APP).depth(0))?.visibleBounds }.getOrNull()
             if (bounds != null && (bounds.width() > bounds.height()) == landscape) {
                 device.waitForIdle(2_000)
                 SystemClock.sleep(1_000)
