@@ -8,6 +8,7 @@ googleServices = "4.6.0"
 crashlyticsPlugin = "3.0.8"
 
 compileSdk = "37"
+compileSdkMinor = "2"
 targetSdk = "36"
 minSdk = "26"
 
