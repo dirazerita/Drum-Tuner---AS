@@ -41,6 +41,7 @@ import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.selected
@@ -158,7 +159,8 @@ private fun DrumCanvas(
             ripple.animateTo(1f, tween(620, easing = LinearOutSlowInEasing))
         }
     }
-    val pulse = if (activeLug == null) 0.5f else {
+    // Previews and screenshot tests need a picture that stands still.
+    val pulse = if (activeLug == null || LocalInspectionMode.current) 0.5f else {
         val transition = rememberInfiniteTransition(label = "active lug")
         transition.animateFloat(0f, 1f, infiniteRepeatable(tween(900), RepeatMode.Reverse), label = "pulse").value
     }

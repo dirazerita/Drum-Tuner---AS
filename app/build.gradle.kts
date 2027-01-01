@@ -1,3 +1,4 @@
+import org.gradle.api.tasks.testing.logging.TestExceptionFormat
 import java.time.Duration
 import java.util.Properties
 
@@ -118,7 +119,10 @@ val screenshots = providers.gradleProperty("screenshots").orElse("off")
 tasks.withType<Test>().configureEach {
     maxHeapSize = "3g"
     timeout = Duration.ofMinutes(12)
-    testLogging { events("passed", "failed") }
+    testLogging {
+        events("passed", "failed")
+        exceptionFormat = TestExceptionFormat.FULL
+    }
     systemProperty("roborazzi.test.record", screenshots.get() == "record")
     systemProperty("roborazzi.test.verify", screenshots.get() == "verify")
 }

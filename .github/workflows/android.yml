@@ -5,8 +5,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: android-${{ github.ref }}
-  cancel-in-progress: true
+  group: android-${{ github.sha }}
 jobs:
   test:
     runs-on: ubuntu-latest

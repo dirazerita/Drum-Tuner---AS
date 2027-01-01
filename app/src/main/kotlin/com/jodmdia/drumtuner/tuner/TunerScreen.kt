@@ -141,7 +141,7 @@ fun TunerScreen(state: TunerUiState, expanded: Boolean = false, actions: TunerAc
                 // The drum takes what the details leave, within limits that keep it large and round.
                 val drumHeight = (maxHeight - 250.dp).coerceIn(220.dp, 520.dp)
                 Column(
-                    Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp).padding(bottom = 12.dp),
+                    Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp).padding(top = 16.dp, bottom = 12.dp),
                     Arrangement.spacedBy(14.dp),
                     Alignment.CenterHorizontally,
                 ) {
