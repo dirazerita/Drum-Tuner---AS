@@ -15,7 +15,7 @@ import com.jodmdia.drumtuner.core.ads.AdIds
 import com.jodmdia.drumtuner.core.ads.AdsManager
 import com.jodmdia.drumtuner.core.ads.Analytics
 import com.jodmdia.drumtuner.core.ads.GoogleAdsManager
-import com.jodmdia.drumtuner.core.ads.ReviewPrompter
+import com.jodmdia.drumtuner.core.ads.PlayReviewPrompter
 import com.jodmdia.drumtuner.core.ads.createAnalytics
 import com.jodmdia.drumtuner.core.ads.statisticsAllowed
 import com.jodmdia.drumtuner.core.data.SettingsRepository
@@ -99,7 +99,7 @@ object AppModule {
         ads: AdsManager,
         analytics: Analytics,
         scope: CoroutineScope,
-    ) = CoreActions(settings, ads, analytics, ReviewPrompter(context), scope)
+    ) = CoreActions(settings, ads, analytics, PlayReviewPrompter(context), scope)
 
     /** The default preferences file, which is where the consent standard (IAB TCF) stores its result. */
     private fun consentPreferences(context: Context): SharedPreferences =

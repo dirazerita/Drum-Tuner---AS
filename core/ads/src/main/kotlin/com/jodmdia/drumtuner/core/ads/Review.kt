@@ -18,11 +18,16 @@ object ReviewPolicy {
     private fun quiet(at: Long?, now: Long) = at == null || now - at !in 0 until QUIET_AFTER_AD_OR_ERROR_MILLIS
 }
 
+fun interface ReviewPrompter {
+    /** [onShown] runs when the request was handed to the system. */
+    fun request(activity: Activity, onShown: () -> Unit)
+}
+
 /** Asks Google Play for its own review sheet. Play decides whether it really appears. */
-class ReviewPrompter(context: Context) {
+class PlayReviewPrompter(context: Context) : ReviewPrompter {
     private val manager = ReviewManagerFactory.create(context)
 
-    fun request(activity: Activity, onShown: () -> Unit) {
+    override fun request(activity: Activity, onShown: () -> Unit) {
         manager.requestReviewFlow().addOnSuccessListener { info ->
             if (activity.isFinishing || activity.isDestroyed) return@addOnSuccessListener
             manager.launchReviewFlow(activity, info)

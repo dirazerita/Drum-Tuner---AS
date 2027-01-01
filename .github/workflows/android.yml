@@ -14,12 +14,21 @@ jobs:
       - uses: actions/checkout@v5
       - uses: actions/setup-java@v5
         with: { distribution: temurin, java-version: 21 }
-      - uses: actions/cache@v5
+      - uses: actions/cache/restore@v5
         with:
           path: |
             ~/.gradle/caches
             ~/.gradle/wrapper
-          key: gradle-${{ hashFiles('gradle/libs.versions.toml', 'gradle/wrapper/gradle-wrapper.properties') }}-${{ github.sha }}
+            ~/.m2
+          key: gradle-${{ github.sha }}
           restore-keys: gradle-
-      - run: ./gradlew help --warning-mode all
-      - run: ./gradlew assembleDebug testDebugUnitTest --continue
+      - run: .github/gradle.sh assembleDebug --warning-mode all
+      - run: .github/gradle.sh testDebugUnitTest --continue
+      - if: always()
+        uses: actions/cache/save@v5
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+            ~/.m2
+          key: gradle-${{ github.sha }}-${{ github.run_attempt }}

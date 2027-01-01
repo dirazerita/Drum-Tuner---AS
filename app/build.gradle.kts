@@ -101,6 +101,14 @@ android {
     }
 }
 
+// -Pscreenshots=record writes the golden images, -Pscreenshots=verify compares with them.
+val screenshots = providers.gradleProperty("screenshots").orElse("off")
+tasks.withType<Test>().configureEach {
+    maxHeapSize = "3g"
+    systemProperty("roborazzi.test.record", screenshots.get() == "record")
+    systemProperty("roborazzi.test.verify", screenshots.get() == "verify")
+}
+
 /** Runs only with release tasks, so sync and debug builds never depend on the owner's values. */
 abstract class CheckReleaseValues : DefaultTask() {
     @get:Input
