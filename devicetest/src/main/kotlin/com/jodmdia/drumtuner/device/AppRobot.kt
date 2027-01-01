@@ -11,8 +11,10 @@ import androidx.test.uiautomator.UiDevice
 import androidx.test.uiautomator.UiObject2
 import androidx.test.uiautomator.Until
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
+import org.junit.Assert.fail
 import java.io.File
 import java.util.regex.Pattern
 
@@ -57,7 +59,7 @@ class AppRobot {
 
     fun see(text: String): UiObject2 {
         val found = find(text)
-        if (found == null) screenshot("missing")
+        if (found == null) screenshot("missing ${text.filter { it.isLetter() }}".replace(" ", "_"))
         assertNotNull("'$text' is not on the screen", found)
         return found!!
     }
@@ -100,10 +102,31 @@ class AppRobot {
     /** Answers the system question about the microphone. */
     fun answerPermission(allow: Boolean) {
         val id = if (allow) "permission_allow_foreground_only_button" else "permission_deny_button"
-        val button = device.wait(Until.findObject(By.res(Pattern.compile(".*:id/$id"))), WAIT)
-        assertNotNull("The system did not ask for the microphone", button)
-        button.click()
-        device.waitForIdle()
+        val button = By.res(Pattern.compile(".*:id/$id"))
+        assertTrue("The system did not ask for the microphone", device.wait(Until.hasObject(button), WAIT))
+        // The dialog ignores taps while it is still moving in.
+        repeat(5) {
+            runCatching { device.findObject(button)?.click() }
+            if (device.wait(Until.gone(button), 2_000)) return
+        }
+        assertFalse("The question of the system stays open", device.hasObject(button))
+    }
+
+    /** Turns the device and waits until the app fills the turned screen. */
+    fun turn(landscape: Boolean) {
+        if (landscape) device.setOrientationLandscape() else device.setOrientationNatural()
+        val end = SystemClock.uptimeMillis() + WAIT
+        while (SystemClock.uptimeMillis() < end) {
+            val bounds = device.findObject(By.pkg(APP).depth(0))?.visibleBounds
+            if (bounds != null && (bounds.width() > bounds.height()) == landscape) {
+                device.waitForIdle(2_000)
+                SystemClock.sleep(1_000)
+                return
+            }
+            SystemClock.sleep(200)
+        }
+        screenshot("not_turned")
+        fail("The app did not turn")
     }
 
     fun grantMicrophone() {

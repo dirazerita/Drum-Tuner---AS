@@ -101,6 +101,7 @@ class BehaviourTest {
         app.tap("Saved. Open kit")
         app.see("Check pitch")
         app.screenshot("kit_detail_offline")
+        app.tap("Back")
         app.tap("Learn")
         app.see("Seat a new head")
         app.screenshot("learn_offline")
@@ -123,11 +124,11 @@ class BehaviourTest {
         app.seeCurrentLug(4)
         app.tap("Skip")
         app.seeCurrentLug(2)
-        app.device.setOrientationLandscape()
+        app.turn(landscape = true)
         app.seeCurrentLug(2)
         app.expectRecordings(1, "still listening")
         app.screenshot("lugs_landscape")
-        app.device.setOrientationNatural()
+        app.turn(landscape = false)
         app.seeCurrentLug(2)
     }
 
