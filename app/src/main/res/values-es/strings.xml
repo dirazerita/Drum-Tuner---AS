@@ -1,0 +1,320 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_tuner">Afinar</string>
+    <string name="tab_lugs">Tensores</string>
+    <string name="tab_kit">Batería</string>
+    <string name="tab_learn">Aprender</string>
+    <string name="tab_metronome">Metrónomo</string>
+    <string name="settings">Ajustes</string>
+    <string name="back">Atrás</string>
+    <string name="cancel">Cancelar</string>
+    <string name="done">Listo</string>
+    <string name="save">Guardar</string>
+    <string name="delete">Eliminar</string>
+    <string name="share">Compartir</string>
+    <string name="clear">Borrar</string>
+    <string name="next">Siguiente</string>
+    <string name="not_now">Ahora no</string>
+    <string name="try_again">Reintentar</string>
+    <string name="automatic">Automático</string>
+    <string name="value_hz">%1$s Hz</string>
+    <string name="value_cents">%1$s cents</string>
+    <string name="unit_hz">Hz</string>
+    <string name="inches">%1$d″</string>
+    <string name="drum_with_size">%2$s de %1$s″</string>
+    <string name="drum_kick">Bombo</string>
+    <string name="drum_floor_tom">Tom de piso</string>
+    <string name="drum_rack_tom">Tom aéreo</string>
+    <string name="drum_snare">Caja</string>
+    <string name="head_batter">Batidor</string>
+    <string name="head_resonant">Resonante</string>
+    <string name="confidence_low">Lectura dudosa</string>
+    <string name="confidence_medium">Lectura aceptable</string>
+    <string name="confidence_high">Lectura clara</string>
+    <string name="large_display">Pantalla grande</string>
+    <string name="close_large_display">Cerrar pantalla grande</string>
+    <string name="voice_on">Activar la voz</string>
+    <string name="voice_off">Desactivar la voz</string>
+    <string name="tuner_hint">Golpea una vez en el centro del tambor</string>
+    <string name="tuner_paused">Micrófono en pausa</string>
+    <string name="tuner_needs_mic">Listo en cuanto permitas el micrófono</string>
+    <string name="tuner_tip">Apaga el otro parche y deja sonar la nota. Mantén el móvil a 10–30 cm.</string>
+    <string name="tuner_reading_description">%1$s, nota %2$s, %3$s, %4$s</string>
+    <string name="last_hits">Últimos cinco golpes, en Hz</string>
+    <string name="hold">Fijar la mejor</string>
+    <string name="release">Soltar</string>
+    <string name="holding_best">Mejor lectura fijada</string>
+    <string name="pause_mic">Pausar</string>
+    <string name="resume_mic">Escuchar</string>
+    <string name="reject_quiet">Muy bajo. Golpea un poco más fuerte o acerca el móvil.</string>
+    <string name="reject_clipped">Demasiado fuerte para el micrófono. Golpea más suave o aleja el móvil.</string>
+    <string name="reject_overlapping">Hubo un segundo golpe demasiado pronto. Golpea una vez y deja sonar.</string>
+    <string name="reject_short">El sonido se apagó muy rápido. Quita el apagador y prueba otra vez.</string>
+    <string name="reject_unclear">Ese golpe no dio un tono claro. Prueba en un sitio más silencioso.</string>
+    <string name="reject_range">El tono más fuerte está fuera del rango. Revisa el tamaño del tambor o el rango.</string>
+    <string name="mic_title">Deja que la app oiga tu tambor</string>
+    <string name="mic_reason">El micrófono mide el tono de cada golpe. El sonido se analiza solo en este móvil. Nunca se guarda ni se envía.</string>
+    <string name="mic_without">El plan de la batería, las lecciones y el metrónomo funcionan sin él.</string>
+    <string name="mic_refused">El micrófono está bloqueado para esta app. Puedes permitirlo en los ajustes del sistema.</string>
+    <string name="mic_allow">Permitir micrófono</string>
+    <string name="mic_settings">Abrir ajustes del sistema</string>
+    <string name="mic_unavailable">El micrófono está ocupado o no existe. Cierra otras apps que graben.</string>
+    <string name="mic_silent">El micrófono solo envía silencio. Revisa el interruptor del micrófono en los ajustes rápidos.</string>
+    <string name="choose_drum">¿Qué tambor?</string>
+    <string name="diameter">Diámetro</string>
+    <string name="search_range">Rango de búsqueda</string>
+    <string name="search_range_detail">La app busca el tono solo en este rango, que depende del tamaño del tambor. Redúcelo si otros sonidos molestan.</string>
+    <string name="range_from_to">%1$s a %2$s</string>
+    <string name="automatic_range">Usar el rango automático</string>
+    <string name="kit_drum_title">Tambor de tu batería</string>
+    <string name="leave_kit_drum">Dejar este tambor</string>
+    <string name="saved_pitch">Guardado: %1$s</string>
+    <string name="planned_pitch">Planeado: %1$s</string>
+    <string name="no_saved_pitch">Aún no hay un tono guardado para este tambor.</string>
+    <string name="drift_steady">Sigue afinado</string>
+    <string name="drift_lower">Ha bajado, %1$s</string>
+    <string name="drift_higher">Ha subido, %1$s</string>
+    <string name="store_check">Anotar esta revisión</string>
+    <string name="store_tuning">Guardar como afinación</string>
+    <string name="tuning_stored">Afinación guardada</string>
+    <string name="check_stored">Revisión anotada</string>
+    <string name="voice_reading">%1$s. %2$s hercios.</string>
+    <string name="voice_sharp">\u0020sostenido\u0020</string>
+    <string name="voice_tighten">Aprieta.</string>
+    <string name="voice_loosen">Afloja.</string>
+    <string name="voice_good">Bien.</string>
+    <string name="voice_again">Otra vez.</string>
+    <string name="voice_lug">Tensor %1$d.</string>
+    <string name="voice_done">Todos los tensores están iguales.</string>
+    <string name="lugs_setup">%1$s, %2$d tensores</string>
+    <string name="history">Historial de tensores</string>
+    <string name="advice_tighten">Aprieta</string>
+    <string name="advice_loosen">Afloja</string>
+    <string name="advice_good">Bien</string>
+    <string name="advice_again">Otra vez</string>
+    <string name="not_measured">aún sin medir</string>
+    <string name="lug_number">Tensor %1$d</string>
+    <string name="between_lugs">entre el tensor más alto y el más bajo</string>
+    <string name="hit_near_lug">Golpea junto al tensor</string>
+    <string name="mode_jump">Ese golpe hizo sonar otro tono del parche y no se contó. Golpea a unos 3 cm del aro, junto al tensor.</string>
+    <string name="mode_jump_accept">El tono cambió de verdad</string>
+    <string name="skip">Saltar</string>
+    <string name="start_over">Empezar de nuevo</string>
+    <string name="finish_round">Terminar</string>
+    <string name="measure_intro">Primero un mapa rápido: golpea una vez junto a cada tensor que se ilumine.</string>
+    <string name="measure_again_intro">Otra vuelta, porque cada tensor también mueve a sus vecinos.</string>
+    <string name="adjust_intro">Ahora los que se desvían. Gira un poco y golpea otra vez.</string>
+    <string name="last_lug">Tensor %1$d: %2$s</string>
+    <string name="last_lug_values">%1$s, %2$s respecto al objetivo</string>
+    <string name="spread_line">Diferencia entre tensores: antes %1$s, ahora %2$s</string>
+    <string name="round_done">Este parche está parejo</string>
+    <string name="round_goal">Tono en el borde: %1$s</string>
+    <string name="round_saved">Guardado en el historial</string>
+    <string name="save_round">Guardar resultado</string>
+    <string name="check_again">Revisar todos otra vez</string>
+    <string name="next_drum">Nueva ronda</string>
+    <string name="before">Antes</string>
+    <string name="after">Ahora</string>
+    <string name="lug_count">Número de tensores</string>
+    <string name="head">Parche</string>
+    <string name="lug_target">Objetivo en el borde</string>
+    <string name="lug_target_detail">Déjalo vacío para igualar los tensores entre sí. Escribe un tono para llevarlos todos a él.</string>
+    <string name="lug_target_field">Tono en Hz</string>
+    <string name="lug_target_error">Escribe un número de 30 a 800</string>
+    <string name="history_empty">Aún no hay rondas guardadas</string>
+    <string name="history_empty_detail">Termina una ronda en Tensores y guárdala para verla aquí.</string>
+    <string name="share_round">%1$s, parche %2$s, %3$s\nTono en el borde: %4$s\n%5$s\nTensores en sentido horario desde arriba, en Hz: %6$s</string>
+    <string name="delete_round_title">¿Eliminar esta ronda?</string>
+    <string name="delete_round_text">No se puede recuperar.</string>
+    <string name="kit_title">Plan de la batería</string>
+    <string name="saved_kits">Baterías guardadas</string>
+    <string name="kit_intro">Elige la relación entre los tambores. Toca el altavoz para oír un objetivo y afinar de oído.</string>
+    <string name="by_interval">Por intervalo</string>
+    <string name="by_feel">Por carácter</string>
+    <string name="interval_between_toms">Intervalo entre toms</string>
+    <string name="interval_major_second">Segunda mayor</string>
+    <string name="interval_minor_third">Tercera menor</string>
+    <string name="interval_major_third">Tercera mayor</string>
+    <string name="interval_perfect_fourth">Cuarta justa</string>
+    <string name="interval_perfect_fifth">Quinta justa</string>
+    <string name="lowest_tom">Tom más grave</string>
+    <string name="semitones_from_suggestion">%1$s semitonos respecto a la sugerencia</string>
+    <string name="semitone_down">Un semitono más bajo</string>
+    <string name="semitone_up">Un semitono más alto</string>
+    <string name="feel_low">Grave y profundo</string>
+    <string name="feel_medium">Equilibrado</string>
+    <string name="feel_high">Agudo y abierto</string>
+    <string name="head_relation">Parche resonante respecto al batidor</string>
+    <string name="relation_lower">Más bajo</string>
+    <string name="relation_equal">Igual</string>
+    <string name="relation_higher">Más alto</string>
+    <string name="starting_points">Son puntos de partida, no reglas. El casco, los parches y la sala deciden qué suena bien. En la caja, el parche resonante va siempre una quinta más alto.</string>
+    <string name="head_targets">En el borde: batidor %1$s, resonante %2$s</string>
+    <string name="unusual_pitch">Poco común para este tamaño. El parche puede quedar flojo o ahogado.</string>
+    <string name="play_tone">Oír %2$s para %1$s</string>
+    <string name="stop_tone">Detener el tono</string>
+    <string name="edit_drum">Editar %1$s</string>
+    <string name="add_drum">Añadir tambor</string>
+    <string name="remove_drum">Quitar tambor</string>
+    <string name="save_kit">Guardar batería</string>
+    <string name="open_saved_kit">Guardada. Abrir</string>
+    <string name="kit_name">Nombre de la batería</string>
+    <string name="slots_full_title">Los %1$d espacios están ocupados</string>
+    <string name="slots_full_text">Mira un anuncio y consigue %1$d espacios más para siempre. También puedes eliminar una batería que ya no uses.</string>
+    <string name="watch_ad">Ver anuncio</string>
+    <string name="ad_not_ready">No hay ningún anuncio listo. Revisa la conexión e inténtalo más tarde.</string>
+    <string name="kits_empty">Aún no hay baterías guardadas</string>
+    <string name="kits_empty_detail">Planea tu batería, guárdala y vuelve para ver qué tambor se desafinó.</string>
+    <string name="plan_kit">Planear batería</string>
+    <string name="slots_used">%1$d de %2$d espacios usados</string>
+    <string name="kit_detail_intro">Revisa un tambor contra su tono guardado o iguala sus tensores.</string>
+    <string name="rename_kit">Cambiar nombre</string>
+    <string name="delete_kit">Eliminar batería</string>
+    <string name="delete_kit_title">¿Eliminar «%1$s»?</string>
+    <string name="delete_kit_text">Se eliminan sus tambores y tonos guardados. Las rondas de tensores siguen en el historial.</string>
+    <string name="share_kit">Afinación de %1$s</string>
+    <string name="no_pitch_yet">aún sin tono</string>
+    <string name="checked_at">Revisado: %1$s</string>
+    <string name="batter_is">Parche batidor: %1$s</string>
+    <string name="resonant_is">Parche resonante: %1$s</string>
+    <string name="batter_head_field">Parche batidor, p. ej. arenado, doble capa</string>
+    <string name="resonant_head_field">Parche resonante, p. ej. transparente, fino</string>
+    <string name="check_pitch">Revisar tono</string>
+    <string name="tune_lugs">Igualar tensores</string>
+    <string name="learn_title">Aprender</string>
+    <string name="learn_intro">Lecciones cortas para leer junto al tambor.</string>
+    <string name="lesson_read">Leída</string>
+    <string name="try_tuner">Abrir el afinador</string>
+    <string name="try_lugs">Abrir tensores</string>
+    <string name="try_kit">Abrir el plan</string>
+    <string name="metronome_title">Metrónomo</string>
+    <string name="bpm">BPM</string>
+    <string name="bpm_value">%1$d pulsos por minuto</string>
+    <string name="start">Empezar</string>
+    <string name="stop">Parar</string>
+    <string name="tempo">Tempo</string>
+    <string name="slower">Un pulso más lento</string>
+    <string name="faster">Un pulso más rápido</string>
+    <string name="tap_tempo">Marcar el tempo</string>
+    <string name="beats_per_bar">Pulsos por compás</string>
+    <string name="clicks_per_beat">Clics por pulso</string>
+    <string name="clicks_quarter">Negras</string>
+    <string name="clicks_eighth">Corcheas</string>
+    <string name="clicks_triplet">Tresillos</string>
+    <string name="clicks_sixteenth">Semicorcheas</string>
+    <string name="accent_first">Acento en el primer pulso</string>
+    <string name="settings_tuning">Afinación</string>
+    <string name="reference_pitch">Tono de referencia</string>
+    <string name="a4_value">La4 = %1$d Hz</string>
+    <string name="a4_down">Bajar la referencia 1 Hz</string>
+    <string name="a4_up">Subir la referencia 1 Hz</string>
+    <string name="note_names">Nombres de las notas</string>
+    <string name="notes_letters">C D E … B</string>
+    <string name="notes_german">C D E … H</string>
+    <string name="notes_solfege">Do Re Mi</string>
+    <string name="sensitivity">Sensibilidad del micrófono</string>
+    <string name="sensitivity_detail">Baja para salas ruidosas, alta para golpes suaves.</string>
+    <string name="sensitivity_low">Baja</string>
+    <string name="sensitivity_normal">Normal</string>
+    <string name="sensitivity_high">Alta</string>
+    <string name="lug_tolerance">Cuándo un tensor está bien</string>
+    <string name="lug_tolerance_detail">Distancia al objetivo, en cents. 100 cents son un semitono.</string>
+    <string name="tolerance_fine">Fino, 10</string>
+    <string name="tolerance_normal">Normal, 20</string>
+    <string name="tolerance_relaxed">Amplio, 35</string>
+    <string name="voice_prompts">Avisos de voz</string>
+    <string name="voice_prompts_detail">El móvil dice qué sigue y la llave se queda en tu mano.</string>
+    <string name="keep_screen_on">Mantener la pantalla encendida al escuchar</string>
+    <string name="settings_display">Pantalla</string>
+    <string name="theme">Tema</string>
+    <string name="theme_system">Como el móvil</string>
+    <string name="theme_dark">Escenario, oscuro</string>
+    <string name="theme_light">Claro</string>
+    <string name="language">Idioma de la app</string>
+    <string name="settings_privacy">Privacidad</string>
+    <string name="privacy_summary">El sonido del micrófono nunca sale de este móvil ni se guarda. Las baterías y el historial también se quedan aquí. Los anuncios y, si lo permites, las estadísticas de uso usan internet.</string>
+    <string name="usage_statistics">Compartir estadísticas de uso</string>
+    <string name="usage_statistics_detail">Número de tareas terminadas e informes de fallos. Sin sonido, nombres ni ubicación.</string>
+    <string name="privacy_options">Opciones de privacidad de anuncios</string>
+    <string name="privacy_policy">Política de privacidad</string>
+    <string name="settings_about">Acerca de</string>
+    <string name="show_intro">Ver la introducción otra vez</string>
+    <string name="licenses">Licencias de código abierto</string>
+    <string name="version">Versión %1$s</string>
+    <string name="skip_intro">Omitir</string>
+    <string name="get_started">Empezar</string>
+    <string name="page_of">%1$d de %2$d</string>
+    <string name="intro_tune_title">Golpea y mira el tono</string>
+    <string name="intro_tune_text">Cada golpe muestra tono, nota y qué tan segura es la lectura. Si un golpe no sirve, la app dice por qué.</string>
+    <string name="intro_lugs_title">Sigue la luz de tensor en tensor</string>
+    <string name="intro_lugs_text">El patrón en estrella muestra dónde golpear y si apretar o aflojar. Los avisos de voz te dejan las manos libres.</string>
+    <string name="intro_mic_title">Sin registro ni límite de tiempo</string>
+    <string name="intro_mic_text">Todo funciona sin conexión y lo pagan los anuncios. El micrófono solo se usa con una pantalla de afinación abierta y no se guarda ningún sonido.</string>
+    <string name="lesson_seat_title">Montar un parche nuevo</string>
+    <string name="lesson_seat_summary">Un parche que apoya plano en el filo mantiene la afinación.</string>
+    <string name="lesson_finger_title">Empezar a mano</string>
+    <string name="lesson_finger_summary">La tensión pareja empieza antes de usar la llave.</string>
+    <string name="lesson_star_title">Girar en estrella</string>
+    <string name="lesson_star_summary">Cruzar el tambor mantiene el aro nivelado.</string>
+    <string name="lesson_heads_title">Parche batidor y resonante</string>
+    <string name="lesson_heads_summary">Los dos parches juntos dan el tono y la duración de la nota.</string>
+    <string name="lesson_muffling_title">Apagar con cuidado</string>
+    <string name="lesson_muffling_summary">Afina primero y quita solo lo que moleste.</string>
+    <string name="lesson_reading_title">Lograr una lectura clara</string>
+    <string name="lesson_reading_summary">Unos pocos hábitos hacen que cada golpe cuente.</string>
+    <plurals name="drum_count">
+        <item quantity="one">%1$d tambor</item>
+        <item quantity="many">%1$d tambores</item>
+        <item quantity="other">%1$d tambores</item>
+    </plurals>
+    <plurals name="drums_drifted">
+        <item quantity="one">%1$d tambor se desafinó</item>
+        <item quantity="many">%1$d tambores se desafinaron</item>
+        <item quantity="other">%1$d tambores se desafinaron</item>
+    </plurals>
+    <string-array name="lesson_seat_steps">
+        <item>Quita el parche viejo. Limpia el filo del casco y el interior del aro con un paño seco.</item>
+        <item>Apoya el parche nuevo y comprueba que gira libre. Si se balancea, el filo o el parche no está plano.</item>
+        <item>Pon el aro y gira cada tensor hasta que apenas toque.</item>
+        <item>Sube todos los tensores media vuelta cada uno, en estrella, hasta que no haya arrugas.</item>
+        <item>Presiona el centro con suavidad con la mano plana. Un leve crujido del pegamento es normal.</item>
+        <item>Afina un poco por encima del objetivo, deja reposar unos minutos, baja y vuelve a subir hasta la nota.</item>
+    </string-array>
+    <string-array name="lesson_finger_steps">
+        <item>Pon una gota de aceite ligero en las roscas si los tensores van ásperos.</item>
+        <item>Gira todos los tensores con dos dedos hasta que se paren solos.</item>
+        <item>Da otra vuelta. Los primeros suelen quedar flojos otra vez.</item>
+        <item>Mira el aro de lado. La distancia al casco debe ser igual en todo el contorno.</item>
+        <item>A partir de aquí usa la llave y gira cada tensor la misma pequeña cantidad.</item>
+    </string-array>
+    <string-array name="lesson_star_steps">
+        <item>Empieza por cualquier tensor y que sea el número uno.</item>
+        <item>Cruza al tensor de enfrente y luego ve a un par que aún no hayas girado.</item>
+        <item>Gira un cuarto de vuelta o menos cada vez. Los pasos pequeños mantienen el parche centrado.</item>
+        <item>Con cinco tensores, salta uno cada vez y llegarás a todos.</item>
+        <item>Tras dos vueltas, toca a unos 3 cm del aro junto a cada tensor y compara el tono. La pantalla Tensores lo hace contigo.</item>
+    </string-array>
+    <string-array name="lesson_heads_steps">
+        <item>El parche batidor da el tacto. El resonante da forma a cómo suena la nota.</item>
+        <item>Los dos iguales: un tono largo y parejo.</item>
+        <item>Resonante más alto: una nota más corta con una ligera caída.</item>
+        <item>Resonante más bajo: un sonido más lleno que pide más cuidado.</item>
+        <item>En la caja, mantén el parche fino de bordonera claramente más alto que el batidor.</item>
+        <item>Apaga un parche sobre un cojín o banqueta mientras afinas el otro, o medirás los dos a la vez.</item>
+    </string-array>
+    <string-array name="lesson_muffling_steps">
+        <item>Quita todo apagador antes de afinar. Un parche muerto no da un tono claro.</item>
+        <item>Escucha desde donde está el público. Un zumbido molesto de cerca suele perderse con la banda.</item>
+        <item>Empieza con un trozo pequeño de gel o cinta doblada cerca del aro.</item>
+        <item>Muévelo antes de añadir más. Unos centímetros cambian mucho.</item>
+        <item>Si un tom sigue gruñendo, revisa primero el parche resonante. Los tensores desiguales suelen ser la causa.</item>
+    </string-array>
+    <string-array name="lesson_reading_steps">
+        <item>Elige primero el tambor y su tamaño. Así la app sabe dónde buscar.</item>
+        <item>Apoya el tambor en algo blando para que suene un solo parche. Desconecta la bordonera.</item>
+        <item>Para el tono del tambor, golpea el centro. Para un tensor, a unos 3 cm del aro.</item>
+        <item>Golpea una vez con fuerza media y deja sonar un segundo.</item>
+        <item>Fíate de un valor cuando dos o tres golpes coincidan.</item>
+        <item>Los bombos grandes están al límite de lo que oye el micrófono de un móvil. Si no sale nada claro, toca junto a un tensor.</item>
+    </string-array>
+</resources>

@@ -1,0 +1,320 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_tuner">Afinar</string>
+    <string name="tab_lugs">Parafusos</string>
+    <string name="tab_kit">Bateria</string>
+    <string name="tab_learn">Aprender</string>
+    <string name="tab_metronome">Metrônomo</string>
+    <string name="settings">Configurações</string>
+    <string name="back">Voltar</string>
+    <string name="cancel">Cancelar</string>
+    <string name="done">Concluído</string>
+    <string name="save">Salvar</string>
+    <string name="delete">Excluir</string>
+    <string name="share">Compartilhar</string>
+    <string name="clear">Limpar</string>
+    <string name="next">Avançar</string>
+    <string name="not_now">Agora não</string>
+    <string name="try_again">Tentar de novo</string>
+    <string name="automatic">Automático</string>
+    <string name="value_hz">%1$s Hz</string>
+    <string name="value_cents">%1$s cents</string>
+    <string name="unit_hz">Hz</string>
+    <string name="inches">%1$d″</string>
+    <string name="drum_with_size">%2$s de %1$s″</string>
+    <string name="drum_kick">Bumbo</string>
+    <string name="drum_floor_tom">Surdo</string>
+    <string name="drum_rack_tom">Tom</string>
+    <string name="drum_snare">Caixa</string>
+    <string name="head_batter">Batedeira</string>
+    <string name="head_resonant">Resposta</string>
+    <string name="confidence_low">Leitura incerta</string>
+    <string name="confidence_medium">Leitura razoável</string>
+    <string name="confidence_high">Leitura clara</string>
+    <string name="large_display">Tela ampliada</string>
+    <string name="close_large_display">Fechar tela ampliada</string>
+    <string name="voice_on">Ativar voz</string>
+    <string name="voice_off">Desativar voz</string>
+    <string name="tuner_hint">Bata uma vez no centro do tambor</string>
+    <string name="tuner_paused">Microfone em pausa</string>
+    <string name="tuner_needs_mic">Pronto assim que o microfone for liberado</string>
+    <string name="tuner_tip">Abafe a outra pele e deixe a nota soar. Segure o celular a 10–30 cm.</string>
+    <string name="tuner_reading_description">%1$s, nota %2$s, %3$s, %4$s</string>
+    <string name="last_hits">Últimas cinco batidas, em Hz</string>
+    <string name="hold">Fixar a melhor</string>
+    <string name="release">Liberar</string>
+    <string name="holding_best">Melhor leitura fixada</string>
+    <string name="pause_mic">Pausar</string>
+    <string name="resume_mic">Ouvir</string>
+    <string name="reject_quiet">Muito baixo. Bata um pouco mais forte ou aproxime o celular.</string>
+    <string name="reject_clipped">Alto demais para o microfone. Bata mais leve ou afaste o celular.</string>
+    <string name="reject_overlapping">Houve uma segunda batida cedo demais. Bata uma vez e deixe soar.</string>
+    <string name="reject_short">O som morreu rápido demais. Tire o abafador e tente de novo.</string>
+    <string name="reject_unclear">Essa batida não teve uma nota clara. Tente em um lugar mais silencioso.</string>
+    <string name="reject_range">O som mais forte está fora da faixa de busca. Confira o tamanho do tambor ou a faixa.</string>
+    <string name="mic_title">Deixe o app ouvir seu tambor</string>
+    <string name="mic_reason">O microfone mede a nota de cada batida. O som é analisado só neste celular. Nunca é salvo nem enviado.</string>
+    <string name="mic_without">O plano da bateria, as lições e o metrônomo funcionam sem ele.</string>
+    <string name="mic_refused">O microfone está bloqueado para este app. Você pode liberar nas configurações do sistema.</string>
+    <string name="mic_allow">Permitir microfone</string>
+    <string name="mic_settings">Abrir configurações</string>
+    <string name="mic_unavailable">O microfone está ocupado ou ausente. Feche outros apps que gravam.</string>
+    <string name="mic_silent">O microfone só envia silêncio. Confira o botão do microfone nas configurações rápidas.</string>
+    <string name="choose_drum">Qual tambor?</string>
+    <string name="diameter">Diâmetro</string>
+    <string name="search_range">Faixa de busca</string>
+    <string name="search_range_detail">O app procura a nota só nesta faixa, que segue o tamanho do tambor. Diminua se outros sons atrapalharem.</string>
+    <string name="range_from_to">%1$s a %2$s</string>
+    <string name="automatic_range">Usar a faixa automática</string>
+    <string name="kit_drum_title">Tambor da sua bateria</string>
+    <string name="leave_kit_drum">Sair deste tambor</string>
+    <string name="saved_pitch">Salvo: %1$s</string>
+    <string name="planned_pitch">Planejado: %1$s</string>
+    <string name="no_saved_pitch">Ainda não há nota salva para este tambor.</string>
+    <string name="drift_steady">Continua afinado</string>
+    <string name="drift_lower">Baixou, %1$s</string>
+    <string name="drift_higher">Subiu, %1$s</string>
+    <string name="store_check">Anotar esta checagem</string>
+    <string name="store_tuning">Salvar como afinação</string>
+    <string name="tuning_stored">Afinação salva</string>
+    <string name="check_stored">Checagem anotada</string>
+    <string name="voice_reading">%1$s. %2$s hertz.</string>
+    <string name="voice_sharp">\u0020sustenido\u0020</string>
+    <string name="voice_tighten">Aperte.</string>
+    <string name="voice_loosen">Afrouxe.</string>
+    <string name="voice_good">Bom.</string>
+    <string name="voice_again">De novo.</string>
+    <string name="voice_lug">Parafuso %1$d.</string>
+    <string name="voice_done">Todos os parafusos estão iguais.</string>
+    <string name="lugs_setup">%1$s, %2$d parafusos</string>
+    <string name="history">Histórico dos parafusos</string>
+    <string name="advice_tighten">Aperte</string>
+    <string name="advice_loosen">Afrouxe</string>
+    <string name="advice_good">Bom</string>
+    <string name="advice_again">Bata de novo</string>
+    <string name="not_measured">ainda não medido</string>
+    <string name="lug_number">Parafuso %1$d</string>
+    <string name="between_lugs">entre o parafuso mais alto e o mais baixo</string>
+    <string name="hit_near_lug">Bata perto do parafuso</string>
+    <string name="mode_jump">Essa batida soou como outro tom da pele e não foi contada. Bata a uns 3 cm do aro, ao lado do parafuso.</string>
+    <string name="mode_jump_accept">A nota mudou mesmo</string>
+    <string name="skip">Pular</string>
+    <string name="start_over">Recomeçar</string>
+    <string name="finish_round">Terminar</string>
+    <string name="measure_intro">Primeiro um mapa rápido: bata uma vez perto de cada parafuso aceso.</string>
+    <string name="measure_again_intro">Mais uma volta, porque cada parafuso também mexe nos vizinhos.</string>
+    <string name="adjust_intro">Agora os que estão fora. Gire um pouco e bata de novo.</string>
+    <string name="last_lug">Parafuso %1$d: %2$s</string>
+    <string name="last_lug_values">%1$s, %2$s em relação à meta</string>
+    <string name="spread_line">Diferença entre parafusos: antes %1$s, agora %2$s</string>
+    <string name="round_done">Esta pele está uniforme</string>
+    <string name="round_goal">Nota na borda: %1$s</string>
+    <string name="round_saved">Salvo no histórico</string>
+    <string name="save_round">Salvar resultado</string>
+    <string name="check_again">Checar todos de novo</string>
+    <string name="next_drum">Nova rodada</string>
+    <string name="before">Antes</string>
+    <string name="after">Agora</string>
+    <string name="lug_count">Número de parafusos</string>
+    <string name="head">Pele</string>
+    <string name="lug_target">Meta na borda</string>
+    <string name="lug_target_detail">Deixe vazio para igualar os parafusos entre si. Digite uma nota para levar todos a ela.</string>
+    <string name="lug_target_field">Nota em Hz</string>
+    <string name="lug_target_error">Digite um número de 30 a 800</string>
+    <string name="history_empty">Nenhuma rodada salva</string>
+    <string name="history_empty_detail">Termine uma rodada em Parafusos e salve para ver aqui.</string>
+    <string name="share_round">%1$s, pele %2$s, %3$s\nNota na borda: %4$s\n%5$s\nParafusos no sentido horário a partir do topo, em Hz: %6$s</string>
+    <string name="delete_round_title">Excluir esta rodada?</string>
+    <string name="delete_round_text">Não dá para recuperar.</string>
+    <string name="kit_title">Plano da bateria</string>
+    <string name="saved_kits">Baterias salvas</string>
+    <string name="kit_intro">Escolha a relação entre os tambores. Toque no alto-falante para ouvir a meta e afinar de ouvido.</string>
+    <string name="by_interval">Por intervalo</string>
+    <string name="by_feel">Por caráter</string>
+    <string name="interval_between_toms">Intervalo entre os tons</string>
+    <string name="interval_major_second">Segunda maior</string>
+    <string name="interval_minor_third">Terça menor</string>
+    <string name="interval_major_third">Terça maior</string>
+    <string name="interval_perfect_fourth">Quarta justa</string>
+    <string name="interval_perfect_fifth">Quinta justa</string>
+    <string name="lowest_tom">Tom mais grave</string>
+    <string name="semitones_from_suggestion">%1$s semitons em relação à sugestão</string>
+    <string name="semitone_down">Um semitom abaixo</string>
+    <string name="semitone_up">Um semitom acima</string>
+    <string name="feel_low">Grave e cheio</string>
+    <string name="feel_medium">Equilibrado</string>
+    <string name="feel_high">Agudo e aberto</string>
+    <string name="head_relation">Pele de resposta em relação à batedeira</string>
+    <string name="relation_lower">Mais baixa</string>
+    <string name="relation_equal">Igual</string>
+    <string name="relation_higher">Mais alta</string>
+    <string name="starting_points">São pontos de partida, não regras. O casco, as peles e a sala decidem o que soa bem. Na caixa, a pele de resposta fica sempre uma quinta acima.</string>
+    <string name="head_targets">Na borda: batedeira %1$s, resposta %2$s</string>
+    <string name="unusual_pitch">Incomum para este tamanho. A pele pode ficar frouxa ou sufocada.</string>
+    <string name="play_tone">Ouvir %2$s para %1$s</string>
+    <string name="stop_tone">Parar o som</string>
+    <string name="edit_drum">Editar %1$s</string>
+    <string name="add_drum">Adicionar tambor</string>
+    <string name="remove_drum">Remover tambor</string>
+    <string name="save_kit">Salvar bateria</string>
+    <string name="open_saved_kit">Salva. Abrir</string>
+    <string name="kit_name">Nome da bateria</string>
+    <string name="slots_full_title">Os %1$d espaços estão ocupados</string>
+    <string name="slots_full_text">Veja um anúncio e ganhe mais %1$d espaços para sempre. Você também pode excluir uma bateria que não usa mais.</string>
+    <string name="watch_ad">Ver anúncio</string>
+    <string name="ad_not_ready">Nenhum anúncio está pronto agora. Confira a conexão e tente mais tarde.</string>
+    <string name="kits_empty">Nenhuma bateria salva</string>
+    <string name="kits_empty_detail">Planeje sua bateria, salve e volte para ver qual tambor desafinou.</string>
+    <string name="plan_kit">Planejar bateria</string>
+    <string name="slots_used">%1$d de %2$d espaços usados</string>
+    <string name="kit_detail_intro">Confira um tambor com a nota salva ou iguale os parafusos.</string>
+    <string name="rename_kit">Renomear bateria</string>
+    <string name="delete_kit">Excluir bateria</string>
+    <string name="delete_kit_title">Excluir “%1$s”?</string>
+    <string name="delete_kit_text">Os tambores e notas salvas serão excluídos. As rodadas de parafusos ficam no histórico.</string>
+    <string name="share_kit">Afinação de %1$s</string>
+    <string name="no_pitch_yet">ainda sem nota</string>
+    <string name="checked_at">Conferido: %1$s</string>
+    <string name="batter_is">Pele batedeira: %1$s</string>
+    <string name="resonant_is">Pele de resposta: %1$s</string>
+    <string name="batter_head_field">Pele batedeira, ex.: porosa, filme duplo</string>
+    <string name="resonant_head_field">Pele de resposta, ex.: transparente, fina</string>
+    <string name="check_pitch">Conferir nota</string>
+    <string name="tune_lugs">Igualar parafusos</string>
+    <string name="learn_title">Aprender</string>
+    <string name="learn_intro">Lições curtas para ler ao lado do tambor.</string>
+    <string name="lesson_read">Lida</string>
+    <string name="try_tuner">Abrir o afinador</string>
+    <string name="try_lugs">Abrir parafusos</string>
+    <string name="try_kit">Abrir o plano</string>
+    <string name="metronome_title">Metrônomo</string>
+    <string name="bpm">BPM</string>
+    <string name="bpm_value">%1$d batidas por minuto</string>
+    <string name="start">Iniciar</string>
+    <string name="stop">Parar</string>
+    <string name="tempo">Andamento</string>
+    <string name="slower">Uma batida mais lento</string>
+    <string name="faster">Uma batida mais rápido</string>
+    <string name="tap_tempo">Marcar o andamento</string>
+    <string name="beats_per_bar">Tempos por compasso</string>
+    <string name="clicks_per_beat">Cliques por tempo</string>
+    <string name="clicks_quarter">Semínimas</string>
+    <string name="clicks_eighth">Colcheias</string>
+    <string name="clicks_triplet">Tercinas</string>
+    <string name="clicks_sixteenth">Semicolcheias</string>
+    <string name="accent_first">Acento no primeiro tempo</string>
+    <string name="settings_tuning">Afinação</string>
+    <string name="reference_pitch">Nota de referência</string>
+    <string name="a4_value">Lá4 = %1$d Hz</string>
+    <string name="a4_down">Baixar a referência em 1 Hz</string>
+    <string name="a4_up">Subir a referência em 1 Hz</string>
+    <string name="note_names">Nomes das notas</string>
+    <string name="notes_letters">C D E … B</string>
+    <string name="notes_german">C D E … H</string>
+    <string name="notes_solfege">Dó Ré Mi</string>
+    <string name="sensitivity">Sensibilidade do microfone</string>
+    <string name="sensitivity_detail">Baixa para locais barulhentos, alta para batidas leves.</string>
+    <string name="sensitivity_low">Baixa</string>
+    <string name="sensitivity_normal">Normal</string>
+    <string name="sensitivity_high">Alta</string>
+    <string name="lug_tolerance">Quando um parafuso está bom</string>
+    <string name="lug_tolerance_detail">Distância da meta, em cents. 100 cents são um semitom.</string>
+    <string name="tolerance_fine">Fino, 10</string>
+    <string name="tolerance_normal">Normal, 20</string>
+    <string name="tolerance_relaxed">Amplo, 35</string>
+    <string name="voice_prompts">Avisos de voz</string>
+    <string name="voice_prompts_detail">O celular diz o próximo passo e a chave de afinação fica na mão.</string>
+    <string name="keep_screen_on">Manter a tela ligada enquanto ouve</string>
+    <string name="settings_display">Tela</string>
+    <string name="theme">Tema</string>
+    <string name="theme_system">Como o celular</string>
+    <string name="theme_dark">Palco, escuro</string>
+    <string name="theme_light">Claro</string>
+    <string name="language">Idioma do app</string>
+    <string name="settings_privacy">Privacidade</string>
+    <string name="privacy_summary">O som do microfone nunca sai deste celular e nunca é salvo. Baterias e histórico também ficam aqui. Anúncios e, se você permitir, estatísticas de uso usam a internet.</string>
+    <string name="usage_statistics">Compartilhar estatísticas de uso</string>
+    <string name="usage_statistics_detail">Número de tarefas concluídas e relatórios de falhas. Sem som, nomes ou localização.</string>
+    <string name="privacy_options">Opções de privacidade dos anúncios</string>
+    <string name="privacy_policy">Política de Privacidade</string>
+    <string name="settings_about">Sobre</string>
+    <string name="show_intro">Ver a introdução de novo</string>
+    <string name="licenses">Licenças de código aberto</string>
+    <string name="version">Versão %1$s</string>
+    <string name="skip_intro">Pular</string>
+    <string name="get_started">Começar</string>
+    <string name="page_of">%1$d de %2$d</string>
+    <string name="intro_tune_title">Bata e veja a nota</string>
+    <string name="intro_tune_text">Cada batida mostra altura, nota e o quanto a leitura é segura. Se uma batida não serve, o app diz por quê.</string>
+    <string name="intro_lugs_title">Siga a luz de parafuso em parafuso</string>
+    <string name="intro_lugs_text">O padrão em estrela mostra onde bater e se é para apertar ou afrouxar. Os avisos de voz deixam as mãos livres.</string>
+    <string name="intro_mic_title">Sem login, sem limite de tempo</string>
+    <string name="intro_mic_text">Tudo funciona offline e é pago por anúncios. O microfone só é usado com uma tela de afinação aberta, e nenhum som é salvo.</string>
+    <string name="lesson_seat_title">Assentar uma pele nova</string>
+    <string name="lesson_seat_summary">Uma pele bem apoiada na borda segura a afinação.</string>
+    <string name="lesson_finger_title">Começar com os dedos</string>
+    <string name="lesson_finger_summary">A tensão igual começa antes de usar a chave.</string>
+    <string name="lesson_star_title">Girar em estrela</string>
+    <string name="lesson_star_summary">Cruzar o tambor mantém o aro nivelado.</string>
+    <string name="lesson_heads_title">Pele batedeira e de resposta</string>
+    <string name="lesson_heads_summary">As duas peles juntas fazem a nota e a duração do som.</string>
+    <string name="lesson_muffling_title">Abafar com cuidado</string>
+    <string name="lesson_muffling_summary">Afine primeiro e tire só o que incomoda.</string>
+    <string name="lesson_reading_title">Conseguir uma leitura clara</string>
+    <string name="lesson_reading_summary">Alguns hábitos fazem cada batida valer.</string>
+    <plurals name="drum_count">
+        <item quantity="one">%1$d tambor</item>
+        <item quantity="many">%1$d tambores</item>
+        <item quantity="other">%1$d tambores</item>
+    </plurals>
+    <plurals name="drums_drifted">
+        <item quantity="one">%1$d tambor desafinou</item>
+        <item quantity="many">%1$d tambores desafinaram</item>
+        <item quantity="other">%1$d tambores desafinaram</item>
+    </plurals>
+    <string-array name="lesson_seat_steps">
+        <item>Tire a pele velha. Limpe a borda do casco e a parte de dentro do aro com um pano seco.</item>
+        <item>Apoie a pele nova e veja se ela gira livre. Se balançar, a borda ou a pele não está plana.</item>
+        <item>Coloque o aro e gire cada parafuso até encostar.</item>
+        <item>Aperte todos os parafusos meia volta cada, em estrela, até as rugas sumirem.</item>
+        <item>Pressione o centro de leve com a mão aberta. Um estalo leve da cola é normal.</item>
+        <item>Afine um pouco acima da meta, deixe descansar alguns minutos, desça e suba de novo até a nota.</item>
+    </string-array>
+    <string-array name="lesson_finger_steps">
+        <item>Pingue uma gota de óleo leve nas roscas se os parafusos estiverem ásperos.</item>
+        <item>Gire todos os parafusos com dois dedos até pararem sozinhos.</item>
+        <item>Dê mais uma volta. Os primeiros costumam ficar frouxos de novo.</item>
+        <item>Olhe o aro de lado. A distância até o casco deve ser igual em toda a volta.</item>
+        <item>Daqui em diante use a chave e gire cada parafuso a mesma pequena medida.</item>
+    </string-array>
+    <string-array name="lesson_star_steps">
+        <item>Comece por qualquer parafuso e chame de número um.</item>
+        <item>Cruze para o parafuso do lado oposto e siga para um par que ainda não girou.</item>
+        <item>Gire no máximo um quarto de volta por vez. Passos pequenos mantêm a pele centrada.</item>
+        <item>Com cinco parafusos, pule um a cada vez e você chega a todos.</item>
+        <item>Depois de duas voltas, toque a uns 3 cm do aro perto de cada parafuso e compare. A tela Parafusos faz isso com você.</item>
+    </string-array>
+    <string-array name="lesson_heads_steps">
+        <item>A pele batedeira define o toque. A de resposta molda como a nota soa.</item>
+        <item>As duas iguais: um som longo e regular.</item>
+        <item>Resposta mais alta: uma nota mais curta, com leve queda.</item>
+        <item>Resposta mais baixa: um som mais cheio, que pede mais cuidado.</item>
+        <item>Na caixa, mantenha a pele fina da esteira bem mais alta que a batedeira.</item>
+        <item>Abafe uma pele em uma almofada ou banco enquanto afina a outra, senão você mede as duas juntas.</item>
+    </string-array>
+    <string-array name="lesson_muffling_steps">
+        <item>Tire todo o abafamento antes de afinar. Uma pele morta não dá uma nota clara.</item>
+        <item>Ouça de onde fica o público. Uma sobra que incomoda de perto costuma sumir com a banda.</item>
+        <item>Comece com um pedaço pequeno de gel ou fita dobrada perto do aro.</item>
+        <item>Mude de lugar antes de pôr mais. Poucos centímetros mudam muito.</item>
+        <item>Se um tom continua roncando, confira primeiro a pele de resposta. Parafusos desiguais ali são causa comum.</item>
+    </string-array>
+    <string-array name="lesson_reading_steps">
+        <item>Escolha primeiro o tambor e o tamanho. Assim o app sabe onde procurar.</item>
+        <item>Apoie o tambor em algo macio para só uma pele soar. Solte a esteira.</item>
+        <item>Para a nota do tambor, bata no centro. Para um parafuso, a uns 3 cm do aro.</item>
+        <item>Bata uma vez com força média e deixe soar um segundo.</item>
+        <item>Confie em um valor quando duas ou três batidas concordarem.</item>
+        <item>Bumbos grandes ficam no limite do que o microfone do celular ouve. Se nada sair claro, toque perto de um parafuso.</item>
+    </string-array>
+</resources>

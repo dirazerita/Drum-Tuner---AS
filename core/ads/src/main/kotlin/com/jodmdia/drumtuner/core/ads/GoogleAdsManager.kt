@@ -44,7 +44,7 @@ class GoogleAdsManager(
     private val ids: AdIds,
     private val analytics: Analytics,
     /** Called whenever the user's consent may have changed. */
-    private val onConsentChanged: () -> Unit,
+    private val onConsentChanged: (canRequestAds: Boolean) -> Unit,
 ) : AdsManager, DefaultLifecycleObserver {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private val store = AdHistoryStore(context, CoroutineScope(SupervisorJob() + Dispatchers.IO))
@@ -104,12 +104,12 @@ class GoogleAdsManager(
     private fun onConsentKnown() {
         privacyOptionsRequired.value =
             consent.privacyOptionsRequirementStatus == ConsentInformation.PrivacyOptionsRequirementStatus.REQUIRED
-        onConsentChanged()
+        onConsentChanged(consent.canRequestAds())
         if (!consent.canRequestAds()) {
             adsAllowed.value = false
             return
         }
-        if (started.compareAndSet(false, true)) startSdk() else if (MobileAds.isInitialized()) adsAllowed.value = true
+        if (started.compareAndSet(false, true)) startSdk() else if (MobileAds.isInitialized) adsAllowed.value = true
     }
 
     private fun startSdk() {

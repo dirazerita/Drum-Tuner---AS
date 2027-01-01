@@ -1,0 +1,320 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_tuner">Accordeur</string>
+    <string name="tab_lugs">Tirants</string>
+    <string name="tab_kit">Kit</string>
+    <string name="tab_learn">Apprendre</string>
+    <string name="tab_metronome">Métronome</string>
+    <string name="settings">Réglages</string>
+    <string name="back">Retour</string>
+    <string name="cancel">Annuler</string>
+    <string name="done">Terminé</string>
+    <string name="save">Enregistrer</string>
+    <string name="delete">Supprimer</string>
+    <string name="share">Partager</string>
+    <string name="clear">Effacer</string>
+    <string name="next">Suivant</string>
+    <string name="not_now">Plus tard</string>
+    <string name="try_again">Réessayer</string>
+    <string name="automatic">Automatique</string>
+    <string name="value_hz">%1$s Hz</string>
+    <string name="value_cents">%1$s cents</string>
+    <string name="unit_hz">Hz</string>
+    <string name="inches">%1$d″</string>
+    <string name="drum_with_size">%2$s %1$s″</string>
+    <string name="drum_kick">Grosse caisse</string>
+    <string name="drum_floor_tom">Tom basse</string>
+    <string name="drum_rack_tom">Tom alto</string>
+    <string name="drum_snare">Caisse claire</string>
+    <string name="head_batter">Frappe</string>
+    <string name="head_resonant">Résonance</string>
+    <string name="confidence_low">Mesure incertaine</string>
+    <string name="confidence_medium">Mesure correcte</string>
+    <string name="confidence_high">Mesure nette</string>
+    <string name="large_display">Grand affichage</string>
+    <string name="close_large_display">Quitter le grand affichage</string>
+    <string name="voice_on">Activer la voix</string>
+    <string name="voice_off">Couper la voix</string>
+    <string name="tuner_hint">Frappez une fois au centre du fût</string>
+    <string name="tuner_paused">Micro en pause</string>
+    <string name="tuner_needs_mic">Prêt dès que le micro est autorisé</string>
+    <string name="tuner_tip">Étouffez l’autre peau et laissez sonner. Tenez le téléphone à 10–30 cm.</string>
+    <string name="tuner_reading_description">%1$s, note %2$s, %3$s, %4$s</string>
+    <string name="last_hits">Cinq dernières frappes, en Hz</string>
+    <string name="hold">Figer la meilleure</string>
+    <string name="release">Libérer</string>
+    <string name="holding_best">Meilleure mesure figée</string>
+    <string name="pause_mic">Pause</string>
+    <string name="resume_mic">Écouter</string>
+    <string name="reject_quiet">Trop faible. Frappez un peu plus fort ou rapprochez le téléphone.</string>
+    <string name="reject_clipped">Trop fort pour le micro. Frappez moins fort ou éloignez le téléphone.</string>
+    <string name="reject_overlapping">Une deuxième frappe est arrivée trop tôt. Frappez une fois et laissez sonner.</string>
+    <string name="reject_short">Le son s’est éteint trop vite. Retirez la sourdine et réessayez.</string>
+    <string name="reject_unclear">Pas de hauteur nette dans cette frappe. Réessayez dans un endroit plus calme.</string>
+    <string name="reject_range">Le son dominant est hors de la plage de recherche. Vérifiez la taille du fût ou la plage.</string>
+    <string name="mic_title">Laissez l’app entendre votre fût</string>
+    <string name="mic_reason">Le micro mesure la hauteur de chaque frappe. Le son est analysé uniquement sur ce téléphone. Il n’est jamais enregistré ni envoyé.</string>
+    <string name="mic_without">Le plan du kit, les leçons et le métronome marchent sans lui.</string>
+    <string name="mic_refused">Le micro est bloqué pour cette app. Vous pouvez l’autoriser dans les réglages du système.</string>
+    <string name="mic_allow">Autoriser le micro</string>
+    <string name="mic_settings">Ouvrir les réglages</string>
+    <string name="mic_unavailable">Le micro est occupé ou absent. Fermez les autres apps qui enregistrent.</string>
+    <string name="mic_silent">Le micro n’envoie que du silence. Vérifiez l’interrupteur du micro dans les réglages rapides.</string>
+    <string name="choose_drum">Quel fût ?</string>
+    <string name="diameter">Diamètre</string>
+    <string name="search_range">Plage de recherche</string>
+    <string name="search_range_detail">L’app cherche la hauteur uniquement dans cette plage, qui suit la taille du fût. Resserrez-la si d’autres sons gênent.</string>
+    <string name="range_from_to">%1$s à %2$s</string>
+    <string name="automatic_range">Utiliser la plage automatique</string>
+    <string name="kit_drum_title">Fût de votre kit</string>
+    <string name="leave_kit_drum">Quitter ce fût</string>
+    <string name="saved_pitch">Enregistré : %1$s</string>
+    <string name="planned_pitch">Prévu : %1$s</string>
+    <string name="no_saved_pitch">Aucune hauteur enregistrée pour ce fût.</string>
+    <string name="drift_steady">Toujours accordé</string>
+    <string name="drift_lower">A baissé, %1$s</string>
+    <string name="drift_higher">A monté, %1$s</string>
+    <string name="store_check">Noter ce contrôle</string>
+    <string name="store_tuning">Enregistrer comme accord du fût</string>
+    <string name="tuning_stored">Accord enregistré</string>
+    <string name="check_stored">Contrôle noté</string>
+    <string name="voice_reading">%1$s. %2$s hertz.</string>
+    <string name="voice_sharp">\u0020dièse\u0020</string>
+    <string name="voice_tighten">Serrez.</string>
+    <string name="voice_loosen">Desserrez.</string>
+    <string name="voice_good">Bien.</string>
+    <string name="voice_again">Encore une fois.</string>
+    <string name="voice_lug">Tirant %1$d.</string>
+    <string name="voice_done">Tous les tirants sont égaux.</string>
+    <string name="lugs_setup">%1$s, %2$d tirants</string>
+    <string name="history">Historique des tirants</string>
+    <string name="advice_tighten">Serrez</string>
+    <string name="advice_loosen">Desserrez</string>
+    <string name="advice_good">Bon</string>
+    <string name="advice_again">Refrappez</string>
+    <string name="not_measured">pas encore mesuré</string>
+    <string name="lug_number">Tirant %1$d</string>
+    <string name="between_lugs">entre le tirant le plus haut et le plus bas</string>
+    <string name="hit_near_lug">Frappez près du tirant</string>
+    <string name="mode_jump">Cette frappe a fait sonner un autre mode de la peau, elle n’est pas comptée. Frappez à environ 3 cm du bord, près du tirant.</string>
+    <string name="mode_jump_accept">La hauteur a vraiment changé</string>
+    <string name="skip">Passer</string>
+    <string name="start_over">Recommencer</string>
+    <string name="finish_round">Terminer</string>
+    <string name="measure_intro">D’abord un relevé rapide : frappez une fois près de chaque tirant allumé.</string>
+    <string name="measure_again_intro">Encore un tour, car chaque tirant agit aussi sur ses voisins.</string>
+    <string name="adjust_intro">Passons à ceux qui dévient. Tournez un peu, puis frappez.</string>
+    <string name="last_lug">Tirant %1$d : %2$s</string>
+    <string name="last_lug_values">%1$s, %2$s par rapport au but</string>
+    <string name="spread_line">Écart entre tirants : %1$s avant, %2$s maintenant</string>
+    <string name="round_done">Cette peau est homogène</string>
+    <string name="round_goal">Hauteur au bord : %1$s</string>
+    <string name="round_saved">Enregistré dans l’historique</string>
+    <string name="save_round">Enregistrer le résultat</string>
+    <string name="check_again">Revérifier tous les tirants</string>
+    <string name="next_drum">Nouveau tour</string>
+    <string name="before">Avant</string>
+    <string name="after">Maintenant</string>
+    <string name="lug_count">Nombre de tirants</string>
+    <string name="head">Peau</string>
+    <string name="lug_target">Cible au bord</string>
+    <string name="lug_target_detail">Laissez vide pour égaliser les tirants entre eux. Saisissez une hauteur pour tous les y amener.</string>
+    <string name="lug_target_field">Hauteur en Hz</string>
+    <string name="lug_target_error">Saisissez un nombre de 30 à 800</string>
+    <string name="history_empty">Aucun tour enregistré</string>
+    <string name="history_empty_detail">Terminez un tour dans l’écran Tirants et enregistrez-le pour le voir ici.</string>
+    <string name="share_round">%1$s, peau de %2$s, %3$s\nHauteur au bord : %4$s\n%5$s\nTirants dans le sens horaire depuis le haut, en Hz : %6$s</string>
+    <string name="delete_round_title">Supprimer ce tour ?</string>
+    <string name="delete_round_text">Il ne pourra pas être récupéré.</string>
+    <string name="kit_title">Plan du kit</string>
+    <string name="saved_kits">Kits enregistrés</string>
+    <string name="kit_intro">Choisissez le rapport entre les fûts. Touchez le haut-parleur pour entendre une cible et l’accorder à l’oreille.</string>
+    <string name="by_interval">Par intervalle</string>
+    <string name="by_feel">Par caractère</string>
+    <string name="interval_between_toms">Intervalle entre les toms</string>
+    <string name="interval_major_second">Seconde majeure</string>
+    <string name="interval_minor_third">Tierce mineure</string>
+    <string name="interval_major_third">Tierce majeure</string>
+    <string name="interval_perfect_fourth">Quarte juste</string>
+    <string name="interval_perfect_fifth">Quinte juste</string>
+    <string name="lowest_tom">Tom le plus grave</string>
+    <string name="semitones_from_suggestion">%1$s demi-tons par rapport à la suggestion</string>
+    <string name="semitone_down">Un demi-ton plus bas</string>
+    <string name="semitone_up">Un demi-ton plus haut</string>
+    <string name="feel_low">Grave et profond</string>
+    <string name="feel_medium">Équilibré</string>
+    <string name="feel_high">Aigu et ouvert</string>
+    <string name="head_relation">Peau de résonance par rapport à la frappe</string>
+    <string name="relation_lower">Plus bas</string>
+    <string name="relation_equal">Identique</string>
+    <string name="relation_higher">Plus haut</string>
+    <string name="starting_points">Ce sont des points de départ, pas des règles. Le fût, les peaux et la pièce décident. Pour la caisse claire, la peau de résonance est toujours une quinte plus haut.</string>
+    <string name="head_targets">Au bord : frappe %1$s, résonance %2$s</string>
+    <string name="unusual_pitch">Inhabituel pour cette taille. La peau peut sembler molle ou étranglée.</string>
+    <string name="play_tone">Jouer %2$s pour : %1$s</string>
+    <string name="stop_tone">Arrêter le son</string>
+    <string name="edit_drum">Modifier : %1$s</string>
+    <string name="add_drum">Ajouter un fût</string>
+    <string name="remove_drum">Retirer le fût</string>
+    <string name="save_kit">Enregistrer le kit</string>
+    <string name="open_saved_kit">Enregistré. Ouvrir</string>
+    <string name="kit_name">Nom du kit</string>
+    <string name="slots_full_title">Les %1$d emplacements sont utilisés</string>
+    <string name="slots_full_text">Regardez une publicité pour obtenir %1$d emplacements de plus, définitivement. Vous pouvez aussi supprimer un kit inutile.</string>
+    <string name="watch_ad">Regarder la pub</string>
+    <string name="ad_not_ready">Aucune publicité n’est prête. Vérifiez la connexion et réessayez plus tard.</string>
+    <string name="kits_empty">Aucun kit enregistré</string>
+    <string name="kits_empty_detail">Planifiez votre kit, enregistrez-le, puis revenez voir quel fût s’est désaccordé.</string>
+    <string name="plan_kit">Planifier un kit</string>
+    <string name="slots_used">%1$d emplacements utilisés sur %2$d</string>
+    <string name="kit_detail_intro">Contrôlez un fût par rapport à sa hauteur enregistrée, ou égalisez ses tirants.</string>
+    <string name="rename_kit">Renommer le kit</string>
+    <string name="delete_kit">Supprimer le kit</string>
+    <string name="delete_kit_title">Supprimer « %1$s » ?</string>
+    <string name="delete_kit_text">Ses fûts et hauteurs enregistrées seront supprimés. Les tours de tirants restent dans l’historique.</string>
+    <string name="share_kit">Accord de %1$s</string>
+    <string name="no_pitch_yet">pas encore de hauteur</string>
+    <string name="checked_at">Contrôlé : %1$s</string>
+    <string name="batter_is">Peau de frappe : %1$s</string>
+    <string name="resonant_is">Peau de résonance : %1$s</string>
+    <string name="batter_head_field">Peau de frappe, par ex. sablée, double pli</string>
+    <string name="resonant_head_field">Peau de résonance, par ex. transparente, fine</string>
+    <string name="check_pitch">Contrôler la hauteur</string>
+    <string name="tune_lugs">Égaliser les tirants</string>
+    <string name="learn_title">Apprendre</string>
+    <string name="learn_intro">De courtes leçons à lire près du fût.</string>
+    <string name="lesson_read">Lu</string>
+    <string name="try_tuner">Ouvrir l’accordeur</string>
+    <string name="try_lugs">Ouvrir les tirants</string>
+    <string name="try_kit">Ouvrir le plan du kit</string>
+    <string name="metronome_title">Métronome</string>
+    <string name="bpm">BPM</string>
+    <string name="bpm_value">%1$d battements par minute</string>
+    <string name="start">Démarrer</string>
+    <string name="stop">Arrêter</string>
+    <string name="tempo">Tempo</string>
+    <string name="slower">Un battement plus lent</string>
+    <string name="faster">Un battement plus rapide</string>
+    <string name="tap_tempo">Taper le tempo</string>
+    <string name="beats_per_bar">Temps par mesure</string>
+    <string name="clicks_per_beat">Clics par temps</string>
+    <string name="clicks_quarter">Noires</string>
+    <string name="clicks_eighth">Croches</string>
+    <string name="clicks_triplet">Triolets</string>
+    <string name="clicks_sixteenth">Doubles croches</string>
+    <string name="accent_first">Accent sur le premier temps</string>
+    <string name="settings_tuning">Accord</string>
+    <string name="reference_pitch">Diapason</string>
+    <string name="a4_value">La4 = %1$d Hz</string>
+    <string name="a4_down">Diapason 1 Hz plus bas</string>
+    <string name="a4_up">Diapason 1 Hz plus haut</string>
+    <string name="note_names">Noms des notes</string>
+    <string name="notes_letters">C D E … B</string>
+    <string name="notes_german">C D E … H</string>
+    <string name="notes_solfege">Do Ré Mi</string>
+    <string name="sensitivity">Sensibilité du micro</string>
+    <string name="sensitivity_detail">Faible pour les lieux bruyants, élevée pour les frappes douces.</string>
+    <string name="sensitivity_low">Faible</string>
+    <string name="sensitivity_normal">Normale</string>
+    <string name="sensitivity_high">Élevée</string>
+    <string name="lug_tolerance">Quand un tirant est bon</string>
+    <string name="lug_tolerance_detail">Écart par rapport au but, en cents. 100 cents font un demi-ton.</string>
+    <string name="tolerance_fine">Précis, 10</string>
+    <string name="tolerance_normal">Normal, 20</string>
+    <string name="tolerance_relaxed">Souple, 35</string>
+    <string name="voice_prompts">Guidage vocal</string>
+    <string name="voice_prompts_detail">Le téléphone annonce l’étape suivante, la clé de batterie reste en main.</string>
+    <string name="keep_screen_on">Garder l’écran allumé pendant l’écoute</string>
+    <string name="settings_display">Affichage</string>
+    <string name="theme">Thème</string>
+    <string name="theme_system">Comme le téléphone</string>
+    <string name="theme_dark">Scène, sombre</string>
+    <string name="theme_light">Clair</string>
+    <string name="language">Langue de l’app</string>
+    <string name="settings_privacy">Confidentialité</string>
+    <string name="privacy_summary">Le son du micro ne quitte jamais ce téléphone et n’est jamais enregistré. Les kits et l’historique y restent aussi. Les publicités et, si vous l’acceptez, les statistiques d’usage passent par internet.</string>
+    <string name="usage_statistics">Partager des statistiques d’usage</string>
+    <string name="usage_statistics_detail">Nombre de tâches terminées et rapports de plantage. Ni son, ni noms, ni position.</string>
+    <string name="privacy_options">Options de confidentialité des pubs</string>
+    <string name="privacy_policy">Règles de confidentialité</string>
+    <string name="settings_about">À propos</string>
+    <string name="show_intro">Revoir l’introduction</string>
+    <string name="licenses">Licences open source</string>
+    <string name="version">Version %1$s</string>
+    <string name="skip_intro">Passer</string>
+    <string name="get_started">C’est parti</string>
+    <string name="page_of">%1$d sur %2$d</string>
+    <string name="intro_tune_title">Frappez, lisez la hauteur</string>
+    <string name="intro_tune_text">Chaque frappe donne la hauteur, la note et la fiabilité de la mesure. Si une frappe ne convient pas, l’app dit pourquoi.</string>
+    <string name="intro_lugs_title">Suivez la lumière de tirant en tirant</string>
+    <string name="intro_lugs_text">Le schéma en étoile indique où frapper et s’il faut serrer ou desserrer. Le guidage vocal garde vos mains libres.</string>
+    <string name="intro_mic_title">Sans compte, sans limite de temps</string>
+    <string name="intro_mic_text">Tout fonctionne hors ligne, financé par la publicité. Le micro ne sert que lorsqu’un écran d’accordage est ouvert, et aucun son n’est enregistré.</string>
+    <string name="lesson_seat_title">Poser une peau neuve</string>
+    <string name="lesson_seat_summary">Une peau bien à plat sur le chanfrein tient l’accord.</string>
+    <string name="lesson_finger_title">Commencer à la main</string>
+    <string name="lesson_finger_summary">Une tension égale commence avant de sortir la clé.</string>
+    <string name="lesson_star_title">Tourner en étoile</string>
+    <string name="lesson_star_summary">Passer d’un côté à l’autre garde le cercle de niveau.</string>
+    <string name="lesson_heads_title">Peau de frappe et de résonance</string>
+    <string name="lesson_heads_summary">Les deux peaux ensemble font la hauteur et la durée du son.</string>
+    <string name="lesson_muffling_title">Étouffer avec mesure</string>
+    <string name="lesson_muffling_summary">Accordez d’abord, puis n’enlevez que ce qui gêne.</string>
+    <string name="lesson_reading_title">Obtenir une mesure nette</string>
+    <string name="lesson_reading_summary">Quelques habitudes rendent chaque frappe utile.</string>
+    <plurals name="drum_count">
+        <item quantity="one">%1$d fût</item>
+        <item quantity="many">%1$d fûts</item>
+        <item quantity="other">%1$d fûts</item>
+    </plurals>
+    <plurals name="drums_drifted">
+        <item quantity="one">%1$d fût s’est désaccordé</item>
+        <item quantity="many">%1$d fûts se sont désaccordés</item>
+        <item quantity="other">%1$d fûts se sont désaccordés</item>
+    </plurals>
+    <string-array name="lesson_seat_steps">
+        <item>Retirez l’ancienne peau. Essuyez le chanfrein et l’intérieur du cercle avec un chiffon sec.</item>
+        <item>Posez la peau neuve à plat et vérifiez qu’elle tourne librement. Si elle bascule, le chanfrein ou la peau n’est pas plan.</item>
+        <item>Placez le cercle et vissez chaque tirant jusqu’au contact.</item>
+        <item>Serrez tous les tirants d’un demi-tour, en étoile, jusqu’à ce que les plis disparaissent.</item>
+        <item>Appuyez doucement au centre avec la main à plat. Un léger craquement de la colle est normal.</item>
+        <item>Accordez un peu au-dessus du but, laissez reposer quelques minutes, redescendez puis remontez jusqu’à la note.</item>
+    </string-array>
+    <string-array name="lesson_finger_steps">
+        <item>Mettez une goutte d’huile légère sur les filetages si les tirants accrochent.</item>
+        <item>Vissez tous les tirants avec deux doigts jusqu’à ce qu’ils s’arrêtent d’eux-mêmes.</item>
+        <item>Refaites un tour. Les premiers tirants sont souvent redevenus lâches.</item>
+        <item>Regardez le cercle de profil. L’écart avec le fût doit être le même partout.</item>
+        <item>Prenez alors la clé et tournez chaque tirant de la même petite valeur.</item>
+    </string-array>
+    <string-array name="lesson_star_steps">
+        <item>Commencez par n’importe quel tirant, ce sera le numéro un.</item>
+        <item>Passez au tirant d’en face, puis à une paire pas encore tournée.</item>
+        <item>Tournez d’un quart de tour au plus. De petits pas gardent la peau centrée.</item>
+        <item>Avec cinq tirants, sautez-en un à chaque fois et vous les atteindrez tous.</item>
+        <item>Après deux tours, tapez à environ 3 cm du bord près de chaque tirant et comparez. L’écran Tirants le fait avec vous.</item>
+    </string-array>
+    <string-array name="lesson_heads_steps">
+        <item>La peau de frappe donne le toucher. La peau de résonance façonne la tenue du son.</item>
+        <item>Les deux pareilles : un son long et régulier.</item>
+        <item>Résonance plus haute : une note plus courte qui descend légèrement.</item>
+        <item>Résonance plus basse : un son plus plein, plus délicat à maîtriser.</item>
+        <item>Sur une caisse claire, gardez la fine peau de timbre nettement plus haute que la frappe.</item>
+        <item>Étouffez une peau sur un coussin ou un tabouret pendant que vous accordez l’autre, sinon vous mesurez les deux.</item>
+    </string-array>
+    <string-array name="lesson_muffling_steps">
+        <item>Retirez toute sourdine avant d’accorder. Une peau éteinte ne donne pas de hauteur nette.</item>
+        <item>Écoutez depuis la place du public. Une résonance gênante de près disparaît souvent dans le groupe.</item>
+        <item>Commencez par un petit morceau de gel ou d’adhésif plié près du bord.</item>
+        <item>Déplacez-le avant d’en ajouter. Quelques centimètres changent beaucoup.</item>
+        <item>Si un tom gronde encore, vérifiez d’abord la peau de résonance. Des tirants inégaux en sont souvent la cause.</item>
+    </string-array>
+    <string-array name="lesson_reading_steps">
+        <item>Choisissez d’abord le fût et sa taille. L’app sait alors où chercher.</item>
+        <item>Posez le fût sur une surface souple pour qu’une seule peau sonne. Désactivez le timbre.</item>
+        <item>Pour la hauteur du fût, frappez au centre. Pour un tirant, à environ 3 cm du bord.</item>
+        <item>Frappez une fois, modérément, et laissez sonner une seconde.</item>
+        <item>Fiez-vous à une valeur quand deux ou trois frappes concordent.</item>
+        <item>Les grandes grosses caisses sont à la limite d’un micro de téléphone. Si rien n’est net, tapez près d’un tirant.</item>
+    </string-array>
+</resources>

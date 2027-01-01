@@ -1,0 +1,318 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_tuner">Stimmen</string>
+    <string name="tab_lugs">Schrauben</string>
+    <string name="tab_kit">Set</string>
+    <string name="tab_learn">Lernen</string>
+    <string name="tab_metronome">Metronom</string>
+    <string name="settings">Einstellungen</string>
+    <string name="back">Zurück</string>
+    <string name="cancel">Abbrechen</string>
+    <string name="done">Fertig</string>
+    <string name="save">Speichern</string>
+    <string name="delete">Löschen</string>
+    <string name="share">Teilen</string>
+    <string name="clear">Leeren</string>
+    <string name="next">Weiter</string>
+    <string name="not_now">Nicht jetzt</string>
+    <string name="try_again">Erneut versuchen</string>
+    <string name="automatic">Automatisch</string>
+    <string name="value_hz">%1$s Hz</string>
+    <string name="value_cents">%1$s Cent</string>
+    <string name="unit_hz">Hz</string>
+    <string name="inches">%1$d″</string>
+    <string name="drum_with_size">%2$s %1$s″</string>
+    <string name="drum_kick">Bassdrum</string>
+    <string name="drum_floor_tom">Standtom</string>
+    <string name="drum_rack_tom">Hängetom</string>
+    <string name="drum_snare">Snare</string>
+    <string name="head_batter">Schlagfell</string>
+    <string name="head_resonant">Resonanzfell</string>
+    <string name="confidence_low">Unsicherer Wert</string>
+    <string name="confidence_medium">Brauchbarer Wert</string>
+    <string name="confidence_high">Klarer Wert</string>
+    <string name="large_display">Großanzeige</string>
+    <string name="close_large_display">Großanzeige schließen</string>
+    <string name="voice_on">Ansagen einschalten</string>
+    <string name="voice_off">Ansagen ausschalten</string>
+    <string name="tuner_hint">Schlag einmal in die Mitte der Trommel</string>
+    <string name="tuner_paused">Mikrofon pausiert</string>
+    <string name="tuner_needs_mic">Startklar, sobald das Mikrofon erlaubt ist</string>
+    <string name="tuner_tip">Dämpfe das andere Fell und lass den Ton ausklingen. Halte das Handy 10 bis 30 cm entfernt.</string>
+    <string name="tuner_reading_description">%1$s, Note %2$s, %3$s, %4$s</string>
+    <string name="last_hits">Die letzten fünf Schläge in Hz</string>
+    <string name="hold">Besten halten</string>
+    <string name="release">Freigeben</string>
+    <string name="holding_best">Bester Wert gehalten</string>
+    <string name="pause_mic">Pause</string>
+    <string name="resume_mic">Zuhören</string>
+    <string name="reject_quiet">Zu leise. Schlag etwas fester oder halte das Handy näher heran.</string>
+    <string name="reject_clipped">Zu laut für das Mikrofon. Schlag leiser oder geh mit dem Handy weiter weg.</string>
+    <string name="reject_overlapping">Ein zweiter Schlag kam zu früh. Schlag nur einmal und lass ausklingen.</string>
+    <string name="reject_short">Der Ton war zu schnell weg. Nimm die Dämpfung ab und versuch es noch einmal.</string>
+    <string name="reject_unclear">Kein klarer Ton in diesem Schlag. Versuch es an einem ruhigeren Ort.</string>
+    <string name="reject_range">Der lauteste Ton liegt außerhalb des Suchbereichs. Prüfe Trommelgröße oder Bereich.</string>
+    <string name="mic_title">Lass die App deine Trommel hören</string>
+    <string name="mic_reason">Das Mikrofon misst die Tonhöhe jedes Schlags. Der Ton wird nur auf diesem Gerät ausgewertet, nie gespeichert und nie gesendet.</string>
+    <string name="mic_without">Set-Planer, Lektionen und Metronom funktionieren auch ohne.</string>
+    <string name="mic_refused">Das Mikrofon ist für diese App gesperrt. Du kannst es in den Systemeinstellungen erlauben.</string>
+    <string name="mic_allow">Mikrofon erlauben</string>
+    <string name="mic_settings">Systemeinstellungen öffnen</string>
+    <string name="mic_unavailable">Das Mikrofon ist belegt oder fehlt. Schließe andere Apps, die aufnehmen.</string>
+    <string name="mic_silent">Das Mikrofon liefert nur Stille. Prüfe den Mikrofonschalter in den Schnelleinstellungen.</string>
+    <string name="choose_drum">Welche Trommel?</string>
+    <string name="diameter">Durchmesser</string>
+    <string name="search_range">Suchbereich</string>
+    <string name="search_range_detail">Die App sucht den Ton nur in diesem Bereich. Er folgt der Trommelgröße. Mach ihn enger, wenn andere Töne stören.</string>
+    <string name="range_from_to">%1$s bis %2$s</string>
+    <string name="automatic_range">Automatischen Bereich nutzen</string>
+    <string name="kit_drum_title">Trommel aus deinem Set</string>
+    <string name="leave_kit_drum">Diese Trommel verlassen</string>
+    <string name="saved_pitch">Gespeichert: %1$s</string>
+    <string name="planned_pitch">Geplant: %1$s</string>
+    <string name="no_saved_pitch">Für diese Trommel ist noch kein Ton gespeichert.</string>
+    <string name="drift_steady">Stimmt noch</string>
+    <string name="drift_lower">Abgesunken, %1$s</string>
+    <string name="drift_higher">Gestiegen, %1$s</string>
+    <string name="store_check">Kontrolle notieren</string>
+    <string name="store_tuning">Als Stimmung speichern</string>
+    <string name="tuning_stored">Stimmung gespeichert</string>
+    <string name="check_stored">Kontrolle notiert</string>
+    <string name="voice_reading">%1$s. %2$s Hertz.</string>
+    <string name="voice_sharp">\u0020Kreuz\u0020</string>
+    <string name="voice_tighten">Anziehen.</string>
+    <string name="voice_loosen">Lockern.</string>
+    <string name="voice_good">Gut.</string>
+    <string name="voice_again">Noch einmal.</string>
+    <string name="voice_lug">Schraube %1$d.</string>
+    <string name="voice_done">Alle Schrauben sind gleich.</string>
+    <string name="lugs_setup">%1$s, %2$d Schrauben</string>
+    <string name="history">Verlauf</string>
+    <string name="advice_tighten">Anziehen</string>
+    <string name="advice_loosen">Lockern</string>
+    <string name="advice_good">Passt</string>
+    <string name="advice_again">Noch einmal</string>
+    <string name="not_measured">noch nicht gemessen</string>
+    <string name="lug_number">Schraube %1$d</string>
+    <string name="between_lugs">zwischen höchster und tiefster Schraube</string>
+    <string name="hit_near_lug">Schlag bei Schraube</string>
+    <string name="mode_jump">Dieser Schlag traf einen anderen Eigenton des Fells und zählt nicht. Schlag etwa 3 cm vom Rand, direkt bei der Schraube.</string>
+    <string name="mode_jump_accept">Der Ton ist wirklich anders</string>
+    <string name="skip">Überspringen</string>
+    <string name="start_over">Neu anfangen</string>
+    <string name="finish_round">Beenden</string>
+    <string name="measure_intro">Zuerst ein schneller Überblick: Schlag einmal bei jeder Schraube, die aufleuchtet.</string>
+    <string name="measure_again_intro">Noch eine Runde, denn jede Schraube verändert auch ihre Nachbarn.</string>
+    <string name="adjust_intro">Jetzt die, die abweichen. Dreh ein wenig und schlag wieder.</string>
+    <string name="last_lug">Schraube %1$d: %2$s</string>
+    <string name="last_lug_values">%1$s, %2$s zum Ziel</string>
+    <string name="spread_line">Abstand der Schrauben: vorher %1$s, jetzt %2$s</string>
+    <string name="round_done">Das Fell ist gleichmäßig</string>
+    <string name="round_goal">Ton am Rand: %1$s</string>
+    <string name="round_saved">Im Verlauf gespeichert</string>
+    <string name="save_round">Ergebnis speichern</string>
+    <string name="check_again">Alle noch einmal prüfen</string>
+    <string name="next_drum">Neue Runde</string>
+    <string name="before">Vorher</string>
+    <string name="after">Jetzt</string>
+    <string name="lug_count">Anzahl der Schrauben</string>
+    <string name="head">Fell</string>
+    <string name="lug_target">Zielton am Rand</string>
+    <string name="lug_target_detail">Leer lassen, um die Schrauben untereinander anzugleichen. Gib einen Ton ein, um alle dorthin zu bringen.</string>
+    <string name="lug_target_field">Ton in Hz</string>
+    <string name="lug_target_error">Gib eine Zahl von 30 bis 800 ein</string>
+    <string name="history_empty">Noch keine Runden gespeichert</string>
+    <string name="history_empty_detail">Beende eine Runde unter „Schrauben“ und speichere sie, dann steht sie hier.</string>
+    <string name="share_round">%1$s, %2$s, %3$s\nTon am Rand: %4$s\n%5$s\nSchrauben im Uhrzeigersinn ab oben, in Hz: %6$s</string>
+    <string name="delete_round_title">Diese Runde löschen?</string>
+    <string name="delete_round_text">Sie lässt sich nicht wiederherstellen.</string>
+    <string name="kit_title">Set-Planer</string>
+    <string name="saved_kits">Gespeicherte Sets</string>
+    <string name="kit_intro">Wähle, wie die Trommeln zueinander stehen. Tippe auf den Lautsprecher, um einen Zielton zu hören und nach Gehör zu treffen.</string>
+    <string name="by_interval">Nach Intervall</string>
+    <string name="by_feel">Nach Gefühl</string>
+    <string name="interval_between_toms">Intervall zwischen den Toms</string>
+    <string name="interval_major_second">Große Sekunde</string>
+    <string name="interval_minor_third">Kleine Terz</string>
+    <string name="interval_major_third">Große Terz</string>
+    <string name="interval_perfect_fourth">Reine Quarte</string>
+    <string name="interval_perfect_fifth">Reine Quinte</string>
+    <string name="lowest_tom">Tiefstes Tom</string>
+    <string name="semitones_from_suggestion">%1$s Halbtöne zum Vorschlag</string>
+    <string name="semitone_down">Einen Halbton tiefer</string>
+    <string name="semitone_up">Einen Halbton höher</string>
+    <string name="feel_low">Tief und satt</string>
+    <string name="feel_medium">Ausgewogen</string>
+    <string name="feel_high">Hoch und offen</string>
+    <string name="head_relation">Resonanzfell im Vergleich zum Schlagfell</string>
+    <string name="relation_lower">Tiefer</string>
+    <string name="relation_equal">Gleich</string>
+    <string name="relation_higher">Höher</string>
+    <string name="starting_points">Das sind Ausgangspunkte, keine Regeln. Kessel, Felle und Raum entscheiden, was gut klingt. Bei der Snare liegt das Resonanzfell immer eine Quinte höher.</string>
+    <string name="head_targets">Am Rand: Schlagfell %1$s, Resonanzfell %2$s</string>
+    <string name="unusual_pitch">Ungewöhnlich für diese Größe. Das Fell kann schlaff oder abgewürgt wirken.</string>
+    <string name="play_tone">%2$s für %1$s abspielen</string>
+    <string name="stop_tone">Ton stoppen</string>
+    <string name="edit_drum">%1$s bearbeiten</string>
+    <string name="add_drum">Trommel hinzufügen</string>
+    <string name="remove_drum">Trommel entfernen</string>
+    <string name="save_kit">Set speichern</string>
+    <string name="open_saved_kit">Gespeichert. Set öffnen</string>
+    <string name="kit_name">Name des Sets</string>
+    <string name="slots_full_title">Alle %1$d Plätze sind belegt</string>
+    <string name="slots_full_text">Sieh dir eine Werbung an und erhalte dauerhaft %1$d weitere Plätze. Oder lösche ein Set, das du nicht mehr brauchst.</string>
+    <string name="watch_ad">Werbung ansehen</string>
+    <string name="ad_not_ready">Gerade ist keine Werbung bereit. Prüfe die Verbindung und versuch es später.</string>
+    <string name="kits_empty">Noch keine Sets gespeichert</string>
+    <string name="kits_empty_detail">Plane dein Set, speichere es und sieh später, welche Trommel sich verstimmt hat.</string>
+    <string name="plan_kit">Set planen</string>
+    <string name="slots_used">%1$d von %2$d Plätzen belegt</string>
+    <string name="kit_detail_intro">Prüfe eine Trommel gegen ihren gespeicherten Ton oder gleiche ihre Schrauben an.</string>
+    <string name="rename_kit">Set umbenennen</string>
+    <string name="delete_kit">Set löschen</string>
+    <string name="delete_kit_title">„%1$s“ löschen?</string>
+    <string name="delete_kit_text">Trommeln und gespeicherte Töne werden gelöscht. Schraubenrunden bleiben im Verlauf.</string>
+    <string name="share_kit">Stimmung von %1$s</string>
+    <string name="no_pitch_yet">noch kein Ton</string>
+    <string name="checked_at">Geprüft: %1$s</string>
+    <string name="batter_is">Schlagfell: %1$s</string>
+    <string name="resonant_is">Resonanzfell: %1$s</string>
+    <string name="batter_head_field">Schlagfell, zum Beispiel beschichtet, zweilagig</string>
+    <string name="resonant_head_field">Resonanzfell, zum Beispiel klar, dünn</string>
+    <string name="check_pitch">Ton prüfen</string>
+    <string name="tune_lugs">Schrauben angleichen</string>
+    <string name="learn_title">Lernen</string>
+    <string name="learn_intro">Kurze Lektionen, direkt an der Trommel zu lesen.</string>
+    <string name="lesson_read">Gelesen</string>
+    <string name="try_tuner">Zum Stimmen</string>
+    <string name="try_lugs">Zu den Schrauben</string>
+    <string name="try_kit">Zum Set-Planer</string>
+    <string name="metronome_title">Metronom</string>
+    <string name="bpm">BPM</string>
+    <string name="bpm_value">%1$d Schläge pro Minute</string>
+    <string name="start">Start</string>
+    <string name="stop">Stopp</string>
+    <string name="tempo">Tempo</string>
+    <string name="slower">Einen Schlag langsamer</string>
+    <string name="faster">Einen Schlag schneller</string>
+    <string name="tap_tempo">Tempo tippen</string>
+    <string name="beats_per_bar">Schläge pro Takt</string>
+    <string name="clicks_per_beat">Klicks pro Schlag</string>
+    <string name="clicks_quarter">Viertel</string>
+    <string name="clicks_eighth">Achtel</string>
+    <string name="clicks_triplet">Triolen</string>
+    <string name="clicks_sixteenth">Sechzehntel</string>
+    <string name="accent_first">Betonung auf der Eins</string>
+    <string name="settings_tuning">Stimmen</string>
+    <string name="reference_pitch">Kammerton</string>
+    <string name="a4_value">A4 = %1$d Hz</string>
+    <string name="a4_down">Kammerton 1 Hz tiefer</string>
+    <string name="a4_up">Kammerton 1 Hz höher</string>
+    <string name="note_names">Notennamen</string>
+    <string name="notes_letters">C D E … B</string>
+    <string name="notes_german">C D E … H</string>
+    <string name="notes_solfege">Do Re Mi</string>
+    <string name="sensitivity">Mikrofonempfindlichkeit</string>
+    <string name="sensitivity_detail">Niedrig für laute Räume, hoch für leise Schläge.</string>
+    <string name="sensitivity_low">Niedrig</string>
+    <string name="sensitivity_normal">Normal</string>
+    <string name="sensitivity_high">Hoch</string>
+    <string name="lug_tolerance">Wann eine Schraube passt</string>
+    <string name="lug_tolerance_detail">Abstand zum Ziel in Cent. 100 Cent sind ein Halbton.</string>
+    <string name="tolerance_fine">Fein, 10</string>
+    <string name="tolerance_normal">Normal, 20</string>
+    <string name="tolerance_relaxed">Locker, 35</string>
+    <string name="voice_prompts">Sprachansagen</string>
+    <string name="voice_prompts_detail">Das Handy sagt, was als Nächstes kommt, und der Stimmschlüssel bleibt in der Hand.</string>
+    <string name="keep_screen_on">Bildschirm beim Zuhören anlassen</string>
+    <string name="settings_display">Anzeige</string>
+    <string name="theme">Design</string>
+    <string name="theme_system">Wie das Handy</string>
+    <string name="theme_dark">Bühne, dunkel</string>
+    <string name="theme_light">Hell</string>
+    <string name="language">App-Sprache</string>
+    <string name="settings_privacy">Datenschutz</string>
+    <string name="privacy_summary">Mikrofonton verlässt das Handy nie und wird nie gespeichert. Auch Sets und Verlauf bleiben auf dem Gerät. Werbung und, wenn du zustimmst, Nutzungsstatistik nutzen das Internet.</string>
+    <string name="usage_statistics">Nutzungsstatistik teilen</string>
+    <string name="usage_statistics_detail">Zahl der erledigten Aufgaben und Absturzberichte. Kein Ton, keine Namen, kein Standort.</string>
+    <string name="privacy_options">Datenschutzoptionen für Werbung</string>
+    <string name="privacy_policy">Datenschutzerklärung</string>
+    <string name="settings_about">Über die App</string>
+    <string name="show_intro">Einführung noch einmal zeigen</string>
+    <string name="licenses">Open-Source-Lizenzen</string>
+    <string name="version">Version %1$s</string>
+    <string name="skip_intro">Überspringen</string>
+    <string name="get_started">Los geht’s</string>
+    <string name="page_of">%1$d von %2$d</string>
+    <string name="intro_tune_title">Schlag die Trommel, sieh den Ton</string>
+    <string name="intro_tune_text">Jeder Schlag zeigt Tonhöhe, Note und wie sicher der Wert ist. Taugt ein Schlag nicht, sagt die App, warum.</string>
+    <string name="intro_lugs_title">Folge dem Licht von Schraube zu Schraube</string>
+    <string name="intro_lugs_text">Das Sternmuster zeigt, wo du als Nächstes schlägst und ob du anziehst oder lockerst. Mit Ansagen bleiben die Hände frei.</string>
+    <string name="intro_mic_title">Kein Login, kein Zeitlimit</string>
+    <string name="intro_mic_text">Alles funktioniert offline und wird durch Werbung bezahlt. Das Mikrofon läuft nur, solange ein Stimmbildschirm offen ist, und kein Ton wird gespeichert.</string>
+    <string name="lesson_seat_title">Ein neues Fell aufziehen</string>
+    <string name="lesson_seat_summary">Ein Fell, das plan auf der Gratung liegt, hält die Stimmung.</string>
+    <string name="lesson_finger_title">Handfest beginnen</string>
+    <string name="lesson_finger_summary">Gleiche Spannung beginnt, bevor der Stimmschlüssel zum Einsatz kommt.</string>
+    <string name="lesson_star_title">Im Sternmuster drehen</string>
+    <string name="lesson_star_summary">Quer über die Trommel zu gehen hält den Reifen gerade.</string>
+    <string name="lesson_heads_title">Schlag- und Resonanzfell</string>
+    <string name="lesson_heads_summary">Beide Felle zusammen bestimmen Tonhöhe und Länge des Tons.</string>
+    <string name="lesson_muffling_title">Behutsam dämpfen</string>
+    <string name="lesson_muffling_summary">Erst stimmen, dann nur wegnehmen, was stört.</string>
+    <string name="lesson_reading_title">Klare Werte bekommen</string>
+    <string name="lesson_reading_summary">Ein paar Gewohnheiten machen jeden Schlag brauchbar.</string>
+    <plurals name="drum_count">
+        <item quantity="one">%1$d Trommel</item>
+        <item quantity="other">%1$d Trommeln</item>
+    </plurals>
+    <plurals name="drums_drifted">
+        <item quantity="one">%1$d Trommel ist verstimmt</item>
+        <item quantity="other">%1$d Trommeln sind verstimmt</item>
+    </plurals>
+    <string-array name="lesson_seat_steps">
+        <item>Nimm das alte Fell ab. Wisch Gratung und Innenseite des Spannreifens mit einem trockenen Tuch sauber.</item>
+        <item>Leg das neue Fell flach auf und prüfe, ob es sich frei drehen lässt. Kippelt es, ist die Gratung oder das Fell nicht plan.</item>
+        <item>Setz den Reifen auf und dreh jede Schraube, bis sie gerade anliegt.</item>
+        <item>Zieh alle Schrauben im Sternmuster um je eine halbe Umdrehung an, bis die Falten weg sind.</item>
+        <item>Drück mit der flachen Hand sanft in die Mitte. Leises Knistern vom Kleber ist normal.</item>
+        <item>Stimm etwas höher als dein Ziel, lass das Fell ein paar Minuten ruhen, geh tiefer und stimm dann von unten wieder hoch.</item>
+    </string-array>
+    <string-array name="lesson_finger_steps">
+        <item>Gib einen Tropfen leichtes Öl auf die Gewinde, wenn die Schrauben rau laufen.</item>
+        <item>Dreh alle Schrauben mit zwei Fingern, bis sie von selbst stehen bleiben.</item>
+        <item>Geh noch einmal herum. Die ersten Schrauben sind oft wieder locker.</item>
+        <item>Schau von der Seite am Reifen entlang. Der Abstand zum Kessel sollte rundum gleich sein.</item>
+        <item>Nimm erst jetzt den Stimmschlüssel und dreh jede Schraube um denselben kleinen Betrag.</item>
+    </string-array>
+    <string-array name="lesson_star_steps">
+        <item>Fang bei einer beliebigen Schraube an, sie ist die Nummer eins.</item>
+        <item>Geh zur Schraube genau gegenüber und dann zu einem Paar, das noch nicht dran war.</item>
+        <item>Dreh höchstens eine Viertelumdrehung auf einmal. Kleine Schritte halten das Fell in der Mitte.</item>
+        <item>Bei fünf Schrauben überspringst du jedes Mal eine und erreichst so alle.</item>
+        <item>Klopf nach zwei Runden bei jeder Schraube etwa 3 cm vom Rand und vergleiche den Ton. Der Bereich „Schrauben“ macht das mit dir.</item>
+    </string-array>
+    <string-array name="lesson_heads_steps">
+        <item>Das Schlagfell bestimmt das Spielgefühl. Das Resonanzfell formt das Ausklingen.</item>
+        <item>Beide gleich: ein langer, gleichmäßiger Ton.</item>
+        <item>Resonanzfell höher: ein kürzerer Ton, der leicht abfällt.</item>
+        <item>Resonanzfell tiefer: ein vollerer Klang, der mehr Sorgfalt braucht.</item>
+        <item>Bei der Snare liegt das dünne Resonanzfell deutlich höher als das Schlagfell.</item>
+        <item>Dämpfe ein Fell auf einem Kissen oder Hocker, während du das andere stimmst, sonst misst du beide zugleich.</item>
+    </string-array>
+    <string-array name="lesson_muffling_steps">
+        <item>Nimm vor dem Stimmen alle Dämpfer ab. Ein totes Fell gibt keinen klaren Ton.</item>
+        <item>Hör von dort, wo das Publikum steht. Obertöne, die nah stören, gehen in der Band oft unter.</item>
+        <item>Fang mit einem kleinen Stück Gel oder gefaltetem Klebeband am Rand an.</item>
+        <item>Verschieb es, bevor du mehr nimmst. Ein paar Zentimeter machen viel aus.</item>
+        <item>Brummt ein Tom weiter, prüf zuerst das Resonanzfell. Ungleiche Schrauben dort sind eine häufige Ursache.</item>
+    </string-array>
+    <string-array name="lesson_reading_steps">
+        <item>Wähl zuerst Trommel und Größe. Dann weiß die App, wo sie suchen muss.</item>
+        <item>Leg die Trommel auf eine weiche Unterlage, damit nur ein Fell klingt. Stell den Snareteppich ab.</item>
+        <item>Für den Ton der Trommel schlägst du in die Mitte, für eine Schraube etwa 3 cm vom Rand.</item>
+        <item>Schlag einmal mittelstark und lass eine Sekunde ausklingen.</item>
+        <item>Vertrau einem Wert, wenn zwei oder drei Schläge übereinstimmen.</item>
+        <item>Große Bassdrums liegen an der Grenze dessen, was ein Handymikrofon hört. Kommt nichts Klares, klopf lieber bei einer Schraube.</item>
+    </string-array>
+</resources>

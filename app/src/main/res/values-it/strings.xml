@@ -1,0 +1,320 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_tuner">Accorda</string>
+    <string name="tab_lugs">Tiranti</string>
+    <string name="tab_kit">Set</string>
+    <string name="tab_learn">Impara</string>
+    <string name="tab_metronome">Metronomo</string>
+    <string name="settings">Impostazioni</string>
+    <string name="back">Indietro</string>
+    <string name="cancel">Annulla</string>
+    <string name="done">Fatto</string>
+    <string name="save">Salva</string>
+    <string name="delete">Elimina</string>
+    <string name="share">Condividi</string>
+    <string name="clear">Azzera</string>
+    <string name="next">Avanti</string>
+    <string name="not_now">Non ora</string>
+    <string name="try_again">Riprova</string>
+    <string name="automatic">Automatico</string>
+    <string name="value_hz">%1$s Hz</string>
+    <string name="value_cents">%1$s cent</string>
+    <string name="unit_hz">Hz</string>
+    <string name="inches">%1$d″</string>
+    <string name="drum_with_size">%2$s da %1$s″</string>
+    <string name="drum_kick">Cassa</string>
+    <string name="drum_floor_tom">Timpano</string>
+    <string name="drum_rack_tom">Tom</string>
+    <string name="drum_snare">Rullante</string>
+    <string name="head_batter">Battente</string>
+    <string name="head_resonant">Risonante</string>
+    <string name="confidence_low">Lettura incerta</string>
+    <string name="confidence_medium">Lettura discreta</string>
+    <string name="confidence_high">Lettura chiara</string>
+    <string name="large_display">Schermo grande</string>
+    <string name="close_large_display">Chiudi schermo grande</string>
+    <string name="voice_on">Attiva la voce</string>
+    <string name="voice_off">Disattiva la voce</string>
+    <string name="tuner_hint">Colpisci una volta al centro del tamburo</string>
+    <string name="tuner_paused">Microfono in pausa</string>
+    <string name="tuner_needs_mic">Pronto appena consenti il microfono</string>
+    <string name="tuner_tip">Smorza l’altra pelle e lascia suonare la nota. Tieni il telefono a 10–30 cm.</string>
+    <string name="tuner_reading_description">%1$s, nota %2$s, %3$s, %4$s</string>
+    <string name="last_hits">Ultimi cinque colpi, in Hz</string>
+    <string name="hold">Blocca la migliore</string>
+    <string name="release">Sblocca</string>
+    <string name="holding_best">Lettura migliore bloccata</string>
+    <string name="pause_mic">Pausa</string>
+    <string name="resume_mic">Ascolta</string>
+    <string name="reject_quiet">Troppo debole. Colpisci più forte o avvicina il telefono.</string>
+    <string name="reject_clipped">Troppo forte per il microfono. Colpisci più piano o allontana il telefono.</string>
+    <string name="reject_overlapping">Un secondo colpo è arrivato troppo presto. Colpisci una volta e lascia suonare.</string>
+    <string name="reject_short">Il suono si è spento troppo in fretta. Togli la sordina e riprova.</string>
+    <string name="reject_unclear">Nessuna nota chiara in questo colpo. Riprova in un posto più silenzioso.</string>
+    <string name="reject_range">Il suono più forte è fuori dall’intervallo. Controlla la misura del tamburo o l’intervallo.</string>
+    <string name="mic_title">Fai sentire il tamburo all’app</string>
+    <string name="mic_reason">Il microfono misura l’altezza di ogni colpo. Il suono viene analizzato solo su questo telefono. Non viene mai salvato né inviato.</string>
+    <string name="mic_without">Piano del set, lezioni e metronomo funzionano anche senza.</string>
+    <string name="mic_refused">Il microfono è bloccato per questa app. Puoi consentirlo nelle impostazioni di sistema.</string>
+    <string name="mic_allow">Consenti microfono</string>
+    <string name="mic_settings">Apri impostazioni</string>
+    <string name="mic_unavailable">Il microfono è occupato o assente. Chiudi le altre app che registrano.</string>
+    <string name="mic_silent">Il microfono invia solo silenzio. Controlla l’interruttore del microfono nelle impostazioni rapide.</string>
+    <string name="choose_drum">Quale tamburo?</string>
+    <string name="diameter">Diametro</string>
+    <string name="search_range">Intervallo di ricerca</string>
+    <string name="search_range_detail">L’app cerca la nota solo in questo intervallo, che dipende dalla misura del tamburo. Restringilo se altri suoni disturbano.</string>
+    <string name="range_from_to">Da %1$s a %2$s</string>
+    <string name="automatic_range">Usa l’intervallo automatico</string>
+    <string name="kit_drum_title">Tamburo del tuo set</string>
+    <string name="leave_kit_drum">Lascia questo tamburo</string>
+    <string name="saved_pitch">Salvato: %1$s</string>
+    <string name="planned_pitch">Previsto: %1$s</string>
+    <string name="no_saved_pitch">Nessuna nota salvata per questo tamburo.</string>
+    <string name="drift_steady">Ancora accordato</string>
+    <string name="drift_lower">Calato, %1$s</string>
+    <string name="drift_higher">Salito, %1$s</string>
+    <string name="store_check">Annota questo controllo</string>
+    <string name="store_tuning">Salva come accordatura</string>
+    <string name="tuning_stored">Accordatura salvata</string>
+    <string name="check_stored">Controllo annotato</string>
+    <string name="voice_reading">%1$s. %2$s hertz.</string>
+    <string name="voice_sharp">\u0020diesis\u0020</string>
+    <string name="voice_tighten">Stringi.</string>
+    <string name="voice_loosen">Allenta.</string>
+    <string name="voice_good">Bene.</string>
+    <string name="voice_again">Ancora.</string>
+    <string name="voice_lug">Tirante %1$d.</string>
+    <string name="voice_done">Tutti i tiranti sono uguali.</string>
+    <string name="lugs_setup">%1$s, %2$d tiranti</string>
+    <string name="history">Cronologia dei tiranti</string>
+    <string name="advice_tighten">Stringi</string>
+    <string name="advice_loosen">Allenta</string>
+    <string name="advice_good">Bene</string>
+    <string name="advice_again">Ripeti</string>
+    <string name="not_measured">non ancora misurato</string>
+    <string name="lug_number">Tirante %1$d</string>
+    <string name="between_lugs">tra il tirante più alto e il più basso</string>
+    <string name="hit_near_lug">Colpisci vicino al tirante</string>
+    <string name="mode_jump">Il colpo ha fatto suonare un altro modo della pelle e non è stato contato. Colpisci a circa 3 cm dal bordo, vicino al tirante.</string>
+    <string name="mode_jump_accept">La nota è cambiata davvero</string>
+    <string name="skip">Salta</string>
+    <string name="start_over">Ricomincia</string>
+    <string name="finish_round">Termina</string>
+    <string name="measure_intro">Prima una mappa veloce: colpisci una volta vicino a ogni tirante che si accende.</string>
+    <string name="measure_again_intro">Un altro giro, perché ogni tirante muove anche i vicini.</string>
+    <string name="adjust_intro">Ora quelli fuori posto. Gira un poco e colpisci di nuovo.</string>
+    <string name="last_lug">Tirante %1$d: %2$s</string>
+    <string name="last_lug_values">%1$s, %2$s dall’obiettivo</string>
+    <string name="spread_line">Scarto tra i tiranti: prima %1$s, ora %2$s</string>
+    <string name="round_done">Questa pelle è uniforme</string>
+    <string name="round_goal">Nota al bordo: %1$s</string>
+    <string name="round_saved">Salvato nella cronologia</string>
+    <string name="save_round">Salva risultato</string>
+    <string name="check_again">Ricontrolla tutti</string>
+    <string name="next_drum">Nuovo giro</string>
+    <string name="before">Prima</string>
+    <string name="after">Ora</string>
+    <string name="lug_count">Numero di tiranti</string>
+    <string name="head">Pelle</string>
+    <string name="lug_target">Obiettivo al bordo</string>
+    <string name="lug_target_detail">Lascia vuoto per uniformare i tiranti tra loro. Scrivi una nota per portarli tutti lì.</string>
+    <string name="lug_target_field">Nota in Hz</string>
+    <string name="lug_target_error">Scrivi un numero da 30 a 800</string>
+    <string name="history_empty">Nessun giro salvato</string>
+    <string name="history_empty_detail">Finisci un giro in Tiranti e salvalo per vederlo qui.</string>
+    <string name="share_round">%1$s, pelle %2$s, %3$s\nNota al bordo: %4$s\n%5$s\nTiranti in senso orario dall’alto, in Hz: %6$s</string>
+    <string name="delete_round_title">Eliminare questo giro?</string>
+    <string name="delete_round_text">Non si può recuperare.</string>
+    <string name="kit_title">Piano del set</string>
+    <string name="saved_kits">Set salvati</string>
+    <string name="kit_intro">Scegli il rapporto tra i tamburi. Tocca l’altoparlante per sentire l’obiettivo e accordare a orecchio.</string>
+    <string name="by_interval">Per intervallo</string>
+    <string name="by_feel">Per carattere</string>
+    <string name="interval_between_toms">Intervallo tra i tom</string>
+    <string name="interval_major_second">Seconda maggiore</string>
+    <string name="interval_minor_third">Terza minore</string>
+    <string name="interval_major_third">Terza maggiore</string>
+    <string name="interval_perfect_fourth">Quarta giusta</string>
+    <string name="interval_perfect_fifth">Quinta giusta</string>
+    <string name="lowest_tom">Tom più grave</string>
+    <string name="semitones_from_suggestion">%1$s semitoni dal suggerimento</string>
+    <string name="semitone_down">Un semitono più basso</string>
+    <string name="semitone_up">Un semitono più alto</string>
+    <string name="feel_low">Basso e profondo</string>
+    <string name="feel_medium">Equilibrato</string>
+    <string name="feel_high">Alto e aperto</string>
+    <string name="head_relation">Pelle risonante rispetto alla battente</string>
+    <string name="relation_lower">Più bassa</string>
+    <string name="relation_equal">Uguale</string>
+    <string name="relation_higher">Più alta</string>
+    <string name="starting_points">Sono punti di partenza, non regole. Fusto, pelli e stanza decidono cosa suona bene. Sul rullante la pelle risonante sta sempre una quinta sopra.</string>
+    <string name="head_targets">Al bordo: battente %1$s, risonante %2$s</string>
+    <string name="unusual_pitch">Insolito per questa misura. La pelle può risultare molle o soffocata.</string>
+    <string name="play_tone">Ascolta %2$s per %1$s</string>
+    <string name="stop_tone">Ferma il suono</string>
+    <string name="edit_drum">Modifica %1$s</string>
+    <string name="add_drum">Aggiungi tamburo</string>
+    <string name="remove_drum">Rimuovi tamburo</string>
+    <string name="save_kit">Salva set</string>
+    <string name="open_saved_kit">Salvato. Apri</string>
+    <string name="kit_name">Nome del set</string>
+    <string name="slots_full_title">Tutti i %1$d posti sono occupati</string>
+    <string name="slots_full_text">Guarda un annuncio e ottieni %1$d posti in più per sempre. Puoi anche eliminare un set che non ti serve.</string>
+    <string name="watch_ad">Guarda annuncio</string>
+    <string name="ad_not_ready">Nessun annuncio pronto al momento. Controlla la connessione e riprova più tardi.</string>
+    <string name="kits_empty">Nessun set salvato</string>
+    <string name="kits_empty_detail">Pianifica il set, salvalo e torna a vedere quale tamburo si è scordato.</string>
+    <string name="plan_kit">Pianifica un set</string>
+    <string name="slots_used">%1$d posti usati su %2$d</string>
+    <string name="kit_detail_intro">Controlla un tamburo rispetto alla nota salvata oppure uniforma i tiranti.</string>
+    <string name="rename_kit">Rinomina set</string>
+    <string name="delete_kit">Elimina set</string>
+    <string name="delete_kit_title">Eliminare “%1$s”?</string>
+    <string name="delete_kit_text">I suoi tamburi e le note salvate vengono eliminati. I giri dei tiranti restano nella cronologia.</string>
+    <string name="share_kit">Accordatura di %1$s</string>
+    <string name="no_pitch_yet">ancora nessuna nota</string>
+    <string name="checked_at">Controllato: %1$s</string>
+    <string name="batter_is">Pelle battente: %1$s</string>
+    <string name="resonant_is">Pelle risonante: %1$s</string>
+    <string name="batter_head_field">Pelle battente, es. sabbiata, doppio strato</string>
+    <string name="resonant_head_field">Pelle risonante, es. trasparente, sottile</string>
+    <string name="check_pitch">Controlla nota</string>
+    <string name="tune_lugs">Uniforma tiranti</string>
+    <string name="learn_title">Impara</string>
+    <string name="learn_intro">Lezioni brevi da leggere accanto al tamburo.</string>
+    <string name="lesson_read">Letta</string>
+    <string name="try_tuner">Apri l’accordatore</string>
+    <string name="try_lugs">Apri i tiranti</string>
+    <string name="try_kit">Apri il piano del set</string>
+    <string name="metronome_title">Metronomo</string>
+    <string name="bpm">BPM</string>
+    <string name="bpm_value">%1$d battiti al minuto</string>
+    <string name="start">Avvia</string>
+    <string name="stop">Ferma</string>
+    <string name="tempo">Tempo</string>
+    <string name="slower">Un battito più lento</string>
+    <string name="faster">Un battito più veloce</string>
+    <string name="tap_tempo">Batti il tempo</string>
+    <string name="beats_per_bar">Battiti per battuta</string>
+    <string name="clicks_per_beat">Clic per battito</string>
+    <string name="clicks_quarter">Quarti</string>
+    <string name="clicks_eighth">Ottavi</string>
+    <string name="clicks_triplet">Terzine</string>
+    <string name="clicks_sixteenth">Sedicesimi</string>
+    <string name="accent_first">Accento sul primo battito</string>
+    <string name="settings_tuning">Accordatura</string>
+    <string name="reference_pitch">Diapason</string>
+    <string name="a4_value">La4 = %1$d Hz</string>
+    <string name="a4_down">Abbassa il diapason di 1 Hz</string>
+    <string name="a4_up">Alza il diapason di 1 Hz</string>
+    <string name="note_names">Nomi delle note</string>
+    <string name="notes_letters">C D E … B</string>
+    <string name="notes_german">C D E … H</string>
+    <string name="notes_solfege">Do Re Mi</string>
+    <string name="sensitivity">Sensibilità del microfono</string>
+    <string name="sensitivity_detail">Bassa per ambienti rumorosi, alta per colpi leggeri.</string>
+    <string name="sensitivity_low">Bassa</string>
+    <string name="sensitivity_normal">Normale</string>
+    <string name="sensitivity_high">Alta</string>
+    <string name="lug_tolerance">Quando un tirante va bene</string>
+    <string name="lug_tolerance_detail">Distanza dall’obiettivo, in cent. 100 cent sono un semitono.</string>
+    <string name="tolerance_fine">Fine, 10</string>
+    <string name="tolerance_normal">Normale, 20</string>
+    <string name="tolerance_relaxed">Ampio, 35</string>
+    <string name="voice_prompts">Guida vocale</string>
+    <string name="voice_prompts_detail">Il telefono dice cosa fare, così la chiavetta resta in mano.</string>
+    <string name="keep_screen_on">Tieni lo schermo acceso durante l’ascolto</string>
+    <string name="settings_display">Schermo</string>
+    <string name="theme">Tema</string>
+    <string name="theme_system">Come il telefono</string>
+    <string name="theme_dark">Palco, scuro</string>
+    <string name="theme_light">Chiaro</string>
+    <string name="language">Lingua dell’app</string>
+    <string name="settings_privacy">Privacy</string>
+    <string name="privacy_summary">Il suono del microfono non lascia mai il telefono e non viene salvato. Anche set e cronologia restano qui. Annunci e, se lo consenti, statistiche d’uso usano internet.</string>
+    <string name="usage_statistics">Condividi statistiche d’uso</string>
+    <string name="usage_statistics_detail">Numero di attività completate e segnalazioni di arresto. Niente suoni, nomi o posizione.</string>
+    <string name="privacy_options">Opzioni privacy per gli annunci</string>
+    <string name="privacy_policy">Norme sulla privacy</string>
+    <string name="settings_about">Informazioni</string>
+    <string name="show_intro">Rivedi l’introduzione</string>
+    <string name="licenses">Licenze open source</string>
+    <string name="version">Versione %1$s</string>
+    <string name="skip_intro">Salta</string>
+    <string name="get_started">Inizia</string>
+    <string name="page_of">%1$d di %2$d</string>
+    <string name="intro_tune_title">Colpisci e leggi la nota</string>
+    <string name="intro_tune_text">Ogni colpo mostra altezza, nota e quanto è sicura la lettura. Se un colpo non va bene, l’app spiega perché.</string>
+    <string name="intro_lugs_title">Segui la luce da tirante a tirante</string>
+    <string name="intro_lugs_text">Lo schema a stella mostra dove colpire e se stringere o allentare. La guida vocale lascia le mani libere.</string>
+    <string name="intro_mic_title">Niente account, nessun limite di tempo</string>
+    <string name="intro_mic_text">Tutto funziona offline ed è pagato dalla pubblicità. Il microfono si usa solo con una schermata di accordatura aperta e nessun suono viene salvato.</string>
+    <string name="lesson_seat_title">Montare una pelle nuova</string>
+    <string name="lesson_seat_summary">Una pelle ben appoggiata sul bordo tiene l’accordatura.</string>
+    <string name="lesson_finger_title">Partire a mano</string>
+    <string name="lesson_finger_summary">Una tensione uniforme comincia prima della chiavetta.</string>
+    <string name="lesson_star_title">Girare a stella</string>
+    <string name="lesson_star_summary">Passare da un lato all’altro tiene il cerchio in piano.</string>
+    <string name="lesson_heads_title">Pelle battente e risonante</string>
+    <string name="lesson_heads_summary">Le due pelli insieme danno altezza e durata della nota.</string>
+    <string name="lesson_muffling_title">Smorzare con misura</string>
+    <string name="lesson_muffling_summary">Prima accorda, poi togli solo ciò che disturba.</string>
+    <string name="lesson_reading_title">Ottenere una lettura chiara</string>
+    <string name="lesson_reading_summary">Poche abitudini rendono utile ogni colpo.</string>
+    <plurals name="drum_count">
+        <item quantity="one">%1$d tamburo</item>
+        <item quantity="many">%1$d tamburi</item>
+        <item quantity="other">%1$d tamburi</item>
+    </plurals>
+    <plurals name="drums_drifted">
+        <item quantity="one">%1$d tamburo si è scordato</item>
+        <item quantity="many">%1$d tamburi si sono scordati</item>
+        <item quantity="other">%1$d tamburi si sono scordati</item>
+    </plurals>
+    <string-array name="lesson_seat_steps">
+        <item>Togli la pelle vecchia. Pulisci il bordo del fusto e l’interno del cerchio con un panno asciutto.</item>
+        <item>Appoggia la pelle nuova e controlla che giri libera. Se dondola, il bordo o la pelle non è in piano.</item>
+        <item>Metti il cerchio e avvita ogni tirante finché tocca appena.</item>
+        <item>Stringi tutti i tiranti di mezzo giro ciascuno, a stella, finché le pieghe spariscono.</item>
+        <item>Premi piano al centro con la mano aperta. Un leve scricchiolio della colla è normale.</item>
+        <item>Accorda un po’ sopra l’obiettivo, lascia riposare qualche minuto, scendi e poi risali fino alla nota.</item>
+    </string-array>
+    <string-array name="lesson_finger_steps">
+        <item>Metti una goccia d’olio leggero sulle filettature se i tiranti sono ruvidi.</item>
+        <item>Gira tutti i tiranti con due dita finché si fermano da soli.</item>
+        <item>Fai un altro giro. I primi spesso sono di nuovo lenti.</item>
+        <item>Guarda il cerchio di lato. La distanza dal fusto deve essere uguale tutt’intorno.</item>
+        <item>Da qui usa la chiavetta e gira ogni tirante della stessa piccola misura.</item>
+    </string-array>
+    <string-array name="lesson_star_steps">
+        <item>Parti da un tirante qualsiasi: è il numero uno.</item>
+        <item>Passa al tirante di fronte, poi a una coppia non ancora girata.</item>
+        <item>Gira al massimo un quarto di giro alla volta. Passi piccoli tengono la pelle centrata.</item>
+        <item>Con cinque tiranti, saltane uno ogni volta e li raggiungi tutti.</item>
+        <item>Dopo due giri, tocca a circa 3 cm dal bordo vicino a ogni tirante e confronta. La schermata Tiranti lo fa con te.</item>
+    </string-array>
+    <string-array name="lesson_heads_steps">
+        <item>La pelle battente dà il tocco. La risonante modella la coda del suono.</item>
+        <item>Tutte e due uguali: un suono lungo e regolare.</item>
+        <item>Risonante più alta: una nota più corta che cala leggermente.</item>
+        <item>Risonante più bassa: un suono più pieno, più delicato da gestire.</item>
+        <item>Sul rullante tieni la pelle sottile della cordiera nettamente più alta della battente.</item>
+        <item>Smorza una pelle su un cuscino o uno sgabello mentre accordi l’altra, altrimenti le misuri entrambe.</item>
+    </string-array>
+    <string-array name="lesson_muffling_steps">
+        <item>Togli ogni sordina prima di accordare. Una pelle spenta non dà una nota chiara.</item>
+        <item>Ascolta da dove sta il pubblico. Una risonanza fastidiosa da vicino spesso sparisce nel gruppo.</item>
+        <item>Comincia con un pezzetto di gel o di nastro piegato vicino al bordo.</item>
+        <item>Spostalo prima di aggiungerne altro. Pochi centimetri cambiano molto.</item>
+        <item>Se un tom continua a brontolare, controlla prima la pelle risonante. I tiranti disuguali sono una causa comune.</item>
+    </string-array>
+    <string-array name="lesson_reading_steps">
+        <item>Scegli prima il tamburo e la misura. Così l’app sa dove cercare.</item>
+        <item>Appoggia il tamburo su qualcosa di morbido perché suoni una sola pelle. Stacca la cordiera.</item>
+        <item>Per la nota del tamburo colpisci al centro. Per un tirante, a circa 3 cm dal bordo.</item>
+        <item>Colpisci una volta a media forza e lascia suonare un secondo.</item>
+        <item>Fidati di un valore quando due o tre colpi coincidono.</item>
+        <item>Le casse grandi sono al limite di ciò che sente il microfono di un telefono. Se non esce nulla di chiaro, tocca vicino a un tirante.</item>
+    </string-array>
+</resources>

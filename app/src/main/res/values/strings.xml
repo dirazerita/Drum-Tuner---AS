@@ -1,4 +1,319 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name" translatable="false">Drum Tuner</string>
+    <string name="tab_tuner">Tuner</string>
+    <string name="tab_lugs">Lugs</string>
+    <string name="tab_kit">Kit</string>
+    <string name="tab_learn">Learn</string>
+    <string name="tab_metronome">Click</string>
+    <string name="settings">Settings</string>
+    <string name="back">Back</string>
+    <string name="cancel">Cancel</string>
+    <string name="done">Done</string>
+    <string name="save">Save</string>
+    <string name="delete">Delete</string>
+    <string name="share">Share</string>
+    <string name="clear">Clear</string>
+    <string name="next">Next</string>
+    <string name="not_now">Not now</string>
+    <string name="try_again">Try again</string>
+    <string name="automatic">Automatic</string>
+    <string name="value_hz">%1$s Hz</string>
+    <string name="value_cents">%1$s cents</string>
+    <string name="unit_hz">Hz</string>
+    <string name="inches">%1$d″</string>
+    <string name="drum_with_size">%1$s″ %2$s</string>
+    <string name="drum_kick">kick</string>
+    <string name="drum_floor_tom">floor tom</string>
+    <string name="drum_rack_tom">rack tom</string>
+    <string name="drum_snare">snare</string>
+    <string name="head_batter">Batter</string>
+    <string name="head_resonant">Resonant</string>
+    <string name="confidence_low">Unsure reading</string>
+    <string name="confidence_medium">Fair reading</string>
+    <string name="confidence_high">Clear reading</string>
+    <string name="large_display">Large display</string>
+    <string name="close_large_display">Close large display</string>
+    <string name="voice_on">Turn voice on</string>
+    <string name="voice_off">Turn voice off</string>
+    <string name="tuner_hint">Hit the drum once in the middle</string>
+    <string name="tuner_paused">Microphone paused</string>
+    <string name="tuner_needs_mic">Ready when the microphone is</string>
+    <string name="tuner_tip">Mute the other head and let the note ring. Hold the phone 10 to 30 cm away.</string>
+    <string name="tuner_reading_description">%1$s, note %2$s, %3$s, %4$s</string>
+    <string name="last_hits">Last five hits, in Hz</string>
+    <string name="hold">Hold best</string>
+    <string name="release">Release</string>
+    <string name="holding_best">Holding the best reading</string>
+    <string name="pause_mic">Pause</string>
+    <string name="resume_mic">Listen</string>
+    <string name="reject_quiet">Too quiet. Hit a little harder or move the phone closer.</string>
+    <string name="reject_clipped">Too loud for the microphone. Hit softer or move the phone back.</string>
+    <string name="reject_overlapping">A second hit came too soon. Hit once and let it ring.</string>
+    <string name="reject_short">The sound died too fast. Take off muffling and try again.</string>
+    <string name="reject_unclear">No clear pitch in that hit. Try again in a quieter spot.</string>
+    <string name="reject_range">The loudest tone is outside the search range. Check the drum size or the range.</string>
+    <string name="mic_title">Let the app hear your drum</string>
+    <string name="mic_reason">The microphone measures the pitch of each hit. Sound is analysed on this phone only. It is never stored or sent.</string>
+    <string name="mic_without">Kit planning, lessons and the metronome work without it.</string>
+    <string name="mic_refused">The microphone is blocked for this app. You can allow it in the system settings.</string>
+    <string name="mic_allow">Allow microphone</string>
+    <string name="mic_settings">Open system settings</string>
+    <string name="mic_unavailable">The microphone is busy or missing. Close other apps that record.</string>
+    <string name="mic_silent">The microphone sends only silence. Check the microphone switch in your quick settings.</string>
+    <string name="choose_drum">Which drum?</string>
+    <string name="diameter">Diameter</string>
+    <string name="search_range">Search range</string>
+    <string name="search_range_detail">The app looks for the pitch only in this range. It follows the drum size. Narrow it if other tones get in the way.</string>
+    <string name="range_from_to">%1$s to %2$s</string>
+    <string name="automatic_range">Use the automatic range</string>
+    <string name="kit_drum_title">Drum from your kit</string>
+    <string name="leave_kit_drum">Stop working on this drum</string>
+    <string name="saved_pitch">Saved: %1$s</string>
+    <string name="planned_pitch">Planned: %1$s</string>
+    <string name="no_saved_pitch">No pitch is saved for this drum yet.</string>
+    <string name="drift_steady">Still in tune</string>
+    <string name="drift_lower">Dropped, %1$s</string>
+    <string name="drift_higher">Gone up, %1$s</string>
+    <string name="store_check">Note this check</string>
+    <string name="store_tuning">Save as this drum’s tuning</string>
+    <string name="tuning_stored">Tuning saved</string>
+    <string name="check_stored">Check noted</string>
+    <string name="voice_reading">%1$s. %2$s hertz.</string>
+    <string name="voice_sharp">\u0020sharp\u0020</string>
+    <string name="voice_tighten">Tighten.</string>
+    <string name="voice_loosen">Loosen.</string>
+    <string name="voice_good">Good.</string>
+    <string name="voice_again">Hit again.</string>
+    <string name="voice_lug">Lug %1$d.</string>
+    <string name="voice_done">All lugs are even.</string>
+    <string name="lugs_setup">%1$s, %2$d lugs</string>
+    <string name="history">Lug history</string>
+    <string name="advice_tighten">Tighten</string>
+    <string name="advice_loosen">Loosen</string>
+    <string name="advice_good">Good</string>
+    <string name="advice_again">Hit again</string>
+    <string name="not_measured">not measured yet</string>
+    <string name="lug_number">Lug %1$d</string>
+    <string name="between_lugs">between highest and lowest lug</string>
+    <string name="hit_near_lug">Hit near lug</string>
+    <string name="mode_jump">That hit sounded like a different tone of the head, so it was not counted. Hit about 3 cm from the rim, next to the lug.</string>
+    <string name="mode_jump_accept">The pitch really changed</string>
+    <string name="skip">Skip</string>
+    <string name="start_over">Start over</string>
+    <string name="finish_round">Finish</string>
+    <string name="measure_intro">First a quick map: hit once near each lug as it lights up.</string>
+    <string name="measure_again_intro">One more round, because turning one lug also moves its neighbours.</string>
+    <string name="adjust_intro">Now the ones that are off. Turn a little, then hit again.</string>
+    <string name="last_lug">Lug %1$d: %2$s</string>
+    <string name="last_lug_values">%1$s, %2$s from the goal</string>
+    <string name="spread_line">Spread between lugs: %1$s before, %2$s now</string>
+    <string name="round_done">This head is even</string>
+    <string name="round_goal">Edge pitch: %1$s</string>
+    <string name="round_saved">Saved in the history</string>
+    <string name="save_round">Save result</string>
+    <string name="check_again">Check all lugs again</string>
+    <string name="next_drum">New round</string>
+    <string name="before">Before</string>
+    <string name="after">Now</string>
+    <string name="lug_count">Number of lugs</string>
+    <string name="head">Head</string>
+    <string name="lug_target">Target at the edge</string>
+    <string name="lug_target_detail">Leave it empty to even the lugs out with each other. Enter a pitch to bring them all to it.</string>
+    <string name="lug_target_field">Pitch in Hz</string>
+    <string name="lug_target_error">Enter a number from 30 to 800</string>
+    <string name="history_empty">No rounds saved yet</string>
+    <string name="history_empty_detail">Finish a round on the Lugs screen and save it to see it here.</string>
+    <string name="share_round">%1$s, %2$s head, %3$s\nEdge pitch: %4$s\n%5$s\nLugs clockwise from the top, in Hz: %6$s</string>
+    <string name="delete_round_title">Delete this round?</string>
+    <string name="delete_round_text">It cannot be brought back.</string>
+    <string name="kit_title">Kit planner</string>
+    <string name="saved_kits">Saved kits</string>
+    <string name="kit_intro">Choose how the drums should relate. Tap the speaker to hear a target and match it by ear.</string>
+    <string name="by_interval">By interval</string>
+    <string name="by_feel">By feel</string>
+    <string name="interval_between_toms">Interval between toms</string>
+    <string name="interval_major_second">Major second</string>
+    <string name="interval_minor_third">Minor third</string>
+    <string name="interval_major_third">Major third</string>
+    <string name="interval_perfect_fourth">Perfect fourth</string>
+    <string name="interval_perfect_fifth">Perfect fifth</string>
+    <string name="lowest_tom">Lowest tom</string>
+    <string name="semitones_from_suggestion">%1$s semitones from the suggestion</string>
+    <string name="semitone_down">One semitone lower</string>
+    <string name="semitone_up">One semitone higher</string>
+    <string name="feel_low">Low and deep</string>
+    <string name="feel_medium">Balanced</string>
+    <string name="feel_high">High and open</string>
+    <string name="head_relation">Resonant head compared with the batter</string>
+    <string name="relation_lower">Lower</string>
+    <string name="relation_equal">The same</string>
+    <string name="relation_higher">Higher</string>
+    <string name="starting_points">These are starting points, not rules. Shell, heads and room decide what sounds right. The snare always gets a resonant head a fifth higher.</string>
+    <string name="head_targets">At the edge: batter %1$s, resonant %2$s</string>
+    <string name="unusual_pitch">Unusual for this size. The head may feel slack or choked.</string>
+    <string name="play_tone">Play %2$s for the %1$s</string>
+    <string name="stop_tone">Stop the tone</string>
+    <string name="edit_drum">Edit %1$s</string>
+    <string name="add_drum">Add drum</string>
+    <string name="remove_drum">Remove drum</string>
+    <string name="save_kit">Save kit</string>
+    <string name="open_saved_kit">Saved. Open kit</string>
+    <string name="kit_name">Kit name</string>
+    <string name="slots_full_title">All %1$d kit slots are in use</string>
+    <string name="slots_full_text">Watch one ad to get %1$d more slots for good. You can also delete a kit you no longer need.</string>
+    <string name="watch_ad">Watch ad</string>
+    <string name="ad_not_ready">No ad is ready right now. Check your connection and try again later.</string>
+    <string name="kits_empty">No kits saved yet</string>
+    <string name="kits_empty_detail">Plan your kit, save it, and come back to see which drum has drifted.</string>
+    <string name="plan_kit">Plan a kit</string>
+    <string name="slots_used">%1$d of %2$d slots used</string>
+    <string name="kit_detail_intro">Check a drum to compare it with its saved pitch, or even out its lugs.</string>
+    <string name="rename_kit">Rename kit</string>
+    <string name="delete_kit">Delete kit</string>
+    <string name="delete_kit_title">Delete “%1$s”?</string>
+    <string name="delete_kit_text">Its drums and saved pitches are deleted. Lug rounds stay in the history.</string>
+    <string name="share_kit">Tuning of %1$s</string>
+    <string name="no_pitch_yet">no pitch yet</string>
+    <string name="checked_at">Checked %1$s</string>
+    <string name="batter_is">Batter head: %1$s</string>
+    <string name="resonant_is">Resonant head: %1$s</string>
+    <string name="batter_head_field">Batter head, for example coated, two ply</string>
+    <string name="resonant_head_field">Resonant head, for example clear, thin</string>
+    <string name="check_pitch">Check pitch</string>
+    <string name="tune_lugs">Even out lugs</string>
+    <string name="learn_title">Learn</string>
+    <string name="learn_intro">Short lessons to read next to the drum.</string>
+    <string name="lesson_read">Read</string>
+    <string name="try_tuner">Open the Tuner</string>
+    <string name="try_lugs">Open Lugs</string>
+    <string name="try_kit">Open the Kit planner</string>
+    <string name="metronome_title">Metronome</string>
+    <string name="bpm">BPM</string>
+    <string name="bpm_value">%1$d beats per minute</string>
+    <string name="start">Start</string>
+    <string name="stop">Stop</string>
+    <string name="tempo">Tempo</string>
+    <string name="slower">One beat per minute slower</string>
+    <string name="faster">One beat per minute faster</string>
+    <string name="tap_tempo">Tap the tempo</string>
+    <string name="beats_per_bar">Beats per bar</string>
+    <string name="clicks_per_beat">Clicks per beat</string>
+    <string name="clicks_quarter">Quarters</string>
+    <string name="clicks_eighth">Eighths</string>
+    <string name="clicks_triplet">Triplets</string>
+    <string name="clicks_sixteenth">Sixteenths</string>
+    <string name="accent_first">Accent on beat one</string>
+    <string name="settings_tuning">Tuning</string>
+    <string name="reference_pitch">Reference pitch</string>
+    <string name="a4_value">A4 = %1$d Hz</string>
+    <string name="a4_down">Lower the reference by 1 Hz</string>
+    <string name="a4_up">Raise the reference by 1 Hz</string>
+    <string name="note_names">Note names</string>
+    <string name="notes_letters">C D E … B</string>
+    <string name="notes_german">C D E … H</string>
+    <string name="notes_solfege">Do Re Mi</string>
+    <string name="sensitivity">Microphone sensitivity</string>
+    <string name="sensitivity_detail">Low for loud rooms, high for soft hits.</string>
+    <string name="sensitivity_low">Low</string>
+    <string name="sensitivity_normal">Normal</string>
+    <string name="sensitivity_high">High</string>
+    <string name="lug_tolerance">When a lug counts as good</string>
+    <string name="lug_tolerance_detail">Distance from the goal, in cents. 100 cents are one semitone.</string>
+    <string name="tolerance_fine">Fine, 10</string>
+    <string name="tolerance_normal">Normal, 20</string>
+    <string name="tolerance_relaxed">Relaxed, 35</string>
+    <string name="voice_prompts">Voice prompts</string>
+    <string name="voice_prompts_detail">The phone says what to do next, so the drum key can stay in your hand.</string>
+    <string name="keep_screen_on">Keep the screen on while listening</string>
+    <string name="settings_display">Display</string>
+    <string name="theme">Theme</string>
+    <string name="theme_system">Like the phone</string>
+    <string name="theme_dark">Stage dark</string>
+    <string name="theme_light">Light</string>
+    <string name="language">App language</string>
+    <string name="settings_privacy">Privacy</string>
+    <string name="privacy_summary">Microphone sound never leaves this phone and is never stored. Kits and history stay on this phone too. Ads and, if you allow it, usage statistics use the internet.</string>
+    <string name="usage_statistics">Share usage statistics</string>
+    <string name="usage_statistics_detail">Counts of finished tasks and crash reports. No sound, no names, no location.</string>
+    <string name="privacy_options">Privacy options for ads</string>
+    <string name="privacy_policy">Privacy policy</string>
+    <string name="settings_about">About</string>
+    <string name="show_intro">Show the introduction again</string>
+    <string name="licenses">Open source licences</string>
+    <string name="version">Version %1$s</string>
+    <string name="skip_intro">Skip</string>
+    <string name="get_started">Get started</string>
+    <string name="page_of">%1$d of %2$d</string>
+    <string name="intro_tune_title">Hit the drum, see its pitch</string>
+    <string name="intro_tune_text">Each hit shows pitch, note and how sure the reading is. When a hit cannot be used, the app says why.</string>
+    <string name="intro_lugs_title">Follow the light from lug to lug</string>
+    <string name="intro_lugs_text">The star pattern shows where to hit next and whether to tighten or loosen. Voice prompts keep your hands free.</string>
+    <string name="intro_mic_title">No login, no time limit</string>
+    <string name="intro_mic_text">Everything works offline and ads pay for it. The microphone is used only while a tuning screen is open, and no sound is stored.</string>
+    <string name="lesson_seat_title">Seat a new head</string>
+    <string name="lesson_seat_summary">A head that sits flat on the edge holds its pitch.</string>
+    <string name="lesson_finger_title">Start finger tight</string>
+    <string name="lesson_finger_summary">Equal tension begins before the drum key comes out.</string>
+    <string name="lesson_star_title">Turn in a star pattern</string>
+    <string name="lesson_star_summary">Going across the drum keeps the hoop level.</string>
+    <string name="lesson_heads_title">Batter and resonant head</string>
+    <string name="lesson_heads_summary">The two heads together make the pitch and the length of the note.</string>
+    <string name="lesson_muffling_title">Muffle with care</string>
+    <string name="lesson_muffling_summary">Tune first, then take away only what disturbs you.</string>
+    <string name="lesson_reading_title">Get a clear reading</string>
+    <string name="lesson_reading_summary">A few habits make every hit count.</string>
+    <plurals name="drum_count">
+        <item quantity="one">%1$d drum</item>
+        <item quantity="other">%1$d drums</item>
+    </plurals>
+    <plurals name="drums_drifted">
+        <item quantity="one">%1$d drum has drifted</item>
+        <item quantity="other">%1$d drums have drifted</item>
+    </plurals>
+    <string-array name="lesson_seat_steps">
+        <item>Take off the old head. Wipe the bearing edge and the inside of the hoop with a dry cloth.</item>
+        <item>Lay the new head flat and check that it spins freely. If it rocks, the edge or the head is not true.</item>
+        <item>Put the hoop on and turn every rod until it just touches.</item>
+        <item>Bring all rods up by half a turn each, in a star pattern, until the wrinkles are gone.</item>
+        <item>Press the middle gently with a flat hand. A light crackle from the glue is normal.</item>
+        <item>Tune a little above your goal, let it rest for a few minutes, then come down and tune back up to it.</item>
+    </string-array>
+    <string-array name="lesson_finger_steps">
+        <item>Put one drop of light oil on each thread if the rods feel rough.</item>
+        <item>Turn all rods with two fingers until they stop on their own.</item>
+        <item>Go around once more. The first rods are often loose again.</item>
+        <item>Look along the hoop from the side. The gap to the shell should be the same all the way round.</item>
+        <item>From here on use the key, and turn each rod by the same small amount.</item>
+    </string-array>
+    <string-array name="lesson_star_steps">
+        <item>Start at any rod and make it number one.</item>
+        <item>Cross to the rod straight across, then move on to a pair you have not turned yet.</item>
+        <item>Turn a quarter turn or less at a time. Small steps keep the head centred.</item>
+        <item>With five rods, skip one rod each time and you will reach them all.</item>
+        <item>After two rounds, tap about 3 cm from the rim at each rod and compare the pitch. The Lugs screen does this with you.</item>
+    </string-array>
+    <string-array name="lesson_heads_steps">
+        <item>The batter head sets the feel under the stick. The resonant head shapes how the note rings.</item>
+        <item>Both alike: a long, even tone.</item>
+        <item>Resonant higher: a shorter note with a slight drop in pitch.</item>
+        <item>Resonant lower: a fuller sound that takes more care to control.</item>
+        <item>On a snare, keep the thin snare side head clearly higher than the batter.</item>
+        <item>Mute one head on a pillow or a stool while you tune the other, or you will measure both at once.</item>
+    </string-array>
+    <string-array name="lesson_muffling_steps">
+        <item>Take all muffling off before you tune. A dead head gives no clear pitch.</item>
+        <item>Listen from where the audience is. Ring that bothers you up close often disappears in the band.</item>
+        <item>Start with one small piece of gel or folded tape near the rim.</item>
+        <item>Move it before you add more. A few centimetres change a lot.</item>
+        <item>If a tom still growls, check the resonant head first. Uneven lugs there are a common cause.</item>
+    </string-array>
+    <string-array name="lesson_reading_steps">
+        <item>Choose the drum and its size first. The app then knows where to look.</item>
+        <item>Lay the drum on a soft surface so that only one head rings. Switch the snares off.</item>
+        <item>For the pitch of the drum, hit the middle. For a lug, hit about 3 cm from the rim.</item>
+        <item>Hit once at medium strength and let it ring for a second.</item>
+        <item>Trust a value once two or three hits agree.</item>
+        <item>Large kicks sit at the edge of what a phone microphone can hear. If nothing clear comes, tap near a lug instead.</item>
+    </string-array>
 </resources>

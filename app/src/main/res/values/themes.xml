@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="stage_night">#FF0C0A08</color>
+
+    <style name="Theme.DrumTuner" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/stage_night</item>
+    </style>
+
+    <style name="Theme.DrumTuner.Start" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/stage_night</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+        <item name="postSplashScreenTheme">@style/Theme.DrumTuner</item>
+    </style>
+</resources>
