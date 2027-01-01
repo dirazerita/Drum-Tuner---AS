@@ -36,6 +36,9 @@ grep -A1 "APPLICATION_ID" /tmp/manifest.txt
 if grep -q "debuggable.*true" /tmp/manifest.txt; then echo "The release is debuggable"; exit 1; fi
 "$tools/aapt2" dump badging "$apk" | grep -E "^package|sdkVersion|targetSdk|uses-permission|^locales"
 
+echo "== Baseline profile"
+unzip -l "$apk" assets/dexopt/baseline.prof | tail -2
+
 echo "== 16 KB pages"
 "$tools/zipalign" -c -P 16 4 "$apk" && echo "zip alignment ok"
 rm -rf /tmp/unpacked && mkdir /tmp/unpacked && unzip -q "$apk" -d /tmp/unpacked

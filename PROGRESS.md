@@ -9,7 +9,7 @@ Working log for `MASTER_PROMPT.md`. Newest facts replace older ones. Evidence co
 - [x] **Phase 2, core flow** (Tuner, Lugs, Kit, Saved kits, Metronome, persistence)
 - [x] **Phase 3, remaining features** (history, settings, sharing, onboarding, hands-free, Learn, 7 languages)
 - [x] **Phase 4, ads and consent**
-- [ ] **Phase 5, hardening**
+- [x] **Phase 5, hardening**
 - [x] **Phase 6, release pack**
 
 ## Versions
@@ -87,21 +87,30 @@ App and modules, in GitHub Actions on 2027-01-01 (Ubuntu, `.github/workflows/and
 
 | Check | Result |
 | --- | --- |
-| `gradlew test lint assembleDebug` | passes. 121 tests, 0 failures: engine 36, data 5, ads 21, UI colours 2, app 57. Lint: 0 errors, 11 warnings, 1 hint (newer Kotlin, Gradle and target versions exist on purpose, plural hints for numbers that are never 1) |
-| `gradlew assembleRelease bundleRelease` with made-up ad IDs and a throwaway key | passes. APK 4.6 MB, AAB 10.7 MB, largest download for one device 4.3 MB |
+| `gradlew test lint assembleDebug` | passes. 122 tests, 0 failures: engine 36, data 5, ads 21, UI colours 2, app 58. Lint: 0 errors, 11 warnings, 1 hint (newer Kotlin, Gradle and target versions exist on purpose, plural hints for numbers that are never 1) |
+| `gradlew assembleRelease bundleRelease` with made-up ad IDs and a throwaway key | passes. APK 4.6 MB, AAB 10.8 MB, largest download for one device 4.3 MB |
 | Release without the owner's values | stops and lists the seven missing names |
 | Google sample ad ID in the release APK or AAB | none found, in plain or UTF-16 text |
 | 16 KB pages | `zipalign -P 16` passes, every 64-bit library has 0x4000 segments |
 | Fresh clone, no cache, `local.properties` with only `sdk.dir`, `gradlew clean assembleDebug` | passes on Ubuntu and on Windows |
-| Screenshots | 41 golden images: phone, landscape, tablet, light, 200% font in German, and six languages |
-| Accessibility | every control on 17 screens has a label and a 48 dp target; text reaches 4.5:1 in both themes |
+| Screenshots | 42 golden images: phone, landscape, tablet, light, 200% font in German, and six languages |
+| Accessibility | every control on 18 screens has a label and a 48 dp target; text reaches 4.5:1 in both themes |
 | Languages | 7 complete, same placeholders, no English left except words that are the same in both languages |
 
 On an emulator (Android 16, x86_64, software graphics), with the R8 build and Google's sample ads:
 
 | Check | Result |
 | --- | --- |
-@DEVICE@
+| The microphone | the system reports one recording while Tuner or Lugs is visible, and none behind the home screen, on another tab, or with the display off |
+| Permission denied | the reason stays visible, nothing records, planner, lessons and metronome work |
+| Permission allowed | listening starts at once |
+| Flight mode, no network | tuner, lugs, planner, saving and opening a kit, lessons and metronome work |
+| Rotation | the lug round continues at the same lug, and listening goes on |
+| Process death | the lug round continues at the same lug in a new process |
+| Ads | the sample banner loads in its reserved place. Interstitial, rewarded, native and app open ads were not watched on screen |
+| Cold start, 8 starts per run, 4 runs | median per run 0.95 to 1.32 s with the baseline profile, 0.90 to 1.37 s without; the slowest single start took 2.1 s. The machine varies more than the profile changes, so no gain is claimed |
+
+All six behaviour tests pass in the last run. In the runs before it, some failed because the test script tapped or read the screen too early. One of these taps closed the dialog for the kit name and lost the text, so a tap beside that dialog no longer closes it.
 
 The emulator has no sound input, so these tests cover the microphone as the system sees it, not the reading of a drum. Cold start on an emulator is only a hint for a mid-range phone.
 
