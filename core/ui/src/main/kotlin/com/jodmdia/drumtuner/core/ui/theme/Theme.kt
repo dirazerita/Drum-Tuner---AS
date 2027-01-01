@@ -16,6 +16,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.jodmdia.drumtuner.core.ui.R
@@ -34,7 +35,7 @@ data class StageColors(
     val isDark: Boolean,
 )
 
-private val NightStage = StageColors(
+internal val NightStage = StageColors(
     light = Color(0xFFFFB347),
     lightSoft = Color(0xFFFFDDA6),
     headCenter = Color(0xFF332A1F),
@@ -46,7 +47,7 @@ private val NightStage = StageColors(
     isDark = true,
 )
 
-private val DayStage = StageColors(
+internal val DayStage = StageColors(
     light = Color(0xFFB45F00),
     lightSoft = Color(0xFF8A4B00),
     headCenter = Color(0xFFFFFFFF),
@@ -58,7 +59,7 @@ private val DayStage = StageColors(
     isDark = false,
 )
 
-private val NightScheme = darkColorScheme(
+internal val NightScheme = darkColorScheme(
     primary = Color(0xFFFFB347),
     onPrimary = Color(0xFF2A1800),
     primaryContainer = Color(0xFF4A3010),
@@ -89,7 +90,7 @@ private val NightScheme = darkColorScheme(
     inversePrimary = Color(0xFF8A4B00),
 )
 
-private val DayScheme = lightColorScheme(
+internal val DayScheme = lightColorScheme(
     primary = Color(0xFF8A4B00),
     onPrimary = Color(0xFFFFFFFF),
     primaryContainer = Color(0xFFFFDFB5),
@@ -131,7 +132,7 @@ private val BodyFont = FontFamily(
 const val TABULAR = "tnum"
 
 private fun head(size: Int, line: Int, weight: FontWeight = FontWeight.SemiBold) =
-    TextStyle(fontFamily = NumeralFont, fontWeight = weight, fontSize = size.sp, lineHeight = line.sp)
+    TextStyle(fontFamily = NumeralFont, fontWeight = weight, fontSize = size.sp, lineHeight = line.sp, lineBreak = LineBreak.Heading)
 
 private fun body(size: Int, line: Int, weight: FontWeight = FontWeight.Normal) =
     TextStyle(fontFamily = BodyFont, fontWeight = weight, fontSize = size.sp, lineHeight = line.sp)

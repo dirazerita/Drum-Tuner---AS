@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
@@ -152,6 +153,8 @@ private fun DrumCanvas(
     numbered: Boolean,
 ) {
     val colors = LocalStageColors.current
+    val number = MaterialTheme.colorScheme.onSurfaceVariant
+    val activeNumber = MaterialTheme.colorScheme.primary
     val ripple = remember { Animatable(1f) }
     LaunchedEffect(strike.id) {
         if (strike.id > 0) {
@@ -182,7 +185,7 @@ private fun DrumCanvas(
                     fontFamily = NumeralFont,
                     fontWeight = FontWeight.SemiBold,
                     fontSize = (radius * 0.105f).toSp(),
-                    color = if (index == activeLug) colors.light else colors.mark,
+                    color = if (index == activeLug) activeNumber else number,
                 )
                 val text = measurer.measure((index + 1).toString(), style)
                 val spot = center + Offset(cos(angle).toFloat(), sin(angle).toFloat()) * (radius * 0.72f)

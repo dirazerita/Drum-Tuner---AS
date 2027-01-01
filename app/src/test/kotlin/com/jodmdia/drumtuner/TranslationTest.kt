@@ -16,6 +16,8 @@ class TranslationTest {
     private val sameOnPurpose = setOf(
         "value_hz", "unit_hz", "inches", "bpm", "notes_letters", "notes_german", "notes_solfege", "a4_value", "tab_kit", "start",
         "tempo", "sensitivity_normal", "pause_mic", "drum_snare", "value_cents", "version", "tolerance_normal", "drum_rack_tom", "saved_pitch",
+        // "Note" and "hertz" are the same words in French.
+        "tuner_reading_description", "voice_reading",
     )
 
     private fun texts(folder: String): Map<String, String> {

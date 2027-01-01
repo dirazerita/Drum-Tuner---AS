@@ -86,7 +86,7 @@ fun ScrollScreen(
     content: @Composable ColumnScope.() -> Unit,
 ) {
     Column(modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
-        ScreenHeader(title, Modifier.widthIn(max = CONTENT_WIDTH + 40.dp), onBack, actions)
+        ScreenHeader(title, Modifier.widthIn(max = CONTENT_WIDTH), onBack, actions)
         Column(
             Modifier
                 .weight(1f)
@@ -110,7 +110,7 @@ fun ListScreen(
     content: LazyListScope.() -> Unit,
 ) {
     Column(modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
-        ScreenHeader(title, Modifier.widthIn(max = CONTENT_WIDTH + 40.dp), onBack, actions)
+        ScreenHeader(title, Modifier.widthIn(max = CONTENT_WIDTH), onBack, actions)
         LazyColumn(
             Modifier.weight(1f).widthIn(max = CONTENT_WIDTH).fillMaxWidth(),
             contentPadding = PaddingValues(start = 20.dp, end = 20.dp, bottom = 24.dp),

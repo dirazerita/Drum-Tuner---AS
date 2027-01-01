@@ -47,11 +47,11 @@ No alpha, beta or RC version is used. Google Maven metadata was read from a GitH
 | `:core:ads` | GMA Next-Gen, UMP, `AdPolicy`, analytics and the review rule |
 | `:core:ui` | Theme, fonts, icons, the drum drawing, shared controls |
 | `:app` | Screens, view models, navigation, DI, microphone, audio output, speech |
-| `:baselineprofile` | Generates the baseline profile on an emulator. Not part of the app |
+| `:devicetest` | Tests that drive the installed app on a device or emulator, the cold start measurement and the baseline profile generator. Not part of the app |
 
 **How a hit becomes a reading.** `AndroidMicSource` reads 10 ms blocks of 48 kHz mono float audio. `HitDetector` finds the onset over an adaptive floor and waits for 25 ms of attack plus 500 ms (centre) or 550 ms (edge) of decay. `HitAnalyzer` checks clipping, level and a second stick attack, takes a Hann-windowed 32,768 point FFT, subtracts what was already sounding before the hit, and lists the modes. Centre hits use the lowest well-supported mode, lug hits use `ModeTracker`, which compares the whole pattern of modes with the last lug. `ReadingStabilizer` gives the median of the last five hits.
 
-**Data model.** `kits` 1:n `drums` (type, size, lugs, heads, targets, saved pitch, last checked pitch). `lug_rounds` (drum, head, values before and after, spread) is the history. Settings and the open lug session live in DataStore and in saved state.
+**Data model.** `kits` 1:n `drums` (type, size, lugs, heads, targets, saved pitch, last checked pitch). `lug_rounds` (drum, head, values before and after, spread) is the history. Settings live in DataStore. The open lug session lives in saved state, so it survives rotation and process death.
 
 **Screens.** Tuner, Lugs, Kit, Learn, Metronome in the bottom bar (rail on wide screens). Saved kits, kit detail, Settings, lug history, lesson and onboarding on top of them.
 

@@ -114,7 +114,7 @@ fun Panel(
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val body: @Composable () -> Unit = {
-        Column(Modifier.fillMaxWidth().padding(16.dp), Arrangement.spacedBy(8.dp), content = content)
+        Column(Modifier.fillMaxWidth().padding(18.dp), Arrangement.spacedBy(12.dp), content = content)
     }
     val color = MaterialTheme.colorScheme.surfaceContainer
     if (onClick == null) {

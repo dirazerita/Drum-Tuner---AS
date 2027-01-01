@@ -25,6 +25,8 @@ jobs:
             gradle-
       - run: .github/gradle.sh assembleDebug testDebugUnitTest -Pscreenshots=record --continue
       - if: always()
+        run: .github/gradle.sh :core:data:kspDebugKotlin --rerun
+      - if: always()
         name: Print generated files
         run: |
           echo "@@@BEGIN"

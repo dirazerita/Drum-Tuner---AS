@@ -57,14 +57,14 @@ import com.jodmdia.drumtuner.engine.metronome.MetronomeSettings
 import com.jodmdia.drumtuner.engine.metronome.TapTempo
 import com.jodmdia.drumtuner.engine.metronome.Tick
 import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
+import kotlin.math.roundToInt
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import javax.inject.Inject
-import kotlin.math.roundToInt
 import com.jodmdia.drumtuner.core.ui.R as UiR
 
 data class MetronomeUiState(val settings: MetronomeSettings = MetronomeSettings(), val playing: Boolean = false, val tick: Tick? = null)
@@ -141,7 +141,7 @@ fun MetronomeScreen(state: MetronomeUiState, actions: MetronomeActions = Metrono
             } else {
                 val drumHeight = (maxHeight - 260.dp).coerceIn(220.dp, 480.dp)
                 Column(
-                    Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp).padding(bottom = 24.dp),
+                    Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp).padding(top = 16.dp, bottom = 24.dp),
                     Arrangement.spacedBy(14.dp), Alignment.CenterHorizontally,
                 ) {
                     BeatDrum(state, Modifier.heightIn(max = drumHeight))
@@ -190,7 +190,7 @@ private fun ColumnScope.MetronomeControls(state: MetronomeUiState, actions: Metr
         StageIconButton(UiR.drawable.ic_minus, stringResource(R.string.slower), { tempo(settings.bpm - 1) })
         val label = stringResource(R.string.tempo)
         Slider(
-            settings.bpm.toFloat(), { tempo(it.roundToInt()) }, Modifier.weight(1f).semantics { contentDescription = label },
+            settings.bpm.toFloat(), { tempo(it.roundToInt()) }, Modifier.weight(1f).heightIn(min = 48.dp).semantics { contentDescription = label },
             valueRange = BPM_RANGE.first.toFloat()..BPM_RANGE.last.toFloat(),
         )
         StageIconButton(UiR.drawable.ic_add, stringResource(R.string.faster), { tempo(settings.bpm + 1) })

@@ -26,6 +26,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.tooling.preview.Preview
@@ -37,9 +38,9 @@ import com.jodmdia.drumtuner.R
 import com.jodmdia.drumtuner.common.LocalNoteDisplay
 import com.jodmdia.drumtuner.common.PreviewFrame
 import com.jodmdia.drumtuner.common.ScrollScreen
+import com.jodmdia.drumtuner.common.currentLocale
 import com.jodmdia.drumtuner.common.drumName
 import com.jodmdia.drumtuner.common.formatSigned
-import com.jodmdia.drumtuner.common.currentLocale
 import com.jodmdia.drumtuner.common.hz
 import com.jodmdia.drumtuner.common.label
 import com.jodmdia.drumtuner.common.noteLabel
@@ -99,7 +100,14 @@ fun PlannerScreen(state: PlannerUiState, rewardReady: Boolean = false, actions: 
     val input = state.input
     ScrollScreen(
         stringResource(R.string.kit_title),
-        actions = { SecondaryButton(stringResource(R.string.saved_kits), actions.onSavedKits, icon = UiR.drawable.ic_save) },
+        actions = {
+            // With very large text the button and the title do not fit side by side.
+            if (LocalDensity.current.fontScale > 1.3f) {
+                StageIconButton(UiR.drawable.ic_save, stringResource(R.string.saved_kits), actions.onSavedKits)
+            } else {
+                SecondaryButton(stringResource(R.string.saved_kits), actions.onSavedKits, icon = UiR.drawable.ic_save)
+            }
+        },
     ) {
         Text(stringResource(R.string.kit_intro), style = MaterialTheme.typography.bodyLarge)
         ChoiceRow(listOf(true, false), input.byInterval, { value -> actions.onChange { it.copy(byInterval = value) } }) {

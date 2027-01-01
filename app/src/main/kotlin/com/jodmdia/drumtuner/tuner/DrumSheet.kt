@@ -3,6 +3,7 @@ package com.jodmdia.drumtuner.tuner
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
@@ -34,9 +35,9 @@ import com.jodmdia.drumtuner.core.ui.component.SecondaryButton
 import com.jodmdia.drumtuner.core.ui.component.SectionTitle
 import com.jodmdia.drumtuner.engine.kit.DrumType
 import com.jodmdia.drumtuner.engine.kit.SearchRange
+import com.jodmdia.drumtuner.engine.kit.Strike
 import com.jodmdia.drumtuner.engine.kit.defaultRange
 import com.jodmdia.drumtuner.engine.kit.diameterChoices
-import com.jodmdia.drumtuner.engine.kit.Strike
 
 private const val SLIDER_LOW = 30f
 private const val SLIDER_HIGH = 700f
@@ -87,7 +88,7 @@ private fun DrumSheetContent(
             onValueChange = { if (it.endInclusive - it.start >= MIN_WIDTH) values = it },
             onValueChangeFinished = { onRange(SearchRange(values.start.toDouble(), values.endInclusive.toDouble())) },
             valueRange = SLIDER_LOW..SLIDER_HIGH,
-            modifier = Modifier.semantics { contentDescription = sliderLabel },
+            modifier = Modifier.heightIn(min = 48.dp).semantics { contentDescription = sliderLabel },
         )
         if (customRange) SecondaryButton(stringResource(R.string.automatic_range), { onRange(null) })
         PrimaryButton(stringResource(R.string.done), onDone, Modifier.fillMaxWidth())

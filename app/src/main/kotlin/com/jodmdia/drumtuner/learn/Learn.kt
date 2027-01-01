@@ -106,7 +106,7 @@ fun LessonRouteScreen(lesson: Lesson, onBack: () -> Unit, onAction: (LessonActio
 @Composable
 fun LessonScreen(lesson: Lesson, onBack: () -> Unit, onAction: (LessonAction) -> Unit) {
     ScrollScreen(stringResource(lesson.title), onBack = onBack) {
-        Centered {
+        Centered(Modifier.padding(top = 12.dp)) {
             val order = if (lesson.lugs == 0) emptyList() else starPattern(lesson.lugs).take(lesson.lit)
             DrumView(
                 Modifier.widthIn(max = 280.dp).clearAndSetSemantics {},
