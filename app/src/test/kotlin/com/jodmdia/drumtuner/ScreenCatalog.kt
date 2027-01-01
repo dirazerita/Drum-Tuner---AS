@@ -35,6 +35,7 @@ private val doneLugs = previewLugs.copy(session = previewLugs.session.copy(phase
 /** Every screen with sample state, shared by the screenshot and accessibility tests. */
 val screens: Map<String, @Composable () -> Unit> = mapOf(
     "tuner" to { TabScaffold(Tab.TUNER, true, {}) { TunerScreen(previewTuner) } },
+    "tuner_sharp" to { TabScaffold(Tab.TUNER, true, {}) { TunerScreen(previewTuner.copy(reading = previewTuner.reading!!.copy(frequencyHz = 185.0))) } },
     "tuner_empty" to { TabScaffold(Tab.TUNER, true, {}) { TunerScreen(TunerUiState(listening = true, rejection = RejectReason.UNCLEAR)) } },
     "tuner_large" to { TabScaffold(Tab.TUNER, false, {}) { TunerScreen(previewTuner, expanded = true) } },
     "tuner_kit_drum" to { TabScaffold(Tab.TUNER, true, {}) { TunerScreen(previewTuner.copy(drum = previewKit.drums[1])) } },

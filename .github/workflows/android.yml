@@ -24,6 +24,11 @@ jobs:
             gradle-test-
             gradle-
       - run: .github/gradle.sh test lint assembleDebug -Pscreenshots=verify --continue
+      - if: failure()
+        name: Print the new pictures
+        run: |
+          .github/gradle.sh :app:testDebugUnitTest -Pscreenshots=record > /dev/null
+          echo "@@@BEGIN"; tar czf - app/src/test/screenshots | base64 -w 20000; echo "@@@END"
       - if: always()
         run: |
           find . -name "TEST-*.xml" -path "*test-results*" -exec grep -h "<testsuite " {} + | cut -c1-170

@@ -16,11 +16,17 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.BaselineShift
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.em
 import com.jodmdia.drumtuner.core.ui.theme.LocalStageColors
 import com.jodmdia.drumtuner.core.ui.theme.NumeralFont
 import com.jodmdia.drumtuner.core.ui.theme.TABULAR
@@ -36,7 +42,7 @@ fun StageNumeral(
 ) {
     val size = with(LocalDensity.current) { height.toSp() }
     Text(
-        text = text,
+        text = withRaisedSharp(text),
         modifier = modifier,
         color = color,
         maxLines = 1,
@@ -50,6 +56,13 @@ fun StageNumeral(
             fontFeatureSettings = TABULAR,
         ),
     )
+}
+
+/** The font has no sharp sign, and the one that the system lends is too large and too low. */
+private fun withRaisedSharp(text: String): AnnotatedString = buildAnnotatedString {
+    for (char in text) {
+        if (char == '♯') withStyle(SpanStyle(fontSize = 0.62.em, baselineShift = BaselineShift(0.5f))) { append(char) } else append(char)
+    }
 }
 
 /** Three bars of rising height plus a word, so the level never depends on colour alone. */
