@@ -35,6 +35,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.DialogProperties
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.LifecycleStartEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -245,6 +246,8 @@ internal fun NameDialog(title: String, initial: String, onDismiss: () -> Unit, o
         onDismissRequest = onDismiss,
         confirmButton = { TextButton({ onDone(name) }, enabled = name.isNotBlank()) { Text(stringResource(R.string.save)) } },
         dismissButton = { TextButton(onDismiss) { Text(stringResource(R.string.cancel)) } },
+        // A tap beside the field must not throw away the typed name.
+        properties = DialogProperties(dismissOnClickOutside = false),
         title = { Text(title) },
         text = {
             // Inside the dialog, because the field has to exist before it can take the focus.

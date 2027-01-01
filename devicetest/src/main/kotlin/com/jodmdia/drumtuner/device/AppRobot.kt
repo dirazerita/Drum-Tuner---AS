@@ -2,6 +2,7 @@ package com.jodmdia.drumtuner.device
 
 import android.content.Context
 import android.content.Intent
+import android.graphics.Rect
 import android.media.AudioManager
 import android.net.ConnectivityManager
 import android.os.SystemClock
@@ -64,13 +65,20 @@ class AppRobot {
         return found!!
     }
 
+    /** Taps a text once it stands still, because a dialog moves up when the keyboard opens. */
     fun tap(text: String) {
-        repeat(3) {
-            val done = runCatching { see(text).click() }.isSuccess
-            device.waitForIdle(2_000)
-            if (done) return
+        var last: Rect? = null
+        repeat(40) {
+            val bounds = runCatching { see(text).visibleBounds }.getOrElse { if (it is AssertionError) throw it else null }
+            if (bounds != null && bounds == last) {
+                device.click(bounds.centerX(), bounds.centerY())
+                device.waitForIdle(2_000)
+                return
+            }
+            last = bounds
+            SystemClock.sleep(300)
         }
-        see(text).click()
+        fail("'$text' does not stop moving")
     }
 
     /** Scrolls down until the text is on the screen. */
