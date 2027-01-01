@@ -16,7 +16,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -50,6 +49,7 @@ import com.jodmdia.drumtuner.common.drumName
 import com.jodmdia.drumtuner.common.formatDate
 import com.jodmdia.drumtuner.common.hz
 import com.jodmdia.drumtuner.common.noteLabel
+import com.jodmdia.drumtuner.common.rememberSheetState
 import com.jodmdia.drumtuner.core.data.Drum
 import com.jodmdia.drumtuner.core.data.Kit
 import com.jodmdia.drumtuner.core.data.KitRepository
@@ -288,7 +288,7 @@ private fun HeadsSheet(drum: Drum, onUpdate: (Drum) -> Unit, onDismiss: () -> Un
     var batter by rememberSaveable { mutableStateOf(drum.batterHead) }
     var resonant by rememberSaveable { mutableStateOf(drum.resonantHead) }
     var lugs by rememberSaveable { mutableStateOf(drum.lugCount) }
-    ModalBottomSheet(onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
+    ModalBottomSheet(onDismiss, sheetState = rememberSheetState()) {
         Column(
             Modifier.verticalScroll(rememberScrollState()).padding(horizontal = 20.dp).padding(bottom = 20.dp).navigationBarsPadding(),
             Arrangement.spacedBy(14.dp),

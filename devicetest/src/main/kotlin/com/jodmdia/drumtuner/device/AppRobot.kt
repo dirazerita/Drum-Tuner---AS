@@ -1,0 +1,112 @@
+package com.jodmdia.drumtuner.device
+
+import android.content.Context
+import android.content.Intent
+import android.media.AudioManager
+import android.os.SystemClock
+import androidx.test.platform.app.InstrumentationRegistry
+import androidx.test.uiautomator.By
+import androidx.test.uiautomator.UiDevice
+import androidx.test.uiautomator.UiObject2
+import androidx.test.uiautomator.Until
+import org.junit.Assert.assertNotNull
+import java.io.File
+import java.util.regex.Pattern
+
+const val APP = "com.jodmdia.drumtuner"
+private const val WAIT = 15_000L
+
+/** Drives the installed app from outside, the way a person would. */
+class AppRobot {
+    private val context: Context = InstrumentationRegistry.getInstrumentation().context
+    val device: UiDevice = UiDevice.getInstance(InstrumentationRegistry.getInstrumentation())
+    private val audio = context.getSystemService(AudioManager::class.java)
+
+    fun shell(command: String): String = device.executeShellCommand(command)
+
+    /** A fresh install: no data and no permission. */
+    fun reset() {
+        shell("am force-stop $APP")
+        shell("pm clear $APP")
+    }
+
+    fun launch() {
+        val intent = context.packageManager.getLaunchIntentForPackage(APP)!!
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        context.startActivity(intent)
+        device.wait(Until.hasObject(By.pkg(APP).depth(0)), WAIT)
+    }
+
+    /** Brings back the running task, like choosing the app in the list of recent apps. */
+    fun resume() = launch()
+
+    fun skipIntro() = tap("Skip")
+
+    fun find(text: String, wait: Long = WAIT): UiObject2? {
+        val pattern = Pattern.compile(Pattern.quote(text))
+        val end = SystemClock.uptimeMillis() + wait
+        while (SystemClock.uptimeMillis() < end) {
+            (device.findObject(By.text(pattern)) ?: device.findObject(By.desc(pattern)))?.let { return it }
+            SystemClock.sleep(200)
+        }
+        return null
+    }
+
+    fun see(text: String): UiObject2 {
+        val found = find(text)
+        if (found == null) screenshot("missing")
+        assertNotNull("'$text' is not on the screen", found)
+        return found!!
+    }
+
+    fun tap(text: String) {
+        repeat(3) {
+            val done = runCatching { see(text).click() }.isSuccess
+            device.waitForIdle(2_000)
+            if (done) return
+        }
+        see(text).click()
+    }
+
+    /** The lit lug, for example "Lug 5". */
+    fun currentLug(): String {
+        device.waitForIdle(2_000)
+        val lug = device.wait(Until.findObject(By.pkg(APP).selected(true).descStartsWith("Lug ")), WAIT)
+        if (lug == null) screenshot("missing_lug")
+        assertNotNull("No lug is lit", lug)
+        return lug.contentDescription.substringBefore(",")
+    }
+
+    /** Answers the system question about the microphone. */
+    fun answerPermission(allow: Boolean) {
+        val id = if (allow) "permission_allow_foreground_only_button" else "permission_deny_button"
+        val button = device.wait(Until.findObject(By.res(Pattern.compile(".*:id/$id"))), WAIT)
+        assertNotNull("The system did not ask for the microphone", button)
+        button.click()
+        device.waitForIdle()
+    }
+
+    fun grantMicrophone() {
+        shell("pm grant $APP android.permission.RECORD_AUDIO")
+    }
+
+    /** Recordings running on the whole device, as the system reports them. */
+    fun recordings(): Int = audio.activeRecordingConfigurations.size
+
+    fun waitForRecordings(count: Int, wait: Long = 10_000): Boolean {
+        val end = SystemClock.uptimeMillis() + wait
+        while (SystemClock.uptimeMillis() < end) {
+            if (recordings() == count) return true
+            SystemClock.sleep(100)
+        }
+        return false
+    }
+
+    fun pid(): String = shell("pidof $APP").trim()
+
+    /** Collected by the build from the additional test output folder. */
+    fun screenshot(name: String) {
+        val folder = InstrumentationRegistry.getArguments().getString("additionalTestOutputDir") ?: return
+        device.takeScreenshot(File(folder, "$name.png"))
+    }
+}

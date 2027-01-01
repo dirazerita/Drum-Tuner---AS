@@ -166,7 +166,7 @@
     <string name="kits_empty">Aucun kit enregistré</string>
     <string name="kits_empty_detail">Planifiez votre kit, enregistrez-le, puis revenez voir quel fût s’est désaccordé.</string>
     <string name="plan_kit">Planifier un kit</string>
-    <string name="slots_used">%1$d emplacements utilisés sur %2$d</string>
+    <string name="slots_used">Emplacements utilisés : %1$d sur %2$d</string>
     <string name="kit_detail_intro">Contrôlez un fût par rapport à sa hauteur enregistrée, ou égalisez ses tirants.</string>
     <string name="rename_kit">Renommer le kit</string>
     <string name="delete_kit">Supprimer le kit</string>

@@ -22,12 +22,14 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.core.net.toUri
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
@@ -171,12 +173,12 @@ private fun LinkRow(title: Int, onClick: () -> Unit) {
 }
 
 private fun openWeb(context: Context, address: String) {
-    runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(address))) }
+    runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, address.toUri())) }
 }
 
 @Composable
 fun LicensesScreen(onBack: () -> Unit) {
-    val resources = LocalContext.current.resources
+    val resources = LocalResources.current
     val text = remember(resources) { resources.openRawResource(R.raw.licenses).bufferedReader().use { it.readText() } }
     ScrollScreen(stringResource(R.string.licenses), onBack = onBack) {
         Text(text, style = MaterialTheme.typography.bodySmall.copy(fontFamily = FontFamily.Monospace))

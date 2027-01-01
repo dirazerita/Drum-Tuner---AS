@@ -27,7 +27,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -59,6 +58,7 @@ import com.jodmdia.drumtuner.common.drumName
 import com.jodmdia.drumtuner.common.formatHz
 import com.jodmdia.drumtuner.common.hz
 import com.jodmdia.drumtuner.common.label
+import com.jodmdia.drumtuner.common.rememberSheetState
 import com.jodmdia.drumtuner.common.spread
 import com.jodmdia.drumtuner.core.ads.AdPlacement
 import com.jodmdia.drumtuner.core.ads.LocalAds
@@ -258,7 +258,7 @@ private fun LugDrum(state: LugsUiState, actions: LugsActions, modifier: Modifier
                     val last = session.last
                     val staying = last != null && last.lug == current
                     Text(
-                        stringResource(if (session.phase == LugPhase.ADJUST && staying) adviceLabel(last!!.advice) else R.string.hit_near_lug),
+                        stringResource(if (session.phase == LugPhase.ADJUST && staying) adviceLabel(last.advice) else R.string.hit_near_lug),
                         style = MaterialTheme.typography.titleLarge,
                         color = if (staying) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
                         textAlign = TextAlign.Center,
@@ -266,10 +266,10 @@ private fun LugDrum(state: LugsUiState, actions: LugsActions, modifier: Modifier
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         StageNumeral((current + 1).toString(), side * 0.5f)
                         if (session.phase == LugPhase.ADJUST && staying) {
-                            adviceIcon(last!!.advice)?.let { Icon(painterResource(it), null, Modifier.size(side * 0.3f), MaterialTheme.colorScheme.primary) }
+                            adviceIcon(last.advice)?.let { Icon(painterResource(it), null, Modifier.size(side * 0.3f), MaterialTheme.colorScheme.primary) }
                         }
                     }
-                    if (staying) Text(cents(last!!.offsetCents), style = MaterialTheme.typography.titleLarge)
+                    if (staying) Text(cents(last.offsetCents), style = MaterialTheme.typography.titleLarge)
                 }
             }
         }
@@ -405,7 +405,7 @@ private fun LargeLugs(state: LugsUiState, actions: LugsActions) {
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun LugSetupSheet(state: LugsUiState, actions: LugsActions, onDismiss: () -> Unit) {
-    ModalBottomSheet(onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
+    ModalBottomSheet(onDismiss, sheetState = rememberSheetState()) {
         LugSetupContent(state, actions, onDismiss)
     }
 }

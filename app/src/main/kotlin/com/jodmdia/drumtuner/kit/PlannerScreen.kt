@@ -19,7 +19,6 @@ import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -44,6 +43,7 @@ import com.jodmdia.drumtuner.common.currentLocale
 import com.jodmdia.drumtuner.common.hz
 import com.jodmdia.drumtuner.common.label
 import com.jodmdia.drumtuner.common.noteLabel
+import com.jodmdia.drumtuner.common.rememberSheetState
 import com.jodmdia.drumtuner.core.ads.AdPlacement
 import com.jodmdia.drumtuner.core.ads.LocalAds
 import com.jodmdia.drumtuner.core.data.FREE_KIT_SLOTS
@@ -210,7 +210,7 @@ private fun TargetPanel(target: DrumTarget, playing: Boolean, onPlay: () -> Unit
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun DrumEditSheet(drum: PlannerDrum, canRemove: Boolean, onChange: (PlannerDrum) -> Unit, onRemove: () -> Unit, onDismiss: () -> Unit) {
-    ModalBottomSheet(onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
+    ModalBottomSheet(onDismiss, sheetState = rememberSheetState()) {
         Column(
             Modifier.verticalScroll(rememberScrollState()).padding(horizontal = 20.dp).padding(bottom = 20.dp).navigationBarsPadding(),
             Arrangement.spacedBy(14.dp),

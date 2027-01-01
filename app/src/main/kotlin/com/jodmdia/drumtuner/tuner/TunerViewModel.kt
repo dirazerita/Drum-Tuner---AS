@@ -121,13 +121,13 @@ class TunerViewModel @Inject constructor(
         val diameter = drum?.diameter ?: settings.drumDiameter.toDouble()
         val low = settings.rangeLowHz
         val high = settings.rangeHighHz
-        val custom = low != null && high != null && high > low
-        val range = if (custom) SearchRange(low!!, high!!) else defaultRange(type, diameter, StrikeSpot.CENTER)
+        val chosen = if (low != null && high != null && high > low) SearchRange(low, high) else null
+        val range = chosen ?: defaultRange(type, diameter, StrikeSpot.CENTER)
         val before = mutable.value
         if (type != before.drumType || diameter != before.diameter || drum?.id != before.drum?.id) clear()
         mutable.update {
             it.copy(
-                drumType = type, diameter = diameter, drum = drum, range = range, customRange = custom,
+                drumType = type, diameter = diameter, drum = drum, range = range, customRange = chosen != null,
                 voice = settings.voicePrompts, keepScreenOn = settings.keepScreenOn,
             )
         }

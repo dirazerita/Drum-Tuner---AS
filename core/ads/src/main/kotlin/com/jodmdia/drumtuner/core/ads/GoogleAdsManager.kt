@@ -117,7 +117,7 @@ class GoogleAdsManager(
             val config = InitializationConfig.Builder(ids.app)
                 .setRequestConfiguration(
                     RequestConfiguration.Builder()
-                        .setMaxAdContentRating(RequestConfiguration.MaxAdContentRating.MAX_AD_CONTENT_RATING_T)
+                        .setMaxAdContentRating(RequestConfiguration.MaxAdContentRating.MAX_AD_CONTENT_RATING_G)
                         .setCoarseLocationCollectionEnabled(false)
                         .build(),
                 )

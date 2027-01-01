@@ -50,7 +50,7 @@ gh release download --repo google/bundletool --pattern 'bundletool-all-*.jar' --
 java -jar /tmp/bundletool.jar build-apks --bundle "$aab" --output /tmp/app.apks --ks "$KEYSTORE_FILE" --ks-key-alias throwaway \
   --ks-pass "pass:$password" --key-pass "pass:$password" --overwrite
 java -jar /tmp/bundletool.jar get-size total --apks /tmp/app.apks --human-readable-sizes
-largest=$(java -jar /tmp/bundletool.jar get-size total --apks /tmp/app.apks | tail -1 | cut -d, -f2)
+largest=$(java -jar /tmp/bundletool.jar get-size total --apks /tmp/app.apks | tail -1 | tr -d '\r' | cut -d, -f2)
 (( largest < 15000000 )) || { echo "Download is $largest bytes, above 15 MB"; exit 1; }
 rm -f "$KEYSTORE_FILE"
 echo "Release checks passed"

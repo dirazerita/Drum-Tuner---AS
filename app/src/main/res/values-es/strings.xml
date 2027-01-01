@@ -166,7 +166,7 @@
     <string name="kits_empty">Aún no hay baterías guardadas</string>
     <string name="kits_empty_detail">Planea tu batería, guárdala y vuelve para ver qué tambor se desafinó.</string>
     <string name="plan_kit">Planear batería</string>
-    <string name="slots_used">%1$d de %2$d espacios usados</string>
+    <string name="slots_used">Espacios usados: %1$d de %2$d</string>
     <string name="kit_detail_intro">Revisa un tambor contra su tono guardado o iguala sus tensores.</string>
     <string name="rename_kit">Cambiar nombre</string>
     <string name="delete_kit">Eliminar batería</string>

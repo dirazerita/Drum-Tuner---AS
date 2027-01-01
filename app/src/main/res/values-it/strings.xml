@@ -166,7 +166,7 @@
     <string name="kits_empty">Nessun set salvato</string>
     <string name="kits_empty_detail">Pianifica il set, salvalo e torna a vedere quale tamburo si è scordato.</string>
     <string name="plan_kit">Pianifica un set</string>
-    <string name="slots_used">%1$d posti usati su %2$d</string>
+    <string name="slots_used">Posti usati: %1$d su %2$d</string>
     <string name="kit_detail_intro">Controlla un tamburo rispetto alla nota salvata oppure uniforma i tiranti.</string>
     <string name="rename_kit">Rinomina set</string>
     <string name="delete_kit">Elimina set</string>

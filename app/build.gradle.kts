@@ -1,3 +1,4 @@
+import java.time.Duration
 import java.util.Properties
 
 plugins {
@@ -81,6 +82,17 @@ android {
             for (name in adIds.keys) buildConfigField("String", name, "\"${ownerValue(name)}\"")
             manifestPlaceholders["admobAppId"] = ownerValue("ADMOB_APP_ID")
         }
+        // The release build with sample ads and the debug key, for :devicetest.
+        // -Pprofile keeps the original names, which the profile generator needs.
+        create("benchmark") {
+            initWith(getByName("release"))
+            matchingFallbacks += "release"
+            signingConfig = signingConfigs.getByName("debug")
+            isMinifyEnabled = !providers.gradleProperty("profile").isPresent
+            isShrinkResources = isMinifyEnabled
+            for ((name, sample) in adIds) buildConfigField("String", name, "\"$sample\"")
+            manifestPlaceholders["admobAppId"] = adIds.getValue("ADMOB_APP_ID")
+        }
     }
 
     compileOptions {
@@ -105,6 +117,8 @@ android {
 val screenshots = providers.gradleProperty("screenshots").orElse("off")
 tasks.withType<Test>().configureEach {
     maxHeapSize = "3g"
+    timeout = Duration.ofMinutes(12)
+    testLogging { events("passed", "failed") }
     systemProperty("roborazzi.test.record", screenshots.get() == "record")
     systemProperty("roborazzi.test.verify", screenshots.get() == "verify")
 }

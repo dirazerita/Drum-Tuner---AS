@@ -12,7 +12,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.RangeSlider
 import androidx.compose.material3.Text
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -28,6 +27,7 @@ import com.jodmdia.drumtuner.R
 import com.jodmdia.drumtuner.common.PreviewFrame
 import com.jodmdia.drumtuner.common.hz
 import com.jodmdia.drumtuner.common.label
+import com.jodmdia.drumtuner.common.rememberSheetState
 import com.jodmdia.drumtuner.core.ui.component.ChoiceRow
 import com.jodmdia.drumtuner.core.ui.component.PrimaryButton
 import com.jodmdia.drumtuner.core.ui.component.SecondaryButton
@@ -53,7 +53,7 @@ internal fun DrumSheet(
     onRange: (SearchRange?) -> Unit,
     onDismiss: () -> Unit,
 ) {
-    ModalBottomSheet(onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
+    ModalBottomSheet(onDismiss, sheetState = rememberSheetState()) {
         DrumSheetContent(type, diameter, range, customRange, onDrum, onRange, onDismiss)
     }
 }

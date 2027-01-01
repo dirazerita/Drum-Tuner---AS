@@ -166,7 +166,7 @@
     <string name="kits_empty">Nenhuma bateria salva</string>
     <string name="kits_empty_detail">Planeje sua bateria, salve e volte para ver qual tambor desafinou.</string>
     <string name="plan_kit">Planejar bateria</string>
-    <string name="slots_used">%1$d de %2$d espaços usados</string>
+    <string name="slots_used">Espaços usados: %1$d de %2$d</string>
     <string name="kit_detail_intro">Confira um tambor com a nota salva ou iguale os parafusos.</string>
     <string name="rename_kit">Renomear bateria</string>
     <string name="delete_kit">Excluir bateria</string>
