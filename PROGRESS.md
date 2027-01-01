@@ -1,0 +1,88 @@
+# Drum Tuner: progress
+
+Working log for `MASTER_PROMPT.md`. Newest facts replace older ones. Evidence comes from commands that really ran.
+
+## Checklist
+
+- [x] **Phase 0, plan and empty project**
+- [x] **Phase 1, engine and engine tests**
+- [ ] **Phase 2, core flow** (Tuner, Lugs, Kit, Saved kits, Metronome, persistence)
+- [ ] **Phase 3, remaining features** (history, settings, sharing, onboarding, hands-free, Learn, 7 languages)
+- [ ] **Phase 4, ads and consent**
+- [ ] **Phase 5, hardening**
+- [ ] **Phase 6, release pack**
+
+## Versions
+
+Checked on 2027-01-01. Latest stable Android Studio: **Rabbit 3, 2026.2.3 Patch 1**, which supports AGP 7.1 to 9.5.
+
+| Tool | Version | Official source | Checked |
+| --- | --- | --- | --- |
+| Android Studio | Rabbit 3, 2026.2.3 Patch 1 | https://developer.android.com/studio/releases | 2027-01-01 |
+| Android Gradle Plugin | 9.5.3 | https://developer.android.com/build/releases/agp-9-5-0-release-notes | 2027-01-01 |
+| Gradle | 9.6.0 (minimum and default for AGP 9.5) | same page, checksum from https://services.gradle.org/distributions/ | 2027-01-01 |
+| compileSdk | 37.2 (Compose 1.13 needs 37.1 or newer; AGP 9.4 or newer supports 37.2) | https://developer.android.com/studio/releases | 2027-01-01 |
+| targetSdk / minSdk | 36 / 26 | `MASTER_PROMPT.md`, section 7 | 2027-01-01 |
+| Kotlin | 2.4.21 (AGP 9.5 lists R8 support up to Kotlin 2.4, so 2.5.0 was not used) | https://developer.android.com/build/kotlin-support and https://repo1.maven.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/maven-metadata.xml | 2027-01-01 |
+| KSP | 2.3.16 | https://repo1.maven.org/maven2/com/google/devtools/ksp/ | 2027-01-01 |
+| Hilt | 2.61 | https://repo1.maven.org/maven2/com/google/dagger/hilt-android/maven-metadata.xml | 2027-01-01 |
+| Compose BOM | 2026.12.00 (UI 1.13.1, Material 3 1.5.0) | https://developer.android.com/develop/ui/compose/bom/bom-mapping | 2027-01-01 |
+| Activity, Core, Lifecycle, Navigation | 1.13.1, 1.20.0, 2.11.1, 2.10.2 | https://developer.android.com/jetpack/androidx/versions and Google Maven metadata | 2027-01-01 |
+| Room, DataStore | 2.8.5, 1.3.0 | https://developer.android.com/jetpack/androidx/versions | 2027-01-01 |
+| Coroutines, Serialization | 1.11.0, 1.13.0 | https://repo1.maven.org/maven2/org/jetbrains/kotlinx/ | 2027-01-01 |
+| GMA Next-Gen SDK | 1.7.0 | https://developers.google.com/admob/android/next-gen/quick-start | 2027-01-01 |
+| UMP SDK | 4.0.0 | Google Maven metadata, `com.google.android.ump:user-messaging-platform` | 2027-01-01 |
+| Firebase BoM | 35.3.0 | https://firebase.google.com/docs/android/setup | 2027-01-01 |
+| google-services, Crashlytics plugins | 4.6.0, 3.0.8 | https://firebase.google.com/docs/android/setup | 2027-01-01 |
+| Play In-App Review | 2.0.2 | https://developer.android.com/guide/playcore/in-app-review/kotlin-java | 2027-01-01 |
+
+No alpha, beta or RC version is used. Google Maven metadata was read from a GitHub Actions run, because this workspace cannot reach dl.google.com.
+
+## Architecture
+
+| Module | Holds |
+| --- | --- |
+| `:core:engine` | Pure Kotlin/JVM. FFT, hit detection, mode choice, lug session, kit planner, drift, click track, target tones |
+| `:core:data` | Room (kits, drums, lug rounds), DataStore (settings, working state), repositories |
+| `:core:ads` | GMA Next-Gen, UMP, `AdPolicy`, analytics and the review rule |
+| `:core:ui` | Theme, fonts, icons, the drum drawing, shared controls |
+| `:app` | Screens, view models, navigation, DI, microphone, audio output, speech |
+| `:baselineprofile` | Generates the baseline profile on an emulator. Not part of the app |
+
+**How a hit becomes a reading.** `AndroidMicSource` reads 10 ms blocks of 48 kHz mono float audio. `HitDetector` finds the onset over an adaptive floor and waits for 25 ms of attack plus 500 ms (centre) or 550 ms (edge) of decay. `HitAnalyzer` checks clipping, level and a second stick attack, takes a Hann-windowed 32,768 point FFT, subtracts what was already sounding before the hit, and lists the modes. Centre hits use the lowest well-supported mode, lug hits use `ModeTracker`, which compares the whole pattern of modes with the last lug. `ReadingStabilizer` gives the median of the last five hits.
+
+**Data model.** `kits` 1:n `drums` (type, size, lugs, heads, targets, saved pitch, last checked pitch). `lug_rounds` (drum, head, values before and after, spread) is the history. Settings and the open lug session live in DataStore and in saved state.
+
+**Screens.** Tuner, Lugs, Kit, Learn, Metronome in the bottom bar (rail on wide screens). Saved kits, kit detail, Settings, lug history, lesson and onboarding on top of them.
+
+## Decisions
+
+- Two lug passes: the first maps every lug and moves on after each hit; the second visits only the lugs that are off and stays until each one is good. Then the head is mapped again, because one rod moves its neighbours. This gives the score before and after.
+- Overlapping hits are found by a new stick attack above 900 Hz and not by level, because two close modes beat and swell.
+- Edge pitch for both heads uses a two-spring model with a ratio of 1.75 for equal heads. It is a starting point, and the app says so.
+
+## Risks
+
+- Phone microphones lose level below about 60 to 80 Hz, so large kicks and floor toms may be rejected as unclear.
+- All accuracy figures below come from generated sound. Only the real-drum sheet can show accuracy on real drums.
+
+## Test results
+
+Engine, run locally with Gradle on 2027-01-01 (36 tests, 0 failures):
+
+| Check | Result |
+| --- | --- |
+| 500 hits, 50 to 450 Hz, 20 dB, white / pink noise | median error 0.007 / 0.007 Hz, 100% / 100% read, 0% false |
+| 500 hits, 10 dB, white / pink | median error 0.007 / 0.013 Hz, 100% / 99.8% read, 0% false |
+| 500 hits, 5 dB, white / pink | 0% / 0% false, 33.4% / 80.8% read, the rest rejected |
+| 200 harder hits with pitch glide and split modes | median error 2.2 cents, 95th percentile 3.5 cents |
+| 60 s of noise alone, white and pink | no reading |
+| Two close modes, 40 rounds, 293 lug hits | 0 on the wrong mode, 0 missed. The loudest peak alone would have been wrong 129 times |
+| Hit to reading | median 560 ms, maximum 590 ms, including processing on the test machine |
+| Metronome, 60 to 240 BPM, disturbed thread | worst jitter 0.010 ms in the rendered audio |
+
+"False" means an accepted reading more than 1% and more than 1.5 Hz away from the truth.
+
+## Needs owner check
+
+- Open the folder in Android Studio, wait for sync, press Run. Nobody has done this yet.

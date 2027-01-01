@@ -25,20 +25,13 @@ jobs:
       - run: ./gradlew assembleDebug --warning-mode all
       - name: Wrapper files from 9.6.0
         run: |
-          ./gradlew wrapper --gradle-version 9.6.0 --no-configuration-cache && ./gradlew wrapper --gradle-version 9.6.0 --no-configuration-cache
-          curl -sL https://services.gradle.org/distributions/gradle-9.6.0-wrapper.jar.sha256; echo
-          curl -sL https://services.gradle.org/distributions/gradle-9.6.0-bin.zip.sha256; echo
-          sha256sum gradle/wrapper/gradle-wrapper.jar; git status --short
-      - uses: actions/upload-artifact@v6
-        with:
-          name: wrapper
-          path: |
-            gradlew
-            gradlew.bat
-            gradle/wrapper
-      - name: Ads SDK API
+          ./gradlew wrapper --gradle-version 9.6.0 --no-configuration-cache -q && ./gradlew wrapper --gradle-version 9.6.0 --no-configuration-cache -q
+          echo "@@@BEGIN"; tar czf - gradlew gradlew.bat gradle/wrapper | base64 -w 2000; echo "@@@END"
+      - name: API
         run: |
-          f=$(find ~/.gradle -name 'ads-mobile-sdk-1.7.0.aar' | head -1); mkdir x; cd x; unzip -q $f; ls
-          unzip -l classes.jar | grep -v '\$' | awk '{print $4}' | grep 'mobile/sdk/' | grep -v internal | head -250
+          f=$(find ~/.gradle -name 'ads-mobile-sdk-1.7.0.aar' | head -1); mkdir x; cd x; unzip -q $f
           P=com.google.android.libraries.ads.mobile.sdk
-          javap -cp classes.jar $P.MobileAds $P.initialization.InitializationConfig\$Builder $P.banner.AdView $P.banner.AdSize $P.banner.AdSize\$Companion $P.banner.BannerAdRequest\$Builder $P.banner.BannerAd $P.common.AdLoadCallback $P.common.AdRequest\$Builder $P.common.LoadAdError $P.common.PreloadConfiguration $P.interstitial.InterstitialAd $P.interstitial.InterstitialAd\$Companion $P.interstitial.InterstitialAdPreloader $P.rewarded.RewardedAd $P.rewarded.RewardedAd\$Companion $P.rewarded.OnUserEarnedRewardListener $P.appopen.AppOpenAd $P.appopen.AppOpenAd\$Companion $P.nativead.NativeAd $P.nativead.NativeAdView $P.nativead.NativeAdRequest\$Builder $P.nativead.NativeAdLoader $P.nativead.NativeAdLoaderCallback $P.nativead.MediaView $P.common.VideoOptions\$Builder $P.common.FullScreenContentError || true
+          javap -cp classes.jar $P.common.RequestConfiguration\$Builder $P.common.Ad $P.common.AdEventCallback $P.banner.BannerAdEventCallback $P.banner.BannerAdRefreshCallback $P.interstitial.InterstitialAdEventCallback $P.nativead.NativeAdEventCallback $P.nativead.MediaContent $P.common.BaseAdAssetViewContainer $P.common.Image $P.common.PreloadCallback $P.initialization.OnAdapterInitializationCompleteListener $P.nativead.NativeAd\$NativeAdType $P.common.BaseAdRequestBuilder $P.common.AgeRestrictedTreatment || true
+          cat AndroidManifest.xml
+          f=$(find ~/.gradle -name 'user-messaging-platform-4.0.0.aar' | head -1); mkdir y; cd y; unzip -q $f; unzip -l classes.jar | awk '{print $4}' | grep ump/; U=com.google.android.ump
+          javap -cp classes.jar $U.UserMessagingPlatform $U.ConsentInformation $U.ConsentRequestParameters\$Builder $U.ConsentInformation\$PrivacyOptionsRequirementStatus
