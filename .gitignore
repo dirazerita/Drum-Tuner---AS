@@ -1,0 +1,27 @@
+# Gradle and build output
+.gradle/
+build/
+.kotlin/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Machine-specific
+local.properties
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Secrets and owner files
+*.jks
+*.keystore
+keystore.properties
+google-services.json
+*.p12
+*.pem
+
+# Bundles
+*.apk
+*.aab
+*.hprof
