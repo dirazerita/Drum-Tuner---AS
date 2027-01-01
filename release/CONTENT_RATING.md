@@ -27,4 +27,4 @@ The app asks AdMob only for ads rated G (`MAX_AD_CONTENT_RATING_G` in `GoogleAds
 
 ## Target audience
 
-Choose 13 and over, and answer No to "Could your store listing unintentionally appeal to children?". The app then does not fall under the Families policy. Do not add a younger age group: consent and ad settings are not made for children.
+`MASTER_PROMPT.md` asks for adults and a general audience, not directed at children. Choose 13 to 15, 16 to 17, and 18 and over, and answer No to "Could your store listing unintentionally appeal to children?". Choosing only 18 and over is also possible and even simpler. The app then does not fall under the Families policy. Do not add a younger age group: consent and ad settings are not made for children.
