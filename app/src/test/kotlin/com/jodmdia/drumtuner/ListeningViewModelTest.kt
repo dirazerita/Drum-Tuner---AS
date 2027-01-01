@@ -56,9 +56,9 @@ class ListeningViewModelTest {
         viewModel.onGranted(true)
         assertFalse(mic.isOpen)
         viewModel.onVisible(true)
-        assertTrue(mic.isOpen && viewModel.state.value.listening && ads.microphoneActive)
+        assertTrue(mic.isOpen && viewModel.state.value.listening && ads.micReported)
         viewModel.onVisible(false)
-        assertFalse(mic.isOpen || viewModel.state.value.listening || ads.microphoneActive)
+        assertFalse(mic.isOpen || viewModel.state.value.listening || ads.micReported)
         viewModel.onVisible(true)
         assertTrue(mic.isOpen)
         viewModel.togglePause()
@@ -152,7 +152,7 @@ class ListeningViewModelTest {
         viewModel.hitAll { 190.0 + it * 0.2 }
         assertEquals(LugPhase.DONE, viewModel.state.value.session.phase)
         assertFalse("microphone", mic.isOpen)
-        assertFalse("task", ads.taskRunning)
+        assertFalse("task", ads.taskReported)
         var finished = 0
         repeat(2) { viewModel.save { finished++ } }
         assertEquals(1, finished)
@@ -168,7 +168,7 @@ class ListeningViewModelTest {
         first.onVisible(true)
         mic.play(drumHit(190.0, 1.9))
         mic.play(drumHit(193.0, 1.9))
-        assertTrue(ads.taskRunning)
+        assertTrue(ads.taskReported)
         val session = first.state.value.session
         assertEquals(2, session.measured)
         first.onVisible(false)

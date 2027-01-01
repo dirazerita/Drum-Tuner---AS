@@ -125,15 +125,17 @@ class RecordingAnalytics : Analytics {
 
 /** Remembers what the screens told the ad layer. */
 class RecordingAds(private val base: NoAds = NoAds()) : AdsManager by base {
-    var microphoneActive = false
-    var taskRunning = false
+    var micReported = false
+        private set
+    var taskReported = false
+        private set
     var coreActions = 0
     override fun setMicrophoneActive(active: Boolean) {
-        microphoneActive = active
+        micReported = active
     }
 
     override fun setTaskRunning(running: Boolean) {
-        taskRunning = running
+        taskReported = running
     }
 
     override fun recordAction(core: Boolean) {
