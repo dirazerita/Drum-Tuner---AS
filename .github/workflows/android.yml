@@ -23,13 +23,11 @@ jobs:
           restore-keys: |
             gradle-test-
             gradle-
-      - run: .github/gradle.sh assembleDebug testDebugUnitTest -Pscreenshots=record --continue
+      - run: .github/gradle.sh test lint assembleDebug -Pscreenshots=verify --continue
       - if: always()
-        name: Print generated files
         run: |
-          echo "@@@BEGIN"
-          tar czf - app/src/test/screenshots 2> /dev/null | base64 -w 20000
-          echo "@@@END"
+          find . -name "TEST-*.xml" -path "*test-results*" -exec grep -h "<testsuite " {} + | cut -c1-170
+          find . -name "lint-results-*.txt" -exec cat {} +
       - if: always()
         uses: actions/cache/save@v5
         with:
@@ -38,38 +36,13 @@ jobs:
             ~/.gradle/wrapper
             ~/.m2
           key: gradle-test-${{ github.sha }}-${{ github.run_attempt }}
-  lint:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-java@v5
-        with: { distribution: temurin, java-version: 21 }
-      - uses: actions/cache/restore@v5
-        with:
-          path: |
-            ~/.gradle/caches
-            ~/.gradle/wrapper
-            ~/.m2
-          key: gradle-lint-${{ github.sha }}
-          restore-keys: |
-            gradle-lint-
-            gradle-
-      - run: .github/gradle.sh lint --continue
-      - if: always()
-        run: find . -name "lint-results-*.txt" -path "*reports*" -exec cat {} +
-      - if: always()
-        uses: actions/cache/save@v5
-        with:
-          path: |
-            ~/.gradle/caches
-            ~/.gradle/wrapper
-            ~/.m2
-          key: gradle-lint-${{ github.sha }}-${{ github.run_attempt }}
   device:
     timeout-minutes: 45
     strategy:
       fail-fast: false
-      matrix: { part: [BehaviourTest, StartupTest, ProfileGenerator] }
+      matrix:
+        # The profile changes rarely, so it is made only when the workflow is started by hand.
+        part: ${{ fromJSON(github.event_name == 'workflow_dispatch' && '["BehaviourTest","StartupTest","ProfileGenerator"]' || '["BehaviourTest","StartupTest"]') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -86,7 +59,7 @@ jobs:
             gradle-device-
             gradle-
       - run: .github/device-tests.sh ${{ matrix.part }}
-      - if: always() && matrix.part == 'ProfileGenerator'
+      - if: always() && matrix.part == 'StartupTest'
         uses: actions/cache/save@v5
         with:
           path: |
