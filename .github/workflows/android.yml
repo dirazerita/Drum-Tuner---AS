@@ -66,8 +66,10 @@ jobs:
             ~/.m2
           key: gradle-lint-${{ github.sha }}-${{ github.run_attempt }}
   device:
-    timeout-minutes: 60
-    env: { PROFILE: "yes" }
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix: { part: [BehaviourTest, StartupTest, ProfileGenerator] }
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -83,8 +85,8 @@ jobs:
           restore-keys: |
             gradle-device-
             gradle-
-      - run: .github/device-tests.sh
-      - if: always()
+      - run: .github/device-tests.sh ${{ matrix.part }}
+      - if: always() && matrix.part == 'ProfileGenerator'
         uses: actions/cache/save@v5
         with:
           path: |

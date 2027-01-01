@@ -190,7 +190,7 @@ private fun ColumnScope.MetronomeControls(state: MetronomeUiState, actions: Metr
         StageIconButton(UiR.drawable.ic_minus, stringResource(R.string.slower), { tempo(settings.bpm - 1) })
         val label = stringResource(R.string.tempo)
         Slider(
-            settings.bpm.toFloat(), { tempo(it.roundToInt()) }, Modifier.weight(1f).semantics { contentDescription = label }.heightIn(min = 48.dp),
+            settings.bpm.toFloat(), { tempo(it.roundToInt()) }, Modifier.weight(1f).semantics(mergeDescendants = true) { contentDescription = label }.heightIn(min = 48.dp),
             valueRange = BPM_RANGE.first.toFloat()..BPM_RANGE.last.toFloat(),
         )
         StageIconButton(UiR.drawable.ic_add, stringResource(R.string.faster), { tempo(settings.bpm + 1) })

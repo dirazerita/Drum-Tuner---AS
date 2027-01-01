@@ -68,10 +68,21 @@ class AppRobot {
         see(text).click()
     }
 
+    /** Scrolls down until the text is on the screen. */
+    fun scrollTo(text: String) {
+        repeat(12) {
+            if (find(text, 600) != null) return
+            val x = device.displayWidth / 2
+            device.swipe(x, device.displayHeight * 65 / 100, x, device.displayHeight * 35 / 100, 20)
+            device.waitForIdle(1_000)
+        }
+        see(text)
+    }
+
     /** The lit lug, for example "Lug 5". */
     fun currentLug(): String {
         device.waitForIdle(2_000)
-        val lug = device.wait(Until.findObject(By.pkg(APP).selected(true).descStartsWith("Lug ")), WAIT)
+        val lug = device.wait(Until.findObject(By.pkg(APP).checked(true).descStartsWith("Lug ")), WAIT)
         if (lug == null) screenshot("missing_lug")
         assertNotNull("No lug is lit", lug)
         return lug.contentDescription.substringBefore(",")
