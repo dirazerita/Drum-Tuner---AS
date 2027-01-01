@@ -87,7 +87,7 @@ App and modules, in GitHub Actions on 2027-01-01 (Ubuntu, `.github/workflows/and
 
 | Check | Result |
 | --- | --- |
-| `gradlew test lint assembleDebug` | @TEST@ |
+| `gradlew test lint assembleDebug` | passes. 121 tests, 0 failures: engine 36, data 5, ads 21, UI colours 2, app 57. Lint: 0 errors, 11 warnings, 1 hint (newer Kotlin, Gradle and target versions exist on purpose, plural hints for numbers that are never 1) |
 | `gradlew assembleRelease bundleRelease` with made-up ad IDs and a throwaway key | passes. APK 4.6 MB, AAB 10.7 MB, largest download for one device 4.3 MB |
 | Release without the owner's values | stops and lists the seven missing names |
 | Google sample ad ID in the release APK or AAB | none found, in plain or UTF-16 text |

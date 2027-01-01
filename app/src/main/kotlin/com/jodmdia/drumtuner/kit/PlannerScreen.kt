@@ -241,13 +241,14 @@ private fun DrumEditSheet(drum: PlannerDrum, canRemove: Boolean, onChange: (Plan
 internal fun NameDialog(title: String, initial: String, onDismiss: () -> Unit, onDone: (String) -> Unit) {
     var name by rememberSaveable { mutableStateOf(initial) }
     val focus = remember { FocusRequester() }
-    LaunchedEffect(Unit) { focus.requestFocus() }
     AlertDialog(
         onDismissRequest = onDismiss,
         confirmButton = { TextButton({ onDone(name) }, enabled = name.isNotBlank()) { Text(stringResource(R.string.save)) } },
         dismissButton = { TextButton(onDismiss) { Text(stringResource(R.string.cancel)) } },
         title = { Text(title) },
         text = {
+            // Inside the dialog, because the field has to exist before it can take the focus.
+            LaunchedEffect(Unit) { focus.requestFocus() }
             OutlinedTextField(
                 name, { name = it.take(40) }, Modifier.fillMaxWidth().focusRequester(focus),
                 label = { Text(stringResource(R.string.kit_name)) }, singleLine = true,
