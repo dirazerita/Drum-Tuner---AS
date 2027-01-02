@@ -1,0 +1,127 @@
+# Publishes a test APK as a pre-release. Add release/notes/v<version>-<suffix>.md and push it:
+# the file name is the tag, and its text becomes the release notes. An existing release is never changed.
+# The APK is the R8 build with Google's sample ads, signed with a debug key that exists only in this run.
+name: release
+on:
+  push:
+    paths: ["release/notes/v*.md"]
+permissions:
+  contents: read
+concurrency: release
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    outputs:
+      tag: ${{ steps.version.outputs.tag }}
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v5
+        with: { fetch-depth: 0 }
+      - id: version
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          notes=$(git diff --name-only --diff-filter=AM "$BEFORE" HEAD -- 'release/notes/v*.md' || true)
+          [ "$(echo "$notes" | grep -c .)" = 1 ] || { echo "Expected exactly one new or changed notes file, found: $notes"; exit 1; }
+          tag=$(basename "$notes" .md)
+          version=$(sed -n 's/.*versionName = "\(.*\)".*/\1/p' app/build.gradle.kts)
+          case "$tag" in "v$version-"?*) ;; *) echo "$tag does not start with v$version-"; exit 1 ;; esac
+          if gh release view "$tag" > /dev/null 2>&1; then echo "$tag exists already"; exit 1; fi
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "version=${tag#v}" >> "$GITHUB_OUTPUT"
+          echo "suffix=${tag#v$version-}" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: 21 }
+      - uses: actions/cache/restore@v5
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+            ~/.m2
+          key: gradle-device-${{ github.sha }}
+          restore-keys: |
+            gradle-device-
+            gradle-
+      - name: Build and run the six device tests
+        run: .github/device-tests.sh BehaviourTest "-PversionSuffix=${{ steps.version.outputs.suffix }}"
+      - name: Check the tested APK
+        run: |
+          mkdir -p dist
+          name="DrumTuner-${{ steps.version.outputs.version }}.apk"
+          cp app/build/outputs/apk/benchmark/app-benchmark.apk "dist/$name"
+          tools=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          "$tools/apksigner" verify --print-certs "dist/$name" | grep -E "DN|SHA-256" | tee /tmp/certificate.txt
+          "$tools/zipalign" -c -P 16 4 "dist/$name"
+          "$tools/aapt2" dump badging "dist/$name" | grep -E "^package|^sdkVersion|^minSdk|targetSdk|native-code|debuggable" || true
+          if "$tools/aapt2" dump badging "dist/$name" | grep -q application-debuggable; then echo "The APK is debuggable"; exit 1; fi
+          (cd dist && sha256sum "$name" | tee SHA256SUMS.txt && ls -l)
+          {
+            cat "release/notes/${{ steps.version.outputs.tag }}.md"
+            echo
+            echo "## Berkas"
+            echo
+            echo "| Berkas | Ukuran | SHA-256 |"
+            echo "| --- | --- | --- |"
+            echo "| \`$name\` | $(stat -c %s "dist/$name") byte | \`$(cut -d' ' -f1 dist/SHA256SUMS.txt)\` |"
+            echo
+            echo "SHA-256 sertifikat penanda tangan: \`$(sed -n 's/.*SHA-256 digest: //p' /tmp/certificate.txt | head -1)\`"
+            echo
+            echo "Dibangun dari commit ${{ github.sha }}. APK yang sama persis lulus 6 tes di emulator Android 16 dan dibuka di emulator Android 8.0."
+          } > dist/notes.md
+      - uses: actions/upload-artifact@v4
+        with: { name: dist, path: dist, retention-days: 7 }
+
+  oldest-android:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v5
+        with: { name: dist, path: dist }
+      - run: |
+          source .github/emulator.sh 26 x86
+          .github/smoke-test.sh dist/*.apk "${{ needs.build.outputs.version }}" /tmp/pictures
+      - if: always()
+        run: echo "@@@BEGIN"; tar czf - -C /tmp/pictures . | base64 -w 20000; echo "@@@END"
+
+  publish:
+    needs: [build, oldest-android]
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    steps:
+      - uses: actions/download-artifact@v5
+        with: { name: dist, path: dist }
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          tag="${{ needs.build.outputs.tag }}"
+          (cd dist && sha256sum -c SHA256SUMS.txt)
+          gh release create "$tag" dist/*.apk dist/SHA256SUMS.txt --prerelease --target "${{ github.sha }}" \
+            --title "Drum Tuner ${tag#v} (versi uji)" --notes-file dist/notes.md
+
+  # What people download must be what was tested, and it must install and open.
+  verify:
+    needs: [build, publish]
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v5
+        with: { name: dist, path: dist }
+      - run: |
+          version="${{ needs.build.outputs.version }}"
+          mkdir published && cd published
+          for file in "DrumTuner-$version.apk" SHA256SUMS.txt; do
+            curl -fsSL --retry 5 -O "https://github.com/${{ github.repository }}/releases/download/v$version/$file"
+          done
+          sha256sum -c SHA256SUMS.txt
+          cmp "DrumTuner-$version.apk" "../dist/DrumTuner-$version.apk" && echo "The published APK is the tested APK"
+      - run: |
+          source .github/emulator.sh 36
+          .github/smoke-test.sh published/*.apk "${{ needs.build.outputs.version }}" /tmp/pictures
+      - if: always()
+        run: echo "@@@BEGIN"; tar czf - -C /tmp/pictures . | base64 -w 20000; echo "@@@END"

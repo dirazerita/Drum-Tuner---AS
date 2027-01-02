@@ -85,9 +85,11 @@ android {
         }
         // The release build with sample ads and the debug key, for :devicetest.
         // -Pprofile keeps the original names, which the profile generator needs.
+        // -PversionSuffix=beta.1 marks the test APK that .github/workflows/release.yml publishes.
         create("benchmark") {
             initWith(getByName("release"))
             matchingFallbacks += "release"
+            versionNameSuffix = providers.gradleProperty("versionSuffix").map { "-$it" }.getOrElse("")
             signingConfig = signingConfigs.getByName("debug")
             isMinifyEnabled = !providers.gradleProperty("profile").isPresent
             isShrinkResources = isMinifyEnabled
