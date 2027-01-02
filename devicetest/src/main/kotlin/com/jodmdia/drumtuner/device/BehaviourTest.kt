@@ -97,7 +97,8 @@ class BehaviourTest {
         app.scrollTo("Save kit")
         app.tap("Save kit")
         app.type("Live")
-        app.tap("Save")
+        // The keyboard can open late and push the dialog away from under the tap.
+        repeat(3) { if (app.find("Kit name", 1_500) != null) app.tap("Save") }
         app.tap("Saved. Open kit")
         app.see("Check pitch")
         app.screenshot("kit_detail_offline")

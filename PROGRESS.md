@@ -116,6 +116,22 @@ The emulator has no sound input, so these tests cover the microphone as the syst
 
 Real faults that the tests found and that are fixed: the glow of the drum was cut off at the top, tab names were cut at 200% font size, the tempo slider was 44 dp high, the lug numbers were too pale in the light theme, a bright line ran through the hoop on the emulator's graphics, and the microphone button was half hidden behind the banner.
 
+## Releases on GitHub
+
+**v1.0.0-beta.1**, 2 January 2027, pre-release: https://github.com/dirazerita/Drum-Tuner---AS/releases/tag/v1.0.0-beta.1
+
+| Fact | Value |
+| --- | --- |
+| Files | `DrumTuner-1.0.0-beta.1.apk`, 4,637,267 bytes, and `SHA256SUMS.txt`, 93 bytes |
+| SHA-256 of the APK | `01cfff9f8aeec39658929bf311dd7a2fced2bc697ad7ff10461ca5ecf75e6280` |
+| Built from | commit 677c5f1, the R8 build with Google's sample ads |
+| Signed with | a debug key that existed only in that run. Nobody has it, so every later version needs this one uninstalled first, and its kits are lost |
+| Tested before publishing | six device tests on Android 16; installed, opened and all five tabs visited on Android 8.0, which is the oldest supported version |
+| Tested after publishing | the download is byte for byte the tested APK; it was installed, opened and all tabs visited on Android 16 |
+| Not tested | real phones, real drums, speech, consent message, real ads |
+
+Two attempts before it stopped at a fault in the test scripts and published nothing. In a separate test run of the same commit, the flight mode test failed once, because the keyboard opened late and the script's tap missed the Save button. The dialog stayed open with the name in it, as intended. The script now tries again.
+
 ## Test sheet for real drums
 
 Nobody has measured a real drum with the app yet. Please use three drums, for example a 14" snare, a 12" tom and a 16" floor tom. Lay the drum on a soft stool so that only one head rings, snares off. Hit the middle eight times and write down the app and the reference tuner for the same hit.
