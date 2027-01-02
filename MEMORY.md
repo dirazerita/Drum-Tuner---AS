@@ -11,6 +11,8 @@ Read `MASTER_PROMPT.md`, then `PROGRESS.md`, then this file.
 - New baseline profile: run `ProfileGenerator`, then copy `*-baseline-prof.txt` from `devicetest/build/outputs/connected_android_test_additional_output` to `app/src/main/baseline-prof.txt`
 - `.github/workflows/android.yml` runs on every push: tests, lint, three device parts, a release with a throwaway key, and a fresh clone on Linux and Windows
 
+- New test release on GitHub: add `release/notes/v<versionName>-<suffix>.md` (Indonesian) and push. `release.yml` builds the `benchmark` APK, runs the six device tests on it, opens it on Android 8.0, publishes it as a pre-release, then downloads, compares, installs and opens the published file. Each run signs with its own throwaway debug key, so the older test APK must be uninstalled first
+
 ## Map
 
 - `:core:engine` all domain logic and maths, no Android imports

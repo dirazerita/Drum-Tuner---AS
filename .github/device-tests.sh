@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Starts an emulator and runs :devicetest against the release-like build.
 set -uo pipefail
-source .github/emulator.sh
+source .github/emulator.sh 36
 
 # The part to run: BehaviourTest, StartupTest or ProfileGenerator.
 part=$1

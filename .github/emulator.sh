@@ -1,4 +1,5 @@
-# Starts a phone emulator. Use: source .github/emulator.sh [API level] [ABI]
+# Starts a phone emulator. Use: source .github/emulator.sh <API level> [ABI]. Always name the level,
+# because a sourced script without arguments sees those of the calling script.
 image="system-images;android-${1:-36};google_apis;${2:-x86_64}"
 sdk=$ANDROID_HOME
 manager=$sdk/cmdline-tools/latest/bin
