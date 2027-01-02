@@ -9,10 +9,13 @@ mkdir -p "$pictures"
 
 "$adb" uninstall "$app" > /dev/null 2>&1 || true
 "$adb" install "$apk"
-"$adb" shell dumpsys package "$app" | grep -m1 "versionName=$version"
+package=$("$adb" shell dumpsys package "$app")
+grep "versionName=$version" <<< "$package"
 "$adb" shell pm grant "$app" android.permission.RECORD_AUDIO
-"$adb" logcat -c
-"$adb" shell am start -W -n "$app/.MainActivity" | grep -E "Status|TotalTime"
+# Android 8 sometimes refuses to clear the log. The app is newly installed, so older lines cannot be its own.
+"$adb" logcat -b crash -c || true
+start=$("$adb" shell am start -W -n "$app/.MainActivity")
+grep -E "Status: ok|TotalTime" <<< "$start"
 
 # Prints the middle of the element with this text, waiting up to 30 seconds for it.
 place() {
@@ -34,15 +37,18 @@ print((a + c) // 2, (b + d) // 2)' "$1" && return 0
 skip=$(place Skip)
 process=$("$adb" shell pidof "$app" | tr -d '\r')
 "$adb" shell input tap $skip
+declare -A spots
+for tab in Kit Learn Click Lugs Tuner; do spots[$tab]=$(place "$tab"); done
 for tab in Kit Learn Click Lugs Tuner; do
-  spot=$(place "$tab")
-  "$adb" shell input tap $spot
+  "$adb" shell input tap ${spots[$tab]}
   sleep 3
   "$adb" exec-out screencap -p > "$pictures/$tab.png"
   echo "opened $tab"
 done
-if "$adb" logcat -d -b crash | grep -A20 "$app"; then echo "The app crashed"; exit 1; fi
+crashes=$("$adb" logcat -d -b crash)
+if grep -A20 "$app" <<< "$crashes"; then echo "The app crashed"; exit 1; fi
 now=$("$adb" shell pidof "$app" | tr -d '\r')
 [ "$process" = "$now" ] || { echo "The process changed from $process to $now"; exit 1; }
-"$adb" shell dumpsys activity activities | grep -m1 -E "mResumedActivity|ResumedActivity:" | grep "$app"
+activities=$("$adb" shell dumpsys activity activities)
+grep -E "ResumedActivity" <<< "$activities" | grep "$app"
 echo "Smoke test passed on Android $("$adb" shell getprop ro.build.version.release | tr -d '\r')"
